@@ -2,6 +2,8 @@
 
 Can AI fully automate Factorio art from a text brief to a placed sprite? Most of the machine, yes. The last look, not yet.
 
+This is an AI-first project. The agent owns the programs, not just the latest picture. When a brief needs a new model, a new subject, a new check, or a new way to place the result, write that program and run it. Do not hand-edit the PNG. Do not treat the crate and furnace scripts as the whole tool.
+
 ## What xQc actually automated
 
 In December 2026 xQc used agent swarms to make 3D models for Roblox and Unreal. Those engines load meshes. Factorio loads 2D sheets. His pipeline stops at the point where this project starts.

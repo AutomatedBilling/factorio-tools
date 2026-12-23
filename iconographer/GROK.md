@@ -40,7 +40,7 @@ Gas can be a solid core plus trails at partial alpha. The trails have to taper a
 
 Several near-copies of one shape are worth keeping when the user says so. Ores and stones in the base game vary a little. Do not delete a set of bases just because one is the weakest.
 
-## Things to avoid
+## Do not
 
 - Do not draw spiral brush lines on plates.
 - Do not thicken a bevel until it changes the silhouette. A rolled, multi-ring chamfer did that.

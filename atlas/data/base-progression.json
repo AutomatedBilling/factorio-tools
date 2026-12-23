@@ -1,0 +1,114 @@
+{
+  "game": "Factorio 2.1.28 base",
+  "scope": "Nauvis, crash to rocket launch, no Space Age",
+  "iconRoot": "../assets/vanilla/icons",
+  "techRoot": "../assets/vanilla/technology",
+  "notes": [
+    "Steam power unlocks after crafting 50 iron plates.",
+    "Electronics unlocks after crafting 10 copper plates.",
+    "Automation science pack unlocks after crafting a lab.",
+    "Automation research costs 10 automation science packs and unlocks assembling machine 1.",
+    "Winning the base game means researching rocket silo, building the silo, and launching a satellite."
+  ],
+  "gates": [
+    {
+      "step": 1,
+      "id": "crash",
+      "name": "Crash landing",
+      "summary": "Hand-mine the four starting ores and wood.",
+      "items": ["iron-ore", "copper-ore", "coal", "stone", "wood"],
+      "buildings": [],
+      "technologies": []
+    },
+    {
+      "step": 2,
+      "id": "smelting",
+      "name": "First smelting",
+      "summary": "Turn ore into plates and start burner mining.",
+      "items": ["iron-plate", "copper-plate", "iron-gear-wheel"],
+      "buildings": ["stone-furnace", "burner-mining-drill", "burner-inserter"],
+      "technologies": []
+    },
+    {
+      "step": 3,
+      "id": "steam-power",
+      "name": "Steam power",
+      "summary": "Craft 50 iron plates to unlock steam power, then build a boiler line.",
+      "items": ["pipe", "iron-plate"],
+      "buildings": ["offshore-pump", "boiler", "steam-engine", "pipe"],
+      "technologies": ["steam-power"]
+    },
+    {
+      "step": 4,
+      "id": "electronics",
+      "name": "Electronics",
+      "summary": "Craft 10 copper plates to unlock circuits, poles, inserters, and the lab.",
+      "items": ["copper-cable", "electronic-circuit"],
+      "buildings": ["lab", "inserter", "small-electric-pole"],
+      "technologies": ["electronics"]
+    },
+    {
+      "step": 5,
+      "id": "red-science",
+      "name": "Automation science",
+      "summary": "Craft a lab, make red science, and spend 10 packs on Automation.",
+      "items": ["automation-science-pack", "transport-belt"],
+      "buildings": ["lab", "assembling-machine-1", "electric-mining-drill", "long-handed-inserter"],
+      "technologies": ["automation-science-pack", "automation-1", "electric-mining-drill", "logistics-1"]
+    },
+    {
+      "step": 6,
+      "id": "green-science",
+      "name": "Logistic science",
+      "summary": "Green science opens faster belts, steel, and a larger factory.",
+      "items": ["logistic-science-pack", "steel-plate", "fast-transport-belt"],
+      "buildings": ["assembling-machine-2", "splitter", "underground-belt"],
+      "technologies": ["logistic-science-pack", "steel-processing", "logistics-2", "automation-2"]
+    },
+    {
+      "step": 7,
+      "id": "military",
+      "name": "Military science",
+      "summary": "Walls, turrets, and grey science for safer expansion.",
+      "items": ["military-science-pack", "piercing-rounds-magazine", "grenade", "stone-brick"],
+      "buildings": ["gun-turret", "wall", "radar"],
+      "technologies": ["military", "military-science-pack", "stone-wall", "gun-turret", "radar"]
+    },
+    {
+      "step": 8,
+      "id": "oil",
+      "name": "Oil and chemical science",
+      "summary": "Pump oil, refine it, and start blue science.",
+      "items": ["chemical-science-pack", "plastic-bar", "sulfur", "advanced-circuit", "solid-fuel"],
+      "buildings": ["pumpjack", "oil-refinery", "chemical-plant", "storage-tank"],
+      "technologies": ["fluid-handling", "oil-gathering", "oil-processing", "plastics", "sulfur-processing", "advanced-circuit", "chemical-science-pack"]
+    },
+    {
+      "step": 9,
+      "id": "production",
+      "name": "Production science",
+      "summary": "Electric smelting, rails, modules, and purple science.",
+      "items": ["production-science-pack", "electric-furnace", "productivity-module", "rail"],
+      "buildings": ["electric-furnace", "electric-mining-drill", "railway", "train-stop", "locomotive"],
+      "technologies": ["advanced-material-processing", "railway", "module", "production-science-pack"]
+    },
+    {
+      "step": 10,
+      "id": "utility",
+      "name": "Utility science",
+      "summary": "Processing units, robots, and yellow science.",
+      "items": ["utility-science-pack", "processing-unit", "low-density-structure", "flying-robot-frame"],
+      "buildings": ["roboport", "logistic-robot", "construction-robot", "assembling-machine-3"],
+      "technologies": ["processing-unit", "low-density-structure", "robotics", "construction-robotics", "logistic-robotics", "utility-science-pack"]
+    },
+    {
+      "step": 11,
+      "id": "rocket",
+      "name": "Rocket launch",
+      "summary": "Build the silo, launch a satellite, and finish the base game.",
+      "items": ["rocket-fuel", "processing-unit", "low-density-structure", "satellite", "space-science-pack"],
+      "buildings": ["rocket-silo", "cargo-landing-pad", "nuclear-reactor"],
+      "technologies": ["rocket-silo", "rocket-fuel", "space-science-pack"]
+    }
+  ]
+}

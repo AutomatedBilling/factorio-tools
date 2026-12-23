@@ -2,17 +2,21 @@
 
     py -3 make.py
     py -3 make.py furnace
+    py -3 make.py stone
     py -3 make.py crate
+    py -3 make.py kiln
+    py -3 make.py sheet
 """
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image
 
 from check import check_color, check_shadow
 
@@ -42,14 +46,48 @@ ELECTRIC_FURNACE = Path(
 ELECTRIC_FURNACE_SHADOW = Path(
     r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\data\base\graphics\entity\electric-furnace\electric-furnace-shadow.png"
 )
+STONE_FURNACE = Path(
+    r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\data\base\graphics\entity\stone-furnace\stone-furnace.png"
+)
+STONE_FURNACE_SHADOW = Path(
+    r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\data\base\graphics\entity\stone-furnace\stone-furnace-shadow.png"
+)
+STEEL_FURNACE = Path(
+    r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\data\base\graphics\entity\steel-furnace\steel-furnace.png"
+)
+STEEL_FURNACE_SHADOW = Path(
+    r"C:\Program Files (x86)\Steam\steamapps\common\Factorio\data\base\graphics\entity\steel-furnace\steel-furnace-shadow.png"
+)
 
 FINAL_PX_PER_TILE = 64
 PAD = 4
 # Iron and wooden chests both rest with their opaque bottoms 15.75 screen
 # pixels below the entity position. Match that so the crate sits on the tile.
 STOCK_BOTTOM = 15.75
-# Electric furnace, the stock 3x3 machine, rests at 54.75.
-FURNACE_BOTTOM = 54.75
+# The electric furnace's solid body ends near 43 screen pixels below center.
+# That is the walk line: collision stops the character there. The extra pixels
+# below that on the stock sprite are a thin lip, not a floor you can stand on.
+FURNACE_BOTTOM = 43.0
+# Stock stone furnace stays wide until about 27 screen pixels below center.
+# Below that the official sprite is a thinning lip, not a floor.
+STONE_BOTTOM = 27.0
+# Stock steel furnace stays wide until about 31 screen pixels below center.
+# The pixels below that are a thinning lip.
+STEEL_BOTTOM = 31.0
+
+ATTEMPTS = ("kiln", "dome", "hearth")
+STEEL_BLOCKOUTS = ("bands", "jacket", "pipes")
+
+
+def stone_subject(stem, bottom=STONE_BOTTOM):
+    return {
+        "stem": stem,
+        "bottom": bottom,
+        "graphics": MOD_ROOT / "graphics" / "entity" / stem,
+        "icon": MOD_ROOT / "graphics" / "icons" / f"{stem}.png",
+        "lua": MOD_ROOT / f"{stem}.lua",
+    }
+
 
 SUBJECTS = {
     "crate": {
@@ -65,6 +103,39 @@ SUBJECTS = {
         "graphics": MOD_ROOT / "graphics" / "entity" / "dark-furnace",
         "icon": MOD_ROOT / "graphics" / "icons" / "dark-furnace.png",
         "lua": MOD_ROOT / "dark-furnace.lua",
+    },
+    "stone": stone_subject("cobble-furnace"),
+    "kiln": stone_subject("kiln-furnace"),
+    "dome": stone_subject("dome-furnace"),
+    "cairn": stone_subject("cairn-furnace"),
+    "arch": stone_subject("arch-furnace"),
+    "hearth": stone_subject("hearth-furnace"),
+    "ducts": stone_subject("ducts-furnace", STEEL_BOTTOM),
+    "drum": stone_subject("drum-furnace", STEEL_BOTTOM),
+    "crown": stone_subject("crown-furnace", STEEL_BOTTOM),
+    "bands": stone_subject("bands-furnace", STEEL_BOTTOM),
+    "jacket": stone_subject("jacket-furnace", STEEL_BOTTOM),
+    "pipes": stone_subject("pipes-furnace", STEEL_BOTTOM),
+    "swatches": {
+        "stem": "material-swatches",
+        "bottom": STEEL_BOTTOM,
+        "graphics": MOD_ROOT / "graphics" / "entity" / "material-swatches",
+        "icon": MOD_ROOT / "graphics" / "icons" / "material-swatches.png",
+        "lua": MOD_ROOT / "material-swatches.lua",
+    },
+    "steel-sheet": {
+        "stem": "steel-blockouts",
+        "bottom": STEEL_BOTTOM,
+        "graphics": MOD_ROOT / "graphics" / "entity" / "steel-blockouts",
+        "icon": MOD_ROOT / "graphics" / "icons" / "steel-blockouts.png",
+        "lua": MOD_ROOT / "steel-blockouts.lua",
+    },
+    "sheet": {
+        "stem": "furnace-attempts",
+        "bottom": STONE_BOTTOM,
+        "graphics": MOD_ROOT / "graphics" / "entity" / "furnace-attempts",
+        "icon": MOD_ROOT / "graphics" / "icons" / "furnace-attempts.png",
+        "lua": MOD_ROOT / "furnace-attempts.lua",
     },
 }
 
@@ -222,19 +293,20 @@ def shadow_to_black(shadow: Image.Image, color: Image.Image) -> Image.Image:
             if a < 6:
                 continue
             # Compare against lit catcher ground, which is not always white.
-            # Stock chest shadows sit near alpha 230, so lift the gray hard.
+            # Stock shadows are nearly opaque, with only a one-pixel rim.
             luma = (r + g + b) / 3.0
             darkness = ground - luma
-            if darkness < 8:
+            if darkness < 14:
                 continue
-            # Push the body of the shadow toward stock opacity, and keep a
-            # short fade at the rim so it does not look like a hard stamp.
-            t = min(1.0, darkness / max(ground * 0.42, 1.0))
-            strength = int(max(0, min(255, 36 + t * 194)))
-            if strength < 10:
+            core = ground * 0.18
+            if darkness >= core:
+                strength = 255
+            else:
+                strength = int(darkness / core * 255)
+            if strength < 16:
                 continue
             dest[x, y] = (0, 0, 0, strength)
-    return out.filter(ImageFilter.GaussianBlur(radius=0.55))
+    return out
 
 
 def shift_from_origin(crop_origin, origin, size):
@@ -294,6 +366,8 @@ def composite_preview(subject, color: Image.Image, shadow: Image.Image, color_sh
     PREVIEW.mkdir(parents=True, exist_ok=True)
     if subject == "furnace":
         canvas = Image.new("RGBA", (720, 280), (46, 52, 38, 255))
+    elif subject == "stone" or subject in ATTEMPTS or subject in STEEL_BLOCKOUTS:
+        canvas = Image.new("RGBA", (640, 300), (46, 52, 38, 255))
     else:
         canvas = Image.new("RGBA", (400, 160), (46, 52, 38, 255))
 
@@ -334,6 +408,28 @@ def composite_preview(subject, color: Image.Image, shadow: Image.Image, color_sh
             )
             paste_entity(canvas, stock, stock_shadow, (500, 170), (0.75, 5.75), (11.25, 7.75))
         preview_name = "furnace-beside-electric.png"
+    elif subject == "stone" or subject in ATTEMPTS:
+        paste_entity(canvas, color, shadow, (160, 140), color_shift, shadow_shift)
+        if STONE_FURNACE.exists():
+            stock = Image.open(STONE_FURNACE).convert("RGBA")
+            stock_shadow = (
+                Image.open(STONE_FURNACE_SHADOW).convert("RGBA")
+                if STONE_FURNACE_SHADOW.exists()
+                else None
+            )
+            paste_entity(canvas, stock, stock_shadow, (420, 140), (-0.25, 6.0), (14.5, 13.0))
+        preview_name = f"{subject}-beside-stone.png"
+    elif subject in STEEL_BLOCKOUTS:
+        paste_entity(canvas, color, shadow, (160, 160), color_shift, shadow_shift)
+        if STEEL_FURNACE.exists():
+            stock = Image.open(STEEL_FURNACE).convert("RGBA")
+            stock_shadow = (
+                Image.open(STEEL_FURNACE_SHADOW).convert("RGBA")
+                if STEEL_FURNACE_SHADOW.exists()
+                else None
+            )
+            paste_entity(canvas, stock, stock_shadow, (420, 160), (-1.25, 2.0), (39.25, 11.25))
+        preview_name = f"{subject}-beside-steel.png"
     else:
         paste_entity(canvas, color, shadow, (70, 90), color_shift, shadow_shift)
         if IRON_CHEST.exists():
@@ -377,8 +473,174 @@ def copy_into_mod(subject):
     print("copied into", MOD_ROOT)
 
 
+def read_shifts(stem):
+    text = (OUTPUT / f"{stem}.lua").read_text(encoding="utf-8")
+    found = re.findall(r"util\.by_pixel\(([-\d.]+),\s*([-\d.]+)\)", text)
+    if len(found) < 2:
+        raise SystemExit(f"{stem}.lua is missing sprite shifts")
+    color = (float(found[0][0]), float(found[0][1]))
+    shadow = (float(found[1][0]), float(found[1][1]))
+    return color, shadow
+
+
+def composite_sheet():
+    """One strip: stock stone furnace, then the five attempts, left to right."""
+    from PIL import ImageDraw, ImageFont
+
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    labels = ["Stock"] + [subject.capitalize() for subject in ATTEMPTS]
+    slots = [("stock", STONE_FURNACE, STONE_FURNACE_SHADOW, (-0.25, 6.0), (14.5, 13.0))]
+    for subject in ATTEMPTS:
+        stem = SUBJECTS[subject]["stem"]
+        color_shift, shadow_shift = read_shifts(stem)
+        slots.append(
+            (
+                subject,
+                OUTPUT / f"{stem}.png",
+                OUTPUT / f"{stem}-shadow.png",
+                color_shift,
+                shadow_shift,
+            )
+        )
+
+    canvas = Image.new("RGBA", (120 + len(slots) * 260, 360), (46, 52, 38, 255))
+
+    def paste_shadow(dst, shadow_sprite, origin, shadow_shift_xy):
+        hx = origin[0] + int(round(shadow_shift_xy[0] * 2)) - shadow_sprite.size[0] // 2
+        hy = origin[1] + int(round(shadow_shift_xy[1] * 2)) - shadow_sprite.size[1] // 2
+        overlay = Image.new("RGBA", dst.size, (0, 0, 0, 0))
+        overlay.paste(shadow_sprite, (hx, hy), shadow_sprite)
+        base = dst.load()
+        shade = overlay.load()
+        width, height = dst.size
+        for y in range(height):
+            for x in range(width):
+                alpha = shade[x, y][3]
+                if alpha < 4:
+                    continue
+                r, g, b, a = base[x, y]
+                factor = 1.0 - (alpha / 255.0) * 0.55
+                base[x, y] = (int(r * factor), int(g * factor), int(b * factor), a)
+
+    def paste_entity(dst, sprite, shadow_sprite, origin, shift, shadow_shift_xy):
+        sx = origin[0] + int(round(shift[0] * 2)) - sprite.size[0] // 2
+        sy = origin[1] + int(round(shift[1] * 2)) - sprite.size[1] // 2
+        if shadow_sprite is not None:
+            paste_shadow(dst, shadow_sprite, origin, shadow_shift_xy)
+        dst.alpha_composite(sprite, (sx, sy))
+
+    for index, (label, color_path, shadow_path, color_shift, shadow_shift) in enumerate(slots):
+        if not Path(color_path).exists():
+            raise SystemExit(f"missing {color_path}")
+        color = Image.open(color_path).convert("RGBA")
+        shadow = Image.open(shadow_path).convert("RGBA") if Path(shadow_path).exists() else None
+        paste_entity(canvas, color, shadow, (140 + index * 260, 170), color_shift, shadow_shift)
+
+    big = canvas.resize((canvas.size[0] * 2, canvas.size[1] * 2), Image.Resampling.NEAREST)
+    draw = ImageDraw.Draw(big)
+    try:
+        font = ImageFont.load_default(size=32)
+    except TypeError:
+        font = ImageFont.load_default()
+    for index, label in enumerate(labels):
+        draw.text((80 + index * 520, 24), label, fill=(236, 226, 196, 255), font=font)
+    path = PREVIEW / "furnace-attempts.png"
+    big.save(path)
+    print("preview", path)
+
+
+def composite_steel_sheet():
+    """Stock steel furnace, then the three blockouts."""
+    from PIL import ImageDraw, ImageFont
+
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    labels = ["Stock", "Bands", "Jacket", "Pipes"]
+    slots = [("stock", STEEL_FURNACE, STEEL_FURNACE_SHADOW, (-1.25, 2.0), (39.25, 11.25))]
+    for subject in STEEL_BLOCKOUTS:
+        stem = SUBJECTS[subject]["stem"]
+        color_shift, shadow_shift = read_shifts(stem)
+        slots.append(
+            (
+                subject,
+                OUTPUT / f"{stem}.png",
+                OUTPUT / f"{stem}-shadow.png",
+                color_shift,
+                shadow_shift,
+            )
+        )
+
+    canvas = Image.new("RGBA", (120 + len(slots) * 280, 380), (46, 52, 38, 255))
+
+    def paste_shadow(dst, shadow_sprite, origin, shadow_shift_xy):
+        hx = origin[0] + int(round(shadow_shift_xy[0] * 2)) - shadow_sprite.size[0] // 2
+        hy = origin[1] + int(round(shadow_shift_xy[1] * 2)) - shadow_sprite.size[1] // 2
+        overlay = Image.new("RGBA", dst.size, (0, 0, 0, 0))
+        overlay.paste(shadow_sprite, (hx, hy), shadow_sprite)
+        base = dst.load()
+        shade = overlay.load()
+        width, height = dst.size
+        for y in range(height):
+            for x in range(width):
+                alpha = shade[x, y][3]
+                if alpha < 4:
+                    continue
+                r, g, b, a = base[x, y]
+                factor = 1.0 - (alpha / 255.0) * 0.55
+                base[x, y] = (int(r * factor), int(g * factor), int(b * factor), a)
+
+    def paste_entity(dst, sprite, shadow_sprite, origin, shift, shadow_shift_xy):
+        sx = origin[0] + int(round(shift[0] * 2)) - sprite.size[0] // 2
+        sy = origin[1] + int(round(shift[1] * 2)) - sprite.size[1] // 2
+        if shadow_sprite is not None:
+            paste_shadow(dst, shadow_sprite, origin, shadow_shift_xy)
+        dst.alpha_composite(sprite, (sx, sy))
+
+    for index, (label, color_path, shadow_path, color_shift, shadow_shift) in enumerate(slots):
+        if not Path(color_path).exists():
+            raise SystemExit(f"missing {color_path}")
+        color = Image.open(color_path).convert("RGBA")
+        shadow = Image.open(shadow_path).convert("RGBA") if Path(shadow_path).exists() else None
+        paste_entity(canvas, color, shadow, (150 + index * 280, 190), color_shift, shadow_shift)
+
+    big = canvas.resize((canvas.size[0] * 2, canvas.size[1] * 2), Image.Resampling.NEAREST)
+    draw = ImageDraw.Draw(big)
+    try:
+        font = ImageFont.load_default(size=32)
+    except TypeError:
+        font = ImageFont.load_default()
+    for index, label in enumerate(labels):
+        draw.text((80 + index * 560, 24), label, fill=(236, 226, 196, 255), font=font)
+    path = PREVIEW / "steel-blockouts.png"
+    big.save(path)
+    print("preview", path)
+
+
+def render_swatches():
+    run_blender("swatches")
+    raw = Image.open(OUTPUT / "material-swatches-raw.png").convert("RGBA")
+    scale = FINAL_PX_PER_TILE / 256.0
+    sheet = raw.resize(
+        (max(1, round(raw.size[0] * scale)), max(1, round(raw.size[1] * scale))),
+        Image.Resampling.LANCZOS,
+    )
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    path = PREVIEW / "material-swatches.png"
+    sheet.save(path)
+    print("preview", path)
+    print("order fired-brick, rough-stone, bare-steel, steel-plate, pipe-metal, rust, soot")
+
+
 def main():
     subject = parse_subject()
+    if subject == "sheet":
+        composite_sheet()
+        return
+    if subject == "steel-sheet":
+        composite_steel_sheet()
+        return
+    if subject == "swatches":
+        render_swatches()
+        return
     info = SUBJECTS[subject]
     stem = info["stem"]
     run_blender(subject)

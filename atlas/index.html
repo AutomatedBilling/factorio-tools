@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Gate Browser</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img src="assets/vanilla/icons/rocket-silo.png" alt="">
+        <div>
+          <h1>Atlas Gate Browser</h1>
+          <p>Vanilla Factorio 2.1 · Nauvis · full base catalog</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="modes" id="view-modes" role="tablist" aria-label="View">
+          <button type="button" class="active" data-view="gates">Gates</button>
+          <button type="button" data-view="catalog">Catalog</button>
+        </div>
+        <div class="modes" id="role-modes" role="tablist" aria-label="Role">
+          <button type="button" class="active" data-mode="player">Player</button>
+          <button type="button" data-mode="modder">Modder</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="spine" id="spine" aria-label="Progression gates"></nav>
+      <main class="stage">
+        <div class="stage-head">
+          <div>
+            <h2 id="stage-kicker">Gate</h2>
+            <h3 id="stage-title">Crash landing</h3>
+            <p id="stage-summary"></p>
+          </div>
+          <div class="step-pill" id="stage-step">Step 1 / 11</div>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Filter by name or prototype id">
+        </div>
+        <div class="lanes" id="lanes"></div>
+      </main>
+      <aside class="inspector">
+        <div class="player-only" id="player-inspector"></div>
+        <div class="modder-only" id="modder-inspector"></div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>
+        <button type="button" id="prev">Previous gate</button>
+        <button type="button" id="next">Next gate</button>
+      </div>
+      <div>Click an icon to inspect it. Real size shows native icons and placed building sprites.</div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-card" id="lightbox-body"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

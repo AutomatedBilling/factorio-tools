@@ -2,7 +2,7 @@
 
 ## Goal
 
-Give this workspace a repeatable way to make Factorio entity art from 3D models. An agent should be able to take a brief, produce a model, render Factorio-ready sprites, and hand back files a mod can load.
+Give this workspace a repeatable, AI-first way to make Factorio entity art from 3D models. An agent takes a brief, writes the programs it needs, renders Factorio-ready sprites, and hands back files a mod can load. New assets get new programmatic resources: builders, subjects, checks, Lua, and preview placement. Do not treat the current scripts as a closed list.
 
 The first deliverable is this documentation. The first working proof is a static original crate, rendered with a Factorio camera and shadow, placed in the game next to the wooden chest.
 
@@ -25,14 +25,14 @@ A later working version of Spritemill is successful when all of these are true:
 
 A later milestone adds a turntable. Forest Crawler's 64-facing body is a stretch goal after a static entity already looks at home.
 
-## Non-goals for the first tool
+## Do not
 
-- Replacing iconographer. Item icons stay there unless a later pass renders them from the same model.
-- Copying, recoloring, or tracing Wube sprites.
-- Matching every Space Age shader trick, including asteroid normal maps.
-- A swarm of paid 3D APIs before the local Blender rig exists.
-- Starting with the Forest Crawler body. That is a 64-facing walker with sockets, shadows, and a saw.
-- Shipping a public mod portal pack. This is a local helper.
+- Do not replace iconographer. Item icons stay there unless a later pass renders them from the same model.
+- Do not copy, recolor, or trace Wube sprites.
+- Do not chase every Space Age shader trick, including asteroid normal maps.
+- Do not start a swarm of paid 3D APIs before the local Blender rig exists.
+- Do not start with the Forest Crawler body. That is a 64-facing walker with sockets, shadows, and a saw.
+- Do not ship a public mod portal pack from this folder. This is a local helper.
 
 ## Phased path
 
@@ -62,13 +62,21 @@ New body, stock legs left on `__base__` paths, icons rendered from the same mode
 
 ## Working rules
 
+- Build the program that makes the asset. A new entity gets a subject, a builder, a check, and a preview placement.
+- When in-game feedback names a look or a placement problem, record it in [GROK.md](GROK.md). Do not leave it as a one-time tweak.
 - Judge sprites in Factorio, at the camera distance people play at.
+- Do not leave a fuzzy shadow. Stock shadows are hard and nearly opaque, and they fall straight to the right.
+- Do not let the player walk onto the building. The solid body stops at the walk line of the official entity with the same footprint.
 - Keep color and shadow as separate files.
 - Draw at 64 PNG pixels per tile and set `scale = 0.5`.
-- Cap local Blender jobs. One render at a time until the rig is stable.
+- Do not run many Blender jobs at once. One render at a time until the rig is stable.
 - Write style rules before generating a pile of models.
 - If a generator needs an account or a paid key, stop and ask. Do not sign up on your own.
 
 ## Current status
 
-Phase 1 loaded in game. The crate now has a rim, lid straps, copper band, and a separate shadow. `/spritemill-preview` places it beside a wooden chest and an iron chest. It is still cleaner and flatter than Wube's chests. No paid 3D account is in use.
+The crate and the 3×3 dark furnace still load. The cobble furnace was rejected as flat boxes. Of the five stone attempts, cairn and arch are discarded. Kiln, dome, and hearth are the ones being revised: no gray body showing through the bricks, a chimney instead of a ring of spheres, a dome broken up on purpose, and a hearth made of separate curved-course bricks instead of toroids.
+
+## Next step
+
+Review the revised kiln, dome, and hearth in game, next to the stock stone furnace. Do not bring cairn or arch back. Do not go back to a few flat boxes with one flat color. Do not jump to a complicated assembler or to the Forest Crawler body.

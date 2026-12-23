@@ -1,0 +1,6714 @@
+{
+  "game": "Factorio 2.1.28 base",
+  "scope": "Nauvis, crash to rocket launch, no Space Age",
+  "built": "1798064370",
+  "gates": [
+    {
+      "step": 1,
+      "id": "crash",
+      "name": "Crash landing",
+      "summary": "Hand-mine the starting patch and pick up the first resources.",
+      "trigger": "Start a new Nauvis game",
+      "icon": "assets/vanilla/icons/iron-ore.png",
+      "items": [
+        "coal",
+        "copper-ore",
+        "iron-ore",
+        "raw-fish",
+        "stone",
+        "wood"
+      ],
+      "fluids": [],
+      "buildings": [],
+      "equipment": [],
+      "technologies": []
+    },
+    {
+      "step": 2,
+      "id": "smelting",
+      "name": "First smelting",
+      "summary": "Craft the opening burner machines and turn ore into plates.",
+      "trigger": "Craft furnaces, drills, and plates",
+      "icon": "assets/vanilla/icons/stone-furnace.png",
+      "items": [
+        "blueprint",
+        "blueprint-book",
+        "copper-plate",
+        "copper-wire",
+        "deconstruction-planner",
+        "firearm-magazine",
+        "green-wire",
+        "iron-gear-wheel",
+        "iron-plate",
+        "light-armor",
+        "pistol",
+        "red-wire",
+        "stone-brick",
+        "upgrade-planner"
+      ],
+      "fluids": [],
+      "buildings": [
+        "burner-inserter",
+        "burner-mining-drill",
+        "iron-chest",
+        "stone-furnace",
+        "transport-belt",
+        "wooden-chest"
+      ],
+      "equipment": [],
+      "technologies": []
+    },
+    {
+      "step": 3,
+      "id": "steam-power",
+      "name": "Steam power",
+      "summary": "Craft 50 iron plates to unlock steam power and a boiler line.",
+      "trigger": "Craft 50 iron plates",
+      "icon": "assets/vanilla/icons/steam-engine.png",
+      "items": [],
+      "fluids": [
+        "steam",
+        "water"
+      ],
+      "buildings": [
+        "boiler",
+        "offshore-pump",
+        "pipe",
+        "pipe-to-ground",
+        "steam-engine"
+      ],
+      "equipment": [],
+      "technologies": [
+        "steam-power"
+      ]
+    },
+    {
+      "step": 4,
+      "id": "electronics",
+      "name": "Electronics",
+      "summary": "Craft 10 copper plates to unlock circuits, poles, inserters, and the lab.",
+      "trigger": "Craft 10 copper plates",
+      "icon": "assets/vanilla/icons/electronic-circuit.png",
+      "items": [
+        "copper-cable",
+        "electronic-circuit"
+      ],
+      "fluids": [],
+      "buildings": [
+        "inserter",
+        "lab",
+        "small-electric-pole"
+      ],
+      "equipment": [],
+      "technologies": [
+        "electronics"
+      ]
+    },
+    {
+      "step": 5,
+      "id": "red-science",
+      "name": "Automation science",
+      "summary": "Craft a lab, make red science, and research the first automation techs.",
+      "trigger": "Craft a lab, then automation science",
+      "icon": "assets/vanilla/icons/automation-science-pack.png",
+      "items": [
+        "automation-science-pack",
+        "heavy-armor",
+        "logistic-science-pack",
+        "repair-pack",
+        "shotgun",
+        "shotgun-shell",
+        "steel-plate",
+        "submachine-gun"
+      ],
+      "fluids": [],
+      "buildings": [
+        "assembling-machine-1",
+        "electric-mining-drill",
+        "fast-inserter",
+        "gun-turret",
+        "long-handed-inserter",
+        "radar",
+        "small-lamp",
+        "splitter",
+        "steel-chest",
+        "stone-wall",
+        "underground-belt"
+      ],
+      "equipment": [],
+      "technologies": [
+        "automation",
+        "automation-science-pack",
+        "electric-mining-drill",
+        "fast-inserter",
+        "gun-turret",
+        "heavy-armor",
+        "lamp",
+        "logistic-science-pack",
+        "logistics",
+        "military",
+        "physical-projectile-damage-1",
+        "radar",
+        "repair-pack",
+        "steel-axe",
+        "steel-processing",
+        "stone-wall",
+        "weapon-shooting-speed-1"
+      ]
+    },
+    {
+      "step": 6,
+      "id": "green-science",
+      "name": "Logistic science",
+      "summary": "Green science opens steel, faster logistics, and a larger factory.",
+      "trigger": "Research logistic science pack",
+      "icon": "assets/vanilla/icons/logistic-science-pack.png",
+      "items": [
+        "advanced-circuit",
+        "barrel",
+        "battery",
+        "battery-equipment",
+        "belt-immunity-equipment",
+        "chemical-science-pack",
+        "cliff-explosives",
+        "concrete",
+        "crude-oil-barrel",
+        "efficiency-module",
+        "engine-unit",
+        "explosives",
+        "grenade",
+        "hazard-concrete",
+        "heavy-oil-barrel",
+        "iron-stick",
+        "landfill",
+        "light-oil-barrel",
+        "lubricant-barrel",
+        "military-science-pack",
+        "modular-armor",
+        "night-vision-equipment",
+        "petroleum-gas-barrel",
+        "piercing-rounds-magazine",
+        "plastic-bar",
+        "productivity-module",
+        "refined-concrete",
+        "refined-hazard-concrete",
+        "solar-panel-equipment",
+        "speed-module",
+        "sulfur",
+        "sulfuric-acid-barrel",
+        "water-barrel"
+      ],
+      "fluids": [
+        "crude-oil",
+        "heavy-oil",
+        "light-oil",
+        "lubricant",
+        "petroleum-gas",
+        "sulfuric-acid"
+      ],
+      "buildings": [
+        "accumulator",
+        "arithmetic-combinator",
+        "assembling-machine-2",
+        "big-electric-pole",
+        "bulk-inserter",
+        "car",
+        "cargo-wagon",
+        "constant-combinator",
+        "decider-combinator",
+        "display-panel",
+        "fast-splitter",
+        "fast-transport-belt",
+        "fast-underground-belt",
+        "fluid-wagon",
+        "gate",
+        "locomotive",
+        "medium-electric-pole",
+        "power-switch",
+        "programmable-speaker",
+        "pump",
+        "pumpjack",
+        "rail-chain-signal",
+        "rail-signal",
+        "solar-panel",
+        "steel-furnace",
+        "storage-tank",
+        "straight-rail",
+        "train-stop"
+      ],
+      "equipment": [
+        "night-vision-equipment",
+        "battery-equipment",
+        "solar-panel-equipment",
+        "belt-immunity-equipment"
+      ],
+      "technologies": [
+        "advanced-circuit",
+        "advanced-material-processing",
+        "automated-rail-transportation",
+        "automation-2",
+        "automobilism",
+        "battery",
+        "battery-equipment",
+        "belt-immunity-equipment",
+        "bulk-inserter",
+        "chemical-science-pack",
+        "circuit-network",
+        "cliff-explosives",
+        "concrete",
+        "efficiency-module",
+        "electric-energy-accumulators",
+        "electric-energy-distribution-1",
+        "engine",
+        "explosives",
+        "flammables",
+        "fluid-handling",
+        "fluid-wagon",
+        "gate",
+        "inserter-capacity-bonus-1",
+        "inserter-capacity-bonus-2",
+        "landfill",
+        "logistics-2",
+        "military-2",
+        "military-science-pack",
+        "mining-productivity-1",
+        "modular-armor",
+        "modules",
+        "night-vision-equipment",
+        "oil-gathering",
+        "physical-projectile-damage-2",
+        "plastics",
+        "productivity-module",
+        "railway",
+        "research-speed-1",
+        "research-speed-2",
+        "solar-energy",
+        "solar-panel-equipment",
+        "speed-module",
+        "stronger-explosives-1",
+        "sulfur-processing",
+        "toolbelt",
+        "weapon-shooting-speed-2"
+      ]
+    },
+    {
+      "step": 7,
+      "id": "military",
+      "name": "Military science",
+      "summary": "Walls, turrets, and grey science for safer expansion.",
+      "trigger": "Research military science pack",
+      "icon": "assets/vanilla/icons/military-science-pack.png",
+      "items": [
+        "defender-capsule",
+        "energy-shield-equipment",
+        "flamethrower",
+        "flamethrower-ammo",
+        "rocket",
+        "rocket-launcher"
+      ],
+      "fluids": [],
+      "buildings": [
+        "flamethrower-turret",
+        "land-mine"
+      ],
+      "equipment": [
+        "energy-shield-equipment"
+      ],
+      "technologies": [
+        "defender",
+        "energy-shield-equipment",
+        "flamethrower",
+        "follower-robot-count-1",
+        "follower-robot-count-2",
+        "land-mine",
+        "physical-projectile-damage-3",
+        "physical-projectile-damage-4",
+        "refined-flammables-1",
+        "refined-flammables-2",
+        "rocketry",
+        "stronger-explosives-2",
+        "weapon-shooting-speed-3",
+        "weapon-shooting-speed-4"
+      ]
+    },
+    {
+      "step": 8,
+      "id": "oil",
+      "name": "Oil and chemical science",
+      "summary": "Pump oil, refine it, and start plastic, sulfur, and blue science.",
+      "trigger": "Research oil processing and chemical science",
+      "icon": "assets/vanilla/icons/chemical-science-pack.png",
+      "items": [
+        "battery-mk2-equipment",
+        "cannon-shell",
+        "discharge-defense-equipment",
+        "discharge-defense-remote",
+        "distractor-capsule",
+        "efficiency-module-2",
+        "electric-engine-unit",
+        "energy-shield-mk2-equipment",
+        "exoskeleton-equipment",
+        "explosive-cannon-shell",
+        "explosive-rocket",
+        "flying-robot-frame",
+        "low-density-structure",
+        "personal-laser-defense-equipment",
+        "personal-roboport-equipment",
+        "piercing-shotgun-shell",
+        "poison-capsule",
+        "power-armor",
+        "processing-unit",
+        "production-science-pack",
+        "productivity-module-2",
+        "rocket-fuel",
+        "slowdown-capsule",
+        "solid-fuel",
+        "speed-module-2",
+        "uranium-235",
+        "uranium-238",
+        "uranium-fuel-cell",
+        "uranium-ore",
+        "utility-science-pack"
+      ],
+      "fluids": [],
+      "buildings": [
+        "centrifuge",
+        "chemical-plant",
+        "construction-robot",
+        "electric-furnace",
+        "heat-exchanger",
+        "heat-pipe",
+        "laser-turret",
+        "logistic-robot",
+        "nuclear-reactor",
+        "oil-refinery",
+        "passive-provider-chest",
+        "roboport",
+        "selector-combinator",
+        "steam-turbine",
+        "storage-chest",
+        "substation",
+        "tank"
+      ],
+      "equipment": [
+        "energy-shield-mk2-equipment",
+        "battery-mk2-equipment",
+        "exoskeleton-equipment",
+        "personal-roboport-equipment",
+        "discharge-defense-equipment",
+        "personal-laser-defense-equipment"
+      ],
+      "technologies": [
+        "advanced-combinators",
+        "advanced-material-processing-2",
+        "advanced-oil-processing",
+        "battery-mk2-equipment",
+        "braking-force-1",
+        "braking-force-2",
+        "construction-robotics",
+        "discharge-defense-equipment",
+        "distractor",
+        "efficiency-module-2",
+        "electric-energy-distribution-2",
+        "electric-engine",
+        "energy-shield-mk2-equipment",
+        "exoskeleton-equipment",
+        "explosive-rocketry",
+        "follower-robot-count-3",
+        "inserter-capacity-bonus-3",
+        "laser",
+        "laser-shooting-speed-1",
+        "laser-shooting-speed-2",
+        "laser-shooting-speed-3",
+        "laser-shooting-speed-4",
+        "laser-turret",
+        "laser-weapons-damage-1",
+        "laser-weapons-damage-2",
+        "laser-weapons-damage-3",
+        "laser-weapons-damage-4",
+        "logistic-robotics",
+        "low-density-structure",
+        "lubricant",
+        "military-3",
+        "mining-productivity-2",
+        "nuclear-power",
+        "oil-processing",
+        "personal-laser-defense-equipment",
+        "personal-roboport-equipment",
+        "physical-projectile-damage-5",
+        "power-armor",
+        "processing-unit",
+        "production-science-pack",
+        "productivity-module-2",
+        "refined-flammables-3",
+        "research-speed-3",
+        "research-speed-4",
+        "robotics",
+        "rocket-fuel",
+        "speed-module-2",
+        "stronger-explosives-3",
+        "tank",
+        "uranium-mining",
+        "uranium-processing",
+        "utility-science-pack",
+        "weapon-shooting-speed-5",
+        "worker-robots-speed-1",
+        "worker-robots-speed-2",
+        "worker-robots-storage-1"
+      ]
+    },
+    {
+      "step": 9,
+      "id": "production",
+      "name": "Production science",
+      "summary": "Electric smelting, rails, modules, and purple science.",
+      "trigger": "Research production science pack",
+      "icon": "assets/vanilla/icons/production-science-pack.png",
+      "items": [
+        "depleted-uranium-fuel-cell",
+        "efficiency-module-3",
+        "nuclear-fuel",
+        "productivity-module-3",
+        "speed-module-3"
+      ],
+      "fluids": [],
+      "buildings": [
+        "assembling-machine-3",
+        "beacon",
+        "express-splitter",
+        "express-transport-belt",
+        "express-underground-belt"
+      ],
+      "equipment": [],
+      "technologies": [
+        "automation-3",
+        "braking-force-3",
+        "braking-force-4",
+        "braking-force-5",
+        "coal-liquefaction",
+        "effect-transmission",
+        "efficiency-module-3",
+        "inserter-capacity-bonus-4",
+        "inserter-capacity-bonus-5",
+        "inserter-capacity-bonus-6",
+        "kovarex-enrichment-process",
+        "logistics-3",
+        "nuclear-fuel-reprocessing",
+        "productivity-module-3",
+        "research-speed-5",
+        "speed-module-3",
+        "worker-robots-storage-2"
+      ]
+    },
+    {
+      "step": 10,
+      "id": "utility",
+      "name": "Utility science",
+      "summary": "Processing units, robots, and yellow science.",
+      "trigger": "Research utility science pack",
+      "icon": "assets/vanilla/icons/utility-science-pack.png",
+      "items": [
+        "artillery-shell",
+        "artillery-targeting-remote",
+        "atomic-bomb",
+        "cluster-grenade",
+        "combat-shotgun",
+        "destroyer-capsule",
+        "explosive-uranium-cannon-shell",
+        "fission-reactor-equipment",
+        "personal-roboport-mk2-equipment",
+        "power-armor-mk2",
+        "spidertron-remote",
+        "uranium-cannon-shell",
+        "uranium-rounds-magazine"
+      ],
+      "fluids": [],
+      "buildings": [
+        "active-provider-chest",
+        "artillery-turret",
+        "artillery-wagon",
+        "buffer-chest",
+        "requester-chest",
+        "spidertron"
+      ],
+      "equipment": [
+        "fission-reactor-equipment",
+        "personal-roboport-mk2-equipment"
+      ],
+      "technologies": [
+        "artillery",
+        "atomic-bomb",
+        "braking-force-6",
+        "braking-force-7",
+        "destroyer",
+        "fission-reactor-equipment",
+        "follower-robot-count-4",
+        "inserter-capacity-bonus-7",
+        "laser-shooting-speed-5",
+        "laser-shooting-speed-6",
+        "laser-shooting-speed-7",
+        "laser-weapons-damage-5",
+        "laser-weapons-damage-6",
+        "logistic-system",
+        "military-4",
+        "mining-productivity-3",
+        "personal-roboport-mk2-equipment",
+        "physical-projectile-damage-6",
+        "power-armor-mk2",
+        "refined-flammables-4",
+        "refined-flammables-5",
+        "refined-flammables-6",
+        "research-speed-6",
+        "spidertron",
+        "stronger-explosives-4",
+        "stronger-explosives-5",
+        "stronger-explosives-6",
+        "uranium-ammo",
+        "weapon-shooting-speed-6",
+        "worker-robots-speed-3",
+        "worker-robots-speed-4",
+        "worker-robots-speed-5",
+        "worker-robots-storage-3"
+      ]
+    },
+    {
+      "step": 11,
+      "id": "rocket",
+      "name": "Rocket launch",
+      "summary": "Build the silo, launch a satellite, and finish the base game.",
+      "trigger": "Research rocket silo and launch a satellite",
+      "icon": "assets/vanilla/icons/rocket-silo.png",
+      "items": [
+        "rocket-part",
+        "satellite",
+        "space-science-pack"
+      ],
+      "fluids": [],
+      "buildings": [
+        "cargo-landing-pad",
+        "rocket-silo"
+      ],
+      "equipment": [],
+      "technologies": [
+        "artillery-shell-range-1",
+        "artillery-shell-speed-1",
+        "follower-robot-count-5",
+        "laser-weapons-damage-7",
+        "mining-productivity-4",
+        "physical-projectile-damage-7",
+        "refined-flammables-7",
+        "rocket-silo",
+        "space-science-pack",
+        "stronger-explosives-7",
+        "worker-robots-speed-6"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "advanced-circuit",
+      "kind": "item",
+      "name": "Advanced circuit",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/advanced-circuit.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "artillery-shell",
+      "kind": "item",
+      "name": "Artillery shell",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/artillery-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "artillery-targeting-remote",
+      "kind": "item",
+      "name": "Artillery targeting remote",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/artillery-targeting-remote.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "atomic-bomb",
+      "kind": "item",
+      "name": "Atomic bomb",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/atomic-bomb.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "automation-science-pack",
+      "kind": "item",
+      "name": "Automation science pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/automation-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "barrel",
+      "kind": "item",
+      "name": "Barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "battery",
+      "kind": "item",
+      "name": "Battery",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/battery.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "battery-equipment",
+      "kind": "item",
+      "name": "Personal battery",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/battery-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "battery-mk2-equipment",
+      "kind": "item",
+      "name": "Personal battery MK2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/battery-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "belt-immunity-equipment",
+      "kind": "item",
+      "name": "Belt immunity equipment",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/belt-immunity-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "blueprint",
+      "kind": "item",
+      "name": "Blueprint",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/blueprint.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "blueprint-book",
+      "kind": "item",
+      "name": "Blueprint book",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/blueprint-book.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "cannon-shell",
+      "kind": "item",
+      "name": "Cannon shell",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/cannon-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "chemical-science-pack",
+      "kind": "item",
+      "name": "Chemical science pack",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/chemical-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "cliff-explosives",
+      "kind": "item",
+      "name": "Cliff explosives",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/cliff-explosives.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "cluster-grenade",
+      "kind": "item",
+      "name": "Cluster grenade",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/cluster-grenade.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "coal",
+      "kind": "item",
+      "name": "Coal",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/coal.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "combat-shotgun",
+      "kind": "item",
+      "name": "Combat shotgun",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/combat-shotgun.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "concrete",
+      "kind": "item",
+      "name": "Concrete",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/concrete.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "copper-cable",
+      "kind": "item",
+      "name": "Copper cable",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/icons/copper-cable.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "copper-ore",
+      "kind": "item",
+      "name": "Copper ore",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/copper-ore.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "copper-plate",
+      "kind": "item",
+      "name": "Copper plate",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/copper-plate.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "copper-wire",
+      "kind": "item",
+      "name": "Copper wire",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/copper-wire.png",
+        "width": 56,
+        "height": 56
+      },
+      "placeResult": null
+    },
+    {
+      "id": "crude-oil-barrel",
+      "kind": "item",
+      "name": "Crude oil barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/crude-oil-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "deconstruction-planner",
+      "kind": "item",
+      "name": "Deconstruction planner",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/deconstruction-planner.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "defender-capsule",
+      "kind": "item",
+      "name": "Defender capsule",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/defender-capsule.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "depleted-uranium-fuel-cell",
+      "kind": "item",
+      "name": "Depleted uranium fuel cell",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/depleted-uranium-fuel-cell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "destroyer-capsule",
+      "kind": "item",
+      "name": "Destroyer capsule",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/destroyer-capsule.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "discharge-defense-equipment",
+      "kind": "item",
+      "name": "Discharge defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/discharge-defense-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "discharge-defense-remote",
+      "kind": "item",
+      "name": "Discharge defense remote",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/discharge-defense-remote.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "distractor-capsule",
+      "kind": "item",
+      "name": "Distractor capsule",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/distractor-capsule.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "efficiency-module",
+      "kind": "item",
+      "name": "Efficiency module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/efficiency-module.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "efficiency-module-2",
+      "kind": "item",
+      "name": "Efficiency module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/efficiency-module-2.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "efficiency-module-3",
+      "kind": "item",
+      "name": "Efficiency module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/efficiency-module-3.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "electric-engine-unit",
+      "kind": "item",
+      "name": "Electric engine unit",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/electric-engine-unit.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "electronic-circuit",
+      "kind": "item",
+      "name": "Electronic circuit",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/icons/electronic-circuit.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "energy-shield-equipment",
+      "kind": "item",
+      "name": "Energy shield",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/energy-shield-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "energy-shield-mk2-equipment",
+      "kind": "item",
+      "name": "Energy shield MK2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/energy-shield-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "engine-unit",
+      "kind": "item",
+      "name": "Engine unit",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/engine-unit.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "exoskeleton-equipment",
+      "kind": "item",
+      "name": "Exoskeleton",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/exoskeleton-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "explosive-cannon-shell",
+      "kind": "item",
+      "name": "Explosive cannon shell",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/explosive-cannon-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "explosive-rocket",
+      "kind": "item",
+      "name": "Explosive rocket",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/explosive-rocket.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "explosive-uranium-cannon-shell",
+      "kind": "item",
+      "name": "Explosive uranium cannon shell",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/explosive-uranium-cannon-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "explosives",
+      "kind": "item",
+      "name": "Explosives",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/explosives.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "firearm-magazine",
+      "kind": "item",
+      "name": "Firearm magazine",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/firearm-magazine.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "fission-reactor-equipment",
+      "kind": "item",
+      "name": "Portable fission reactor",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/fission-reactor-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "flamethrower",
+      "kind": "item",
+      "name": "Flamethrower",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/flamethrower.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "flamethrower-ammo",
+      "kind": "item",
+      "name": "Flamethrower ammo",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/flamethrower-ammo.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "flying-robot-frame",
+      "kind": "item",
+      "name": "Flying robot frame",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/flying-robot-frame.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "green-wire",
+      "kind": "item",
+      "name": "Green wire",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/green-wire.png",
+        "width": 56,
+        "height": 56
+      },
+      "placeResult": null
+    },
+    {
+      "id": "grenade",
+      "kind": "item",
+      "name": "Grenade",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/grenade.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "hazard-concrete",
+      "kind": "item",
+      "name": "Hazard concrete",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/hazard-concrete.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "heavy-armor",
+      "kind": "item",
+      "name": "Heavy armor",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/heavy-armor.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "heavy-oil-barrel",
+      "kind": "item",
+      "name": "Heavy oil barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/heavy-oil-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "iron-gear-wheel",
+      "kind": "item",
+      "name": "Iron gear wheel",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/iron-gear-wheel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "iron-ore",
+      "kind": "item",
+      "name": "Iron ore",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/iron-ore.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "iron-plate",
+      "kind": "item",
+      "name": "Iron plate",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/iron-plate.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "iron-stick",
+      "kind": "item",
+      "name": "Iron stick",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/iron-stick.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "landfill",
+      "kind": "item",
+      "name": "Landfill",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/landfill.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "light-armor",
+      "kind": "item",
+      "name": "Light armor",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/light-armor.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "light-oil-barrel",
+      "kind": "item",
+      "name": "Light oil barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/light-oil-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "logistic-science-pack",
+      "kind": "item",
+      "name": "Logistic science pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/logistic-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "low-density-structure",
+      "kind": "item",
+      "name": "Low density structure",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/low-density-structure.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "lubricant-barrel",
+      "kind": "item",
+      "name": "Lubricant barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/lubricant-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "military-science-pack",
+      "kind": "item",
+      "name": "Military science pack",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/military-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "modular-armor",
+      "kind": "item",
+      "name": "Modular armor",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/modular-armor.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "night-vision-equipment",
+      "kind": "item",
+      "name": "Nightvision",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/night-vision-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "nuclear-fuel",
+      "kind": "item",
+      "name": "Nuclear fuel",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/nuclear-fuel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "personal-laser-defense-equipment",
+      "kind": "item",
+      "name": "Personal laser defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/personal-laser-defense-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "personal-roboport-equipment",
+      "kind": "item",
+      "name": "Personal roboport",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/personal-roboport-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "personal-roboport-mk2-equipment",
+      "kind": "item",
+      "name": "Personal roboport MK2",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/personal-roboport-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "petroleum-gas-barrel",
+      "kind": "item",
+      "name": "Petroleum gas barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/petroleum-gas-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "piercing-rounds-magazine",
+      "kind": "item",
+      "name": "Piercing rounds magazine",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/piercing-rounds-magazine.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "piercing-shotgun-shell",
+      "kind": "item",
+      "name": "Piercing shotgun shells",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/piercing-shotgun-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "pistol",
+      "kind": "item",
+      "name": "Pistol",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/pistol.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "plastic-bar",
+      "kind": "item",
+      "name": "Plastic bar",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/plastic-bar.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "poison-capsule",
+      "kind": "item",
+      "name": "Poison capsule",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/poison-capsule.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "power-armor",
+      "kind": "item",
+      "name": "Power armor",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/power-armor.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "power-armor-mk2",
+      "kind": "item",
+      "name": "Power armor MK2",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/power-armor-mk2.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "processing-unit",
+      "kind": "item",
+      "name": "Processing unit",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/processing-unit.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "production-science-pack",
+      "kind": "item",
+      "name": "Production science pack",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/production-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "productivity-module",
+      "kind": "item",
+      "name": "Productivity module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/productivity-module.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "productivity-module-2",
+      "kind": "item",
+      "name": "Productivity module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/productivity-module-2.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "productivity-module-3",
+      "kind": "item",
+      "name": "Productivity module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/productivity-module-3.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "raw-fish",
+      "kind": "item",
+      "name": "Raw fish",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/raw-fish.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "red-wire",
+      "kind": "item",
+      "name": "Red wire",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/red-wire.png",
+        "width": 56,
+        "height": 56
+      },
+      "placeResult": null
+    },
+    {
+      "id": "refined-concrete",
+      "kind": "item",
+      "name": "Refined concrete",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/refined-concrete.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "refined-hazard-concrete",
+      "kind": "item",
+      "name": "Refined hazard concrete",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/refined-hazard-concrete.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "repair-pack",
+      "kind": "item",
+      "name": "Repair pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/repair-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "rocket",
+      "kind": "item",
+      "name": "Rocket",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/rocket.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "rocket-fuel",
+      "kind": "item",
+      "name": "Rocket fuel",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/rocket-fuel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "rocket-launcher",
+      "kind": "item",
+      "name": "Rocket launcher",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/rocket-launcher.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "rocket-part",
+      "kind": "item",
+      "name": "Rocket part",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/icons/rocket-part.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "satellite",
+      "kind": "item",
+      "name": "Satellite",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/icons/satellite.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "shotgun",
+      "kind": "item",
+      "name": "Shotgun",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/shotgun.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "shotgun-shell",
+      "kind": "item",
+      "name": "Shotgun shells",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/shotgun-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "slowdown-capsule",
+      "kind": "item",
+      "name": "Slowdown capsule",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/slowdown-capsule.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "solar-panel-equipment",
+      "kind": "item",
+      "name": "Portable solar panel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/solar-panel-equipment.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "solid-fuel",
+      "kind": "item",
+      "name": "Solid fuel",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/solid-fuel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "space-science-pack",
+      "kind": "item",
+      "name": "Space science pack",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/icons/space-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "speed-module",
+      "kind": "item",
+      "name": "Speed module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/speed-module.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "speed-module-2",
+      "kind": "item",
+      "name": "Speed module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/speed-module-2.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "speed-module-3",
+      "kind": "item",
+      "name": "Speed module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/speed-module-3.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "spidertron-remote",
+      "kind": "item",
+      "name": "Spidertron remote",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/spidertron-remote.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "steel-plate",
+      "kind": "item",
+      "name": "Steel plate",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/steel-plate.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "stone",
+      "kind": "item",
+      "name": "Stone",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/stone.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "stone-brick",
+      "kind": "item",
+      "name": "Stone brick",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/stone-brick.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "submachine-gun",
+      "kind": "item",
+      "name": "Submachine gun",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/submachine-gun.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "sulfur",
+      "kind": "item",
+      "name": "Sulfur",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/sulfur.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "sulfuric-acid-barrel",
+      "kind": "item",
+      "name": "Sulfuric acid barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/sulfuric-acid-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "upgrade-planner",
+      "kind": "item",
+      "name": "Upgrade planner",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/upgrade-planner.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-235",
+      "kind": "item",
+      "name": "Uranium-235",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-235.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-238",
+      "kind": "item",
+      "name": "Uranium-238",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-238.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-cannon-shell",
+      "kind": "item",
+      "name": "Uranium cannon shell",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-cannon-shell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-fuel-cell",
+      "kind": "item",
+      "name": "Uranium fuel cell",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-fuel-cell.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-ore",
+      "kind": "item",
+      "name": "Uranium ore",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-ore.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "uranium-rounds-magazine",
+      "kind": "item",
+      "name": "Uranium rounds magazine",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/uranium-rounds-magazine.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "utility-science-pack",
+      "kind": "item",
+      "name": "Utility science pack",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/utility-science-pack.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "water-barrel",
+      "kind": "item",
+      "name": "Water barrel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/water-barrel.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    },
+    {
+      "id": "wood",
+      "kind": "item",
+      "name": "Wood",
+      "gate": "crash",
+      "icon": {
+        "src": "assets/vanilla/icons/wood.png",
+        "width": 64,
+        "height": 64
+      },
+      "placeResult": null
+    }
+  ],
+  "fluids": [
+    {
+      "id": "crude-oil",
+      "kind": "fluid",
+      "name": "Crude oil",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-crude-oil.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "heavy-oil",
+      "kind": "fluid",
+      "name": "Heavy oil",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-heavy-oil.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "light-oil",
+      "kind": "fluid",
+      "name": "Light oil",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-light-oil.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "lubricant",
+      "kind": "fluid",
+      "name": "Lubricant",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-lubricant.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "petroleum-gas",
+      "kind": "fluid",
+      "name": "Petroleum gas",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-petroleum-gas.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "steam",
+      "kind": "fluid",
+      "name": "Steam",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-steam.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "sulfuric-acid",
+      "kind": "fluid",
+      "name": "Sulfuric acid",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-sulfuric-acid.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "water",
+      "kind": "fluid",
+      "name": "Water",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-water.png",
+        "width": 64,
+        "height": 64
+      }
+    }
+  ],
+  "buildings": [
+    {
+      "id": "accumulator",
+      "kind": "building",
+      "name": "Accumulator",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/accumulator.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/accumulator.png",
+        "width": 89,
+        "height": 105
+      },
+      "entityType": "accumulator",
+      "item": "accumulator"
+    },
+    {
+      "id": "active-provider-chest",
+      "kind": "building",
+      "name": "Active provider chest",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/active-provider-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/active-provider-chest.png",
+        "width": 33,
+        "height": 37
+      },
+      "entityType": "logistic-container",
+      "item": "active-provider-chest"
+    },
+    {
+      "id": "arithmetic-combinator",
+      "kind": "building",
+      "name": "Arithmetic combinator",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/arithmetic-combinator.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/arithmetic-combinator.png",
+        "width": 72,
+        "height": 62
+      },
+      "entityType": "arithmetic-combinator",
+      "item": "arithmetic-combinator"
+    },
+    {
+      "id": "artillery-turret",
+      "kind": "building",
+      "name": "Artillery turret",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/artillery-turret.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/artillery-turret.png",
+        "width": 104,
+        "height": 100
+      },
+      "entityType": "artillery-turret",
+      "item": "artillery-turret"
+    },
+    {
+      "id": "artillery-wagon",
+      "kind": "building",
+      "name": "Artillery wagon",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/artillery-wagon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/artillery-wagon.png",
+        "width": 10,
+        "height": 20
+      },
+      "entityType": "artillery-wagon",
+      "item": "artillery-wagon"
+    },
+    {
+      "id": "assembling-machine-1",
+      "kind": "building",
+      "name": "Assembling machine 1",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/assembling-machine-1.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/assembling-machine-1.png",
+        "width": 99,
+        "height": 92
+      },
+      "entityType": "assembling-machine",
+      "item": "assembling-machine-1"
+    },
+    {
+      "id": "assembling-machine-2",
+      "kind": "building",
+      "name": "Assembling machine 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/assembling-machine-2.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/assembling-machine-2.png",
+        "width": 100,
+        "height": 94
+      },
+      "entityType": "assembling-machine",
+      "item": "assembling-machine-2"
+    },
+    {
+      "id": "assembling-machine-3",
+      "kind": "building",
+      "name": "Assembling machine 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/assembling-machine-3.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/assembling-machine-3.png",
+        "width": 98,
+        "height": 96
+      },
+      "entityType": "assembling-machine",
+      "item": "assembling-machine-3"
+    },
+    {
+      "id": "beacon",
+      "kind": "building",
+      "name": "Beacon",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/beacon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/beacon.png",
+        "width": 106,
+        "height": 96
+      },
+      "entityType": "beacon",
+      "item": "beacon"
+    },
+    {
+      "id": "big-electric-pole",
+      "kind": "building",
+      "name": "Big electric pole",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/big-electric-pole.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/big-electric-pole.png",
+        "width": 74,
+        "height": 156
+      },
+      "entityType": "electric-pole",
+      "item": "big-electric-pole"
+    },
+    {
+      "id": "boiler",
+      "kind": "building",
+      "name": "Boiler",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/boiler.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/boiler.png",
+        "width": 108,
+        "height": 150
+      },
+      "entityType": "boiler",
+      "item": "boiler"
+    },
+    {
+      "id": "buffer-chest",
+      "kind": "building",
+      "name": "Buffer chest",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/buffer-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/buffer-chest.png",
+        "width": 33,
+        "height": 37
+      },
+      "entityType": "logistic-container",
+      "item": "buffer-chest"
+    },
+    {
+      "id": "bulk-inserter",
+      "kind": "building",
+      "name": "Bulk inserter",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/bulk-inserter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/bulk-inserter.png",
+        "width": 52,
+        "height": 40
+      },
+      "entityType": "inserter",
+      "item": "bulk-inserter"
+    },
+    {
+      "id": "burner-inserter",
+      "kind": "building",
+      "name": "Burner inserter",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/burner-inserter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/burner-inserter.png",
+        "width": 52,
+        "height": 40
+      },
+      "entityType": "inserter",
+      "item": "burner-inserter"
+    },
+    {
+      "id": "burner-mining-drill",
+      "kind": "building",
+      "name": "Burner mining drill",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/burner-mining-drill.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/burner-mining-drill.png",
+        "width": 88,
+        "height": 95
+      },
+      "entityType": "mining-drill",
+      "item": "burner-mining-drill"
+    },
+    {
+      "id": "car",
+      "kind": "building",
+      "name": "Car",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/car.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/car.png",
+        "width": 103,
+        "height": 81
+      },
+      "entityType": "car",
+      "item": "car"
+    },
+    {
+      "id": "cargo-landing-pad",
+      "kind": "building",
+      "name": "Cargo landing pad",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/icons/cargo-landing-pad.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/cargo-landing-pad.png",
+        "width": 249,
+        "height": 253
+      },
+      "entityType": "cargo-landing-pad",
+      "item": "cargo-landing-pad"
+    },
+    {
+      "id": "cargo-wagon",
+      "kind": "building",
+      "name": "Cargo wagon",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/cargo-wagon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/cargo-wagon.png",
+        "width": 59,
+        "height": 201
+      },
+      "entityType": "cargo-wagon",
+      "item": "cargo-wagon"
+    },
+    {
+      "id": "centrifuge",
+      "kind": "building",
+      "name": "Centrifuge",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/centrifuge.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/centrifuge.png",
+        "width": 123,
+        "height": 125
+      },
+      "entityType": "assembling-machine",
+      "item": "centrifuge"
+    },
+    {
+      "id": "chemical-plant",
+      "kind": "building",
+      "name": "Chemical plant",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/chemical-plant.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/chemical-plant.png",
+        "width": 102,
+        "height": 146
+      },
+      "entityType": "assembling-machine",
+      "item": "chemical-plant"
+    },
+    {
+      "id": "constant-combinator",
+      "kind": "building",
+      "name": "Constant combinator",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/constant-combinator.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/constant-combinator.png",
+        "width": 57,
+        "height": 51
+      },
+      "entityType": "constant-combinator",
+      "item": "constant-combinator"
+    },
+    {
+      "id": "construction-robot",
+      "kind": "building",
+      "name": "Construction robot",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/construction-robot.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/construction-robot.png",
+        "width": 33,
+        "height": 38
+      },
+      "entityType": "construction-robot",
+      "item": "construction-robot"
+    },
+    {
+      "id": "decider-combinator",
+      "kind": "building",
+      "name": "Decider combinator",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/decider-combinator.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/decider-combinator.png",
+        "width": 78,
+        "height": 66
+      },
+      "entityType": "decider-combinator",
+      "item": "decider-combinator"
+    },
+    {
+      "id": "display-panel",
+      "kind": "building",
+      "name": "Display panel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/display-panel.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/display-panel.png",
+        "width": 64,
+        "height": 64
+      },
+      "entityType": "display-panel",
+      "item": "display-panel"
+    },
+    {
+      "id": "electric-furnace",
+      "kind": "building",
+      "name": "Electric furnace",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/electric-furnace.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/electric-furnace.png",
+        "width": 120,
+        "height": 110
+      },
+      "entityType": "furnace",
+      "item": "electric-furnace"
+    },
+    {
+      "id": "electric-mining-drill",
+      "kind": "building",
+      "name": "Electric mining drill",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/electric-mining-drill.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/electric-mining-drill.png",
+        "width": 118,
+        "height": 107
+      },
+      "entityType": "mining-drill",
+      "item": "electric-mining-drill"
+    },
+    {
+      "id": "express-splitter",
+      "kind": "building",
+      "name": "Express splitter",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/express-splitter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/express-splitter.png",
+        "width": 80,
+        "height": 35
+      },
+      "entityType": "splitter",
+      "item": "express-splitter"
+    },
+    {
+      "id": "express-transport-belt",
+      "kind": "building",
+      "name": "Express transport belt",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/express-transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/express-transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "entityType": "transport-belt",
+      "item": "express-transport-belt"
+    },
+    {
+      "id": "express-underground-belt",
+      "kind": "building",
+      "name": "Express underground belt",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/icons/express-underground-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/express-underground-belt.png",
+        "width": 96,
+        "height": 96
+      },
+      "entityType": "underground-belt",
+      "item": "express-underground-belt"
+    },
+    {
+      "id": "fast-inserter",
+      "kind": "building",
+      "name": "Fast inserter",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fast-inserter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/fast-inserter.png",
+        "width": 52,
+        "height": 40
+      },
+      "entityType": "inserter",
+      "item": "fast-inserter"
+    },
+    {
+      "id": "fast-splitter",
+      "kind": "building",
+      "name": "Fast splitter",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fast-splitter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/fast-splitter.png",
+        "width": 80,
+        "height": 35
+      },
+      "entityType": "splitter",
+      "item": "fast-splitter"
+    },
+    {
+      "id": "fast-transport-belt",
+      "kind": "building",
+      "name": "Fast transport belt",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fast-transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/fast-transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "entityType": "transport-belt",
+      "item": "fast-transport-belt"
+    },
+    {
+      "id": "fast-underground-belt",
+      "kind": "building",
+      "name": "Fast underground belt",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fast-underground-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/fast-underground-belt.png",
+        "width": 96,
+        "height": 96
+      },
+      "entityType": "underground-belt",
+      "item": "fast-underground-belt"
+    },
+    {
+      "id": "flamethrower-turret",
+      "kind": "building",
+      "name": "Flamethrower turret",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/flamethrower-turret.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/flamethrower-turret.png",
+        "width": 109,
+        "height": 118
+      },
+      "entityType": "fluid-turret",
+      "item": "flamethrower-turret"
+    },
+    {
+      "id": "fluid-wagon",
+      "kind": "building",
+      "name": "Fluid wagon",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/fluid-wagon.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/fluid-wagon.png",
+        "width": 10,
+        "height": 20
+      },
+      "entityType": "fluid-wagon",
+      "item": "fluid-wagon"
+    },
+    {
+      "id": "gate",
+      "kind": "building",
+      "name": "Gate",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/gate.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/gate.png",
+        "width": 69,
+        "height": 65
+      },
+      "entityType": "gate",
+      "item": "gate"
+    },
+    {
+      "id": "gun-turret",
+      "kind": "building",
+      "name": "Gun turret",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/gun-turret.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/gun-turret.png",
+        "width": 75,
+        "height": 59
+      },
+      "entityType": "ammo-turret",
+      "item": "gun-turret"
+    },
+    {
+      "id": "heat-exchanger",
+      "kind": "building",
+      "name": "Heat exchanger",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/heat-exchanger.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/heat-exchanger.png",
+        "width": 106,
+        "height": 135
+      },
+      "entityType": "boiler",
+      "item": "heat-exchanger"
+    },
+    {
+      "id": "heat-pipe",
+      "kind": "building",
+      "name": "Heat pipe",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/heat-pipe.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/heat-pipe.png",
+        "width": 32,
+        "height": 32
+      },
+      "entityType": "heat-pipe",
+      "item": "heat-pipe"
+    },
+    {
+      "id": "inserter",
+      "kind": "building",
+      "name": "Inserter",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/icons/inserter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/inserter.png",
+        "width": 52,
+        "height": 40
+      },
+      "entityType": "inserter",
+      "item": "inserter"
+    },
+    {
+      "id": "iron-chest",
+      "kind": "building",
+      "name": "Iron chest",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/iron-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/iron-chest.png",
+        "width": 33,
+        "height": 38
+      },
+      "entityType": "container",
+      "item": "iron-chest"
+    },
+    {
+      "id": "lab",
+      "kind": "building",
+      "name": "Lab",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/icons/lab.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/lab.png",
+        "width": 108,
+        "height": 97
+      },
+      "entityType": "lab",
+      "item": "lab"
+    },
+    {
+      "id": "land-mine",
+      "kind": "building",
+      "name": "Land mine",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/icons/land-mine.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/land-mine.png",
+        "width": 32,
+        "height": 32
+      },
+      "entityType": "land-mine",
+      "item": "land-mine"
+    },
+    {
+      "id": "laser-turret",
+      "kind": "building",
+      "name": "Laser turret",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/laser-turret.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/laser-turret.png",
+        "width": 65,
+        "height": 63
+      },
+      "entityType": "electric-turret",
+      "item": "laser-turret"
+    },
+    {
+      "id": "locomotive",
+      "kind": "building",
+      "name": "Locomotive",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/locomotive.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/locomotive.png",
+        "width": 10,
+        "height": 20
+      },
+      "entityType": "locomotive",
+      "item": "locomotive"
+    },
+    {
+      "id": "logistic-robot",
+      "kind": "building",
+      "name": "Logistic robot",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/logistic-robot.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/logistic-robot.png",
+        "width": 40,
+        "height": 42
+      },
+      "entityType": "logistic-robot",
+      "item": "logistic-robot"
+    },
+    {
+      "id": "long-handed-inserter",
+      "kind": "building",
+      "name": "Long-handed inserter",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/long-handed-inserter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/long-handed-inserter.png",
+        "width": 52,
+        "height": 40
+      },
+      "entityType": "inserter",
+      "item": "long-handed-inserter"
+    },
+    {
+      "id": "medium-electric-pole",
+      "kind": "building",
+      "name": "Medium electric pole",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/medium-electric-pole.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/medium-electric-pole.png",
+        "width": 42,
+        "height": 126
+      },
+      "entityType": "electric-pole",
+      "item": "medium-electric-pole"
+    },
+    {
+      "id": "nuclear-reactor",
+      "kind": "building",
+      "name": "Nuclear reactor",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/nuclear-reactor.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/nuclear-reactor.png",
+        "width": 160,
+        "height": 160
+      },
+      "entityType": "reactor",
+      "item": "nuclear-reactor"
+    },
+    {
+      "id": "offshore-pump",
+      "kind": "building",
+      "name": "Offshore pump",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/offshore-pump.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/offshore-pump.png",
+        "width": 46,
+        "height": 96
+      },
+      "entityType": "offshore-pump",
+      "item": "offshore-pump"
+    },
+    {
+      "id": "oil-refinery",
+      "kind": "building",
+      "name": "Oil refinery",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/oil-refinery.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/oil-refinery.png",
+        "width": 187,
+        "height": 227
+      },
+      "entityType": "assembling-machine",
+      "item": "oil-refinery"
+    },
+    {
+      "id": "passive-provider-chest",
+      "kind": "building",
+      "name": "Passive provider chest",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/passive-provider-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/passive-provider-chest.png",
+        "width": 33,
+        "height": 37
+      },
+      "entityType": "logistic-container",
+      "item": "passive-provider-chest"
+    },
+    {
+      "id": "pipe",
+      "kind": "building",
+      "name": "Pipe",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/pipe.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/pipe.png",
+        "width": 80,
+        "height": 80
+      },
+      "entityType": "pipe",
+      "item": "pipe"
+    },
+    {
+      "id": "pipe-to-ground",
+      "kind": "building",
+      "name": "Pipe to ground",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/pipe-to-ground.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/pipe-to-ground.png",
+        "width": 64,
+        "height": 64
+      },
+      "entityType": "pipe-to-ground",
+      "item": "pipe-to-ground"
+    },
+    {
+      "id": "power-switch",
+      "kind": "building",
+      "name": "Power switch",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/power-switch.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/power-switch.png",
+        "width": 84,
+        "height": 69
+      },
+      "entityType": "power-switch",
+      "item": "power-switch"
+    },
+    {
+      "id": "programmable-speaker",
+      "kind": "building",
+      "name": "Programmable speaker",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/programmable-speaker.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/programmable-speaker.png",
+        "width": 30,
+        "height": 89
+      },
+      "entityType": "programmable-speaker",
+      "item": "programmable-speaker"
+    },
+    {
+      "id": "pump",
+      "kind": "building",
+      "name": "Pump",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/pump.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/pump.png",
+        "width": 96,
+        "height": 96
+      },
+      "entityType": "pump",
+      "item": "pump"
+    },
+    {
+      "id": "pumpjack",
+      "kind": "building",
+      "name": "Pumpjack",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/pumpjack.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/pumpjack.png",
+        "width": 130,
+        "height": 136
+      },
+      "entityType": "mining-drill",
+      "item": "pumpjack"
+    },
+    {
+      "id": "radar",
+      "kind": "building",
+      "name": "Radar",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/radar.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/radar.png",
+        "width": 119,
+        "height": 108
+      },
+      "entityType": "radar",
+      "item": "radar"
+    },
+    {
+      "id": "rail-chain-signal",
+      "kind": "building",
+      "name": "Rail chain signal",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/rail-chain-signal.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/rail-chain-signal.png",
+        "width": 193,
+        "height": 170
+      },
+      "entityType": "rail-chain-signal",
+      "item": "rail-chain-signal"
+    },
+    {
+      "id": "rail-signal",
+      "kind": "building",
+      "name": "Rail signal",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/rail-signal.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/rail-signal.png",
+        "width": 81,
+        "height": 79
+      },
+      "entityType": "rail-signal",
+      "item": "rail-signal"
+    },
+    {
+      "id": "requester-chest",
+      "kind": "building",
+      "name": "Requester chest",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/requester-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/requester-chest.png",
+        "width": 33,
+        "height": 37
+      },
+      "entityType": "logistic-container",
+      "item": "requester-chest"
+    },
+    {
+      "id": "roboport",
+      "kind": "building",
+      "name": "Roboport",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/roboport.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/roboport.png",
+        "width": 114,
+        "height": 138
+      },
+      "entityType": "roboport",
+      "item": "roboport"
+    },
+    {
+      "id": "rocket-silo",
+      "kind": "building",
+      "name": "Rocket silo",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/icons/rocket-silo.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/rocket-silo.png",
+        "width": 314,
+        "height": 306
+      },
+      "entityType": "rocket-silo",
+      "item": "rocket-silo"
+    },
+    {
+      "id": "selector-combinator",
+      "kind": "building",
+      "name": "Selector combinator",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/selector-combinator.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/selector-combinator.png",
+        "width": 77,
+        "height": 80
+      },
+      "entityType": "selector-combinator",
+      "item": "selector-combinator"
+    },
+    {
+      "id": "small-electric-pole",
+      "kind": "building",
+      "name": "Small electric pole",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/icons/small-electric-pole.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/small-electric-pole.png",
+        "width": 36,
+        "height": 110
+      },
+      "entityType": "electric-pole",
+      "item": "small-electric-pole"
+    },
+    {
+      "id": "small-lamp",
+      "kind": "building",
+      "name": "Lamp",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/small-lamp.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/small-lamp.png",
+        "width": 45,
+        "height": 39
+      },
+      "entityType": "lamp",
+      "item": "small-lamp"
+    },
+    {
+      "id": "solar-panel",
+      "kind": "building",
+      "name": "Solar panel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/solar-panel.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/solar-panel.png",
+        "width": 115,
+        "height": 112
+      },
+      "entityType": "solar-panel",
+      "item": "solar-panel"
+    },
+    {
+      "id": "spidertron",
+      "kind": "building",
+      "name": "Spidertron",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/icons/spidertron.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/spidertron.png",
+        "width": 66,
+        "height": 69
+      },
+      "entityType": "spider-vehicle",
+      "item": "spidertron"
+    },
+    {
+      "id": "splitter",
+      "kind": "building",
+      "name": "Splitter",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/splitter.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/splitter.png",
+        "width": 80,
+        "height": 35
+      },
+      "entityType": "splitter",
+      "item": "splitter"
+    },
+    {
+      "id": "steam-engine",
+      "kind": "building",
+      "name": "Steam engine",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/icons/steam-engine.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/steam-engine.png",
+        "width": 176,
+        "height": 128
+      },
+      "entityType": "generator",
+      "item": "steam-engine"
+    },
+    {
+      "id": "steam-turbine",
+      "kind": "building",
+      "name": "Steam turbine",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/steam-turbine.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/steam-turbine.png",
+        "width": 108,
+        "height": 187
+      },
+      "entityType": "generator",
+      "item": "steam-turbine"
+    },
+    {
+      "id": "steel-chest",
+      "kind": "building",
+      "name": "Steel chest",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/steel-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/steel-chest.png",
+        "width": 32,
+        "height": 40
+      },
+      "entityType": "container",
+      "item": "steel-chest"
+    },
+    {
+      "id": "steel-furnace",
+      "kind": "building",
+      "name": "Steel furnace",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/steel-furnace.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/steel-furnace.png",
+        "width": 86,
+        "height": 87
+      },
+      "entityType": "furnace",
+      "item": "steel-furnace"
+    },
+    {
+      "id": "stone-furnace",
+      "kind": "building",
+      "name": "Stone furnace",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/stone-furnace.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/stone-furnace.png",
+        "width": 76,
+        "height": 73
+      },
+      "entityType": "furnace",
+      "item": "stone-furnace"
+    },
+    {
+      "id": "stone-wall",
+      "kind": "building",
+      "name": "Wall",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/stone-wall.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/stone-wall.png",
+        "width": 58,
+        "height": 64
+      },
+      "entityType": "wall",
+      "item": "stone-wall"
+    },
+    {
+      "id": "storage-chest",
+      "kind": "building",
+      "name": "Storage chest",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/storage-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/storage-chest.png",
+        "width": 33,
+        "height": 37
+      },
+      "entityType": "logistic-container",
+      "item": "storage-chest"
+    },
+    {
+      "id": "storage-tank",
+      "kind": "building",
+      "name": "Storage tank",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/storage-tank.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/storage-tank.png",
+        "width": 110,
+        "height": 118
+      },
+      "entityType": "storage-tank",
+      "item": "storage-tank"
+    },
+    {
+      "id": "straight-rail",
+      "kind": "building",
+      "name": "Straight rail",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/rail.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/straight-rail.png",
+        "width": 192,
+        "height": 192
+      },
+      "entityType": "straight-rail",
+      "item": "rail"
+    },
+    {
+      "id": "substation",
+      "kind": "building",
+      "name": "Substation",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/substation.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/substation.png",
+        "width": 69,
+        "height": 135
+      },
+      "entityType": "electric-pole",
+      "item": "substation"
+    },
+    {
+      "id": "tank",
+      "kind": "building",
+      "name": "Tank",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/icons/tank.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/tank.png",
+        "width": 130,
+        "height": 105
+      },
+      "entityType": "car",
+      "item": "tank"
+    },
+    {
+      "id": "train-stop",
+      "kind": "building",
+      "name": "Train stop",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/icons/train-stop.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/train-stop.png",
+        "width": 193,
+        "height": 188
+      },
+      "entityType": "train-stop",
+      "item": "train-stop"
+    },
+    {
+      "id": "transport-belt",
+      "kind": "building",
+      "name": "Transport belt",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/transport-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "entityType": "transport-belt",
+      "item": "transport-belt"
+    },
+    {
+      "id": "underground-belt",
+      "kind": "building",
+      "name": "Underground belt",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/icons/underground-belt.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/underground-belt.png",
+        "width": 96,
+        "height": 96
+      },
+      "entityType": "underground-belt",
+      "item": "underground-belt"
+    },
+    {
+      "id": "wooden-chest",
+      "kind": "building",
+      "name": "Wooden chest",
+      "gate": "smelting",
+      "icon": {
+        "src": "assets/vanilla/icons/wooden-chest.png",
+        "width": 64,
+        "height": 64
+      },
+      "sprite": {
+        "src": "assets/vanilla/entities/wooden-chest.png",
+        "width": 31,
+        "height": 36
+      },
+      "entityType": "container",
+      "item": "wooden-chest"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "night-vision-equipment",
+      "kind": "equipment",
+      "name": "Nightvision",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/equipment/night-vision-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "energy-shield-equipment",
+      "kind": "equipment",
+      "name": "Energy shield",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/equipment/energy-shield-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "energy-shield-mk2-equipment",
+      "kind": "equipment",
+      "name": "Energy shield MK2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/energy-shield-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "battery-equipment",
+      "kind": "equipment",
+      "name": "Personal battery",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/equipment/battery-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "battery-mk2-equipment",
+      "kind": "equipment",
+      "name": "Personal battery MK2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/battery-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "solar-panel-equipment",
+      "kind": "equipment",
+      "name": "Portable solar panel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/equipment/solar-panel-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "fission-reactor-equipment",
+      "kind": "equipment",
+      "name": "Portable fission reactor",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/equipment/fission-reactor-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "exoskeleton-equipment",
+      "kind": "equipment",
+      "name": "Exoskeleton",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/exoskeleton-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "personal-roboport-equipment",
+      "kind": "equipment",
+      "name": "Personal roboport",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/personal-roboport-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "personal-roboport-mk2-equipment",
+      "kind": "equipment",
+      "name": "Personal roboport MK2",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/equipment/personal-roboport-mk2-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "belt-immunity-equipment",
+      "kind": "equipment",
+      "name": "Belt immunity equipment",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/equipment/belt-immunity-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "discharge-defense-equipment",
+      "kind": "equipment",
+      "name": "Discharge defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/discharge-defense-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": "personal-laser-defense-equipment",
+      "kind": "equipment",
+      "name": "Personal laser defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/equipment/personal-laser-defense-equipment.png",
+        "width": 64,
+        "height": 64
+      }
+    }
+  ],
+  "technologies": [
+    {
+      "id": "advanced-circuit",
+      "kind": "technology",
+      "name": "Advanced circuit",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/advanced-circuit.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "plastics"
+      ]
+    },
+    {
+      "id": "advanced-combinators",
+      "kind": "technology",
+      "name": "Advanced combinators",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/advanced-combinators.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "circuit-network",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "advanced-material-processing",
+      "kind": "technology",
+      "name": "Advanced material processing",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/advanced-material-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "advanced-material-processing-2",
+      "kind": "technology",
+      "name": "Advanced material processing 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/advanced-material-processing-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-material-processing",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "advanced-oil-processing",
+      "kind": "technology",
+      "name": "Advanced oil processing",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/advanced-oil-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "artillery",
+      "kind": "technology",
+      "name": "Artillery",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/artillery.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-4",
+        "tank",
+        "concrete",
+        "radar"
+      ]
+    },
+    {
+      "id": "artillery-shell-range-1",
+      "kind": "technology",
+      "name": "Artillery shell range",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/artillery-shell-range-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "artillery",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "artillery-shell-speed-1",
+      "kind": "technology",
+      "name": "Artillery shell shooting speed",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/artillery-shell-speed-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "artillery",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "atomic-bomb",
+      "kind": "technology",
+      "name": "Atomic bomb",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/atomic-bomb.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-4",
+        "kovarex-enrichment-process",
+        "rocketry"
+      ]
+    },
+    {
+      "id": "automated-rail-transportation",
+      "kind": "technology",
+      "name": "Automated rail transportation",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/automated-rail-transportation.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "railway"
+      ]
+    },
+    {
+      "id": "automation",
+      "kind": "technology",
+      "name": "Automation",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/automation.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "automation-2",
+      "kind": "technology",
+      "name": "Automation 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/automation-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation",
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "automation-3",
+      "kind": "technology",
+      "name": "Automation 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/automation-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "speed-module",
+        "production-science-pack",
+        "electric-engine"
+      ]
+    },
+    {
+      "id": "automation-science-pack",
+      "kind": "technology",
+      "name": "Automation science pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/automation-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steam-power",
+        "electronics"
+      ]
+    },
+    {
+      "id": "automobilism",
+      "kind": "technology",
+      "name": "Automobilism",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/automobilism.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistics-2",
+        "engine"
+      ]
+    },
+    {
+      "id": "battery",
+      "kind": "technology",
+      "name": "Battery",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/battery.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "sulfur-processing"
+      ]
+    },
+    {
+      "id": "battery-equipment",
+      "kind": "technology",
+      "name": "Personal battery",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/battery-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "battery",
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "battery-mk2-equipment",
+      "kind": "technology",
+      "name": "Personal battery MK2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/battery-mk2-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "battery-equipment",
+        "low-density-structure",
+        "power-armor"
+      ]
+    },
+    {
+      "id": "belt-immunity-equipment",
+      "kind": "technology",
+      "name": "Belt immunity equipment",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/belt-immunity-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "braking-force-1",
+      "kind": "technology",
+      "name": "Braking force 1",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "railway",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "braking-force-2",
+      "kind": "technology",
+      "name": "Braking force 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-1"
+      ]
+    },
+    {
+      "id": "braking-force-3",
+      "kind": "technology",
+      "name": "Braking force 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-2",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "braking-force-4",
+      "kind": "technology",
+      "name": "Braking force 4",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-3"
+      ]
+    },
+    {
+      "id": "braking-force-5",
+      "kind": "technology",
+      "name": "Braking force 5",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-4"
+      ]
+    },
+    {
+      "id": "braking-force-6",
+      "kind": "technology",
+      "name": "Braking force 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-5",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "braking-force-7",
+      "kind": "technology",
+      "name": "Braking force 7",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/braking-force-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "braking-force-6"
+      ]
+    },
+    {
+      "id": "bulk-inserter",
+      "kind": "technology",
+      "name": "Bulk inserter",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/bulk-inserter.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "fast-inserter",
+        "logistics-2",
+        "advanced-circuit"
+      ]
+    },
+    {
+      "id": "chemical-science-pack",
+      "kind": "technology",
+      "name": "Chemical science pack",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/chemical-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-circuit",
+        "sulfur-processing"
+      ]
+    },
+    {
+      "id": "circuit-network",
+      "kind": "technology",
+      "name": "Circuit network",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/circuit-network.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "cliff-explosives",
+      "kind": "technology",
+      "name": "Cliff explosives",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/cliff-explosives.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "explosives",
+        "military-2"
+      ]
+    },
+    {
+      "id": "coal-liquefaction",
+      "kind": "technology",
+      "name": "Coal liquefaction",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/coal-liquefaction.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-oil-processing",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "concrete",
+      "kind": "technology",
+      "name": "Concrete",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/concrete.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-material-processing",
+        "automation-2"
+      ]
+    },
+    {
+      "id": "construction-robotics",
+      "kind": "technology",
+      "name": "Construction robotics",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/construction-robotics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "defender",
+      "kind": "technology",
+      "name": "Defender",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/defender.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "destroyer",
+      "kind": "technology",
+      "name": "Destroyer",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/destroyer.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-4",
+        "distractor",
+        "speed-module"
+      ]
+    },
+    {
+      "id": "discharge-defense-equipment",
+      "kind": "technology",
+      "name": "Discharge defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/discharge-defense-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-turret",
+        "military-3",
+        "power-armor",
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "distractor",
+      "kind": "technology",
+      "name": "Distractor",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/distractor.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "defender",
+        "military-3",
+        "laser"
+      ]
+    },
+    {
+      "id": "effect-transmission",
+      "kind": "technology",
+      "name": "Effect transmission",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/effect-transmission.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "processing-unit",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "efficiency-module",
+      "kind": "technology",
+      "name": "Efficiency module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/efficiency-module.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "modules"
+      ]
+    },
+    {
+      "id": "efficiency-module-2",
+      "kind": "technology",
+      "name": "Efficiency module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/efficiency-module-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "efficiency-module",
+        "processing-unit"
+      ]
+    },
+    {
+      "id": "efficiency-module-3",
+      "kind": "technology",
+      "name": "Efficiency module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/efficiency-module-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "efficiency-module-2",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "electric-energy-accumulators",
+      "kind": "technology",
+      "name": "Electric energy accumulators",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/electric-energy-accumulators.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "electric-energy-distribution-1",
+        "battery"
+      ]
+    },
+    {
+      "id": "electric-energy-distribution-1",
+      "kind": "technology",
+      "name": "Electric energy distribution 1",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/electric-energy-distribution-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "electric-energy-distribution-2",
+      "kind": "technology",
+      "name": "Electric energy distribution 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/electric-energy-distribution-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "electric-energy-distribution-1",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "electric-engine",
+      "kind": "technology",
+      "name": "Electric engine",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/electric-engine.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "lubricant"
+      ]
+    },
+    {
+      "id": "electric-mining-drill",
+      "kind": "technology",
+      "name": "Electric mining drill",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/electric-mining-drill.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "electronics",
+      "kind": "technology",
+      "name": "Electronics",
+      "gate": "electronics",
+      "icon": {
+        "src": "assets/vanilla/technology/electronics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": []
+    },
+    {
+      "id": "energy-shield-equipment",
+      "kind": "technology",
+      "name": "Energy shield equipment",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/energy-shield-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "solar-panel-equipment",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "energy-shield-mk2-equipment",
+      "kind": "technology",
+      "name": "Energy shield MK2 equipment",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/energy-shield-mk2-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "energy-shield-equipment",
+        "military-3",
+        "low-density-structure",
+        "power-armor"
+      ]
+    },
+    {
+      "id": "engine",
+      "kind": "technology",
+      "name": "Engine",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/engine.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "exoskeleton-equipment",
+      "kind": "technology",
+      "name": "Exoskeleton equipment",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/exoskeleton-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "processing-unit",
+        "electric-engine",
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "explosive-rocketry",
+      "kind": "technology",
+      "name": "Explosive rocketry",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/explosive-rocketry.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "rocketry",
+        "military-3"
+      ]
+    },
+    {
+      "id": "explosives",
+      "kind": "technology",
+      "name": "Explosives",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/explosives.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "sulfur-processing"
+      ]
+    },
+    {
+      "id": "fast-inserter",
+      "kind": "technology",
+      "name": "Fast inserter",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/fast-inserter.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "fission-reactor-equipment",
+      "kind": "technology",
+      "name": "Portable fission reactor",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/fission-reactor-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "utility-science-pack",
+        "power-armor",
+        "military-science-pack",
+        "nuclear-power"
+      ]
+    },
+    {
+      "id": "flamethrower",
+      "kind": "technology",
+      "name": "Flamethrower",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/flamethrower.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "flammables",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "flammables",
+      "kind": "technology",
+      "name": "Flammables",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/flammables.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "oil-processing"
+      ]
+    },
+    {
+      "id": "fluid-handling",
+      "kind": "technology",
+      "name": "Fluid handling",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/fluid-handling.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-2",
+        "engine"
+      ]
+    },
+    {
+      "id": "fluid-wagon",
+      "kind": "technology",
+      "name": "Fluid wagon",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/fluid-wagon.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "railway",
+        "fluid-handling"
+      ]
+    },
+    {
+      "id": "follower-robot-count-1",
+      "kind": "technology",
+      "name": "Follower robot count 1",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/follower-robot-count-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "defender"
+      ]
+    },
+    {
+      "id": "follower-robot-count-2",
+      "kind": "technology",
+      "name": "Follower robot count 2",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/follower-robot-count-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "follower-robot-count-1"
+      ]
+    },
+    {
+      "id": "follower-robot-count-3",
+      "kind": "technology",
+      "name": "Follower robot count 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/follower-robot-count-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "follower-robot-count-2",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "follower-robot-count-4",
+      "kind": "technology",
+      "name": "Follower robot count 4",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/follower-robot-count-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "follower-robot-count-3",
+        "destroyer"
+      ]
+    },
+    {
+      "id": "follower-robot-count-5",
+      "kind": "technology",
+      "name": "Follower robot count",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/follower-robot-count-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "follower-robot-count-4",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "gate",
+      "kind": "technology",
+      "name": "Gate",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/gate.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stone-wall",
+        "military-2"
+      ]
+    },
+    {
+      "id": "gun-turret",
+      "kind": "technology",
+      "name": "Gun turret",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/gun-turret.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "heavy-armor",
+      "kind": "technology",
+      "name": "Heavy armor",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/heavy-armor.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military",
+        "steel-processing"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-1",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 1",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "bulk-inserter"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-2",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-1"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-3",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-2",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-4",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 4",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-3",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-5",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 5",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-4"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-6",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 6",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-5"
+      ]
+    },
+    {
+      "id": "inserter-capacity-bonus-7",
+      "kind": "technology",
+      "name": "Inserter capacity bonus 7",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/inserter-capacity-bonus-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "inserter-capacity-bonus-6",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "kovarex-enrichment-process",
+      "kind": "technology",
+      "name": "Kovarex enrichment process",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/kovarex-enrichment-process.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "production-science-pack",
+        "uranium-processing",
+        "rocket-fuel"
+      ]
+    },
+    {
+      "id": "lamp",
+      "kind": "technology",
+      "name": "Lamp",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/lamp.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "land-mine",
+      "kind": "technology",
+      "name": "Land mines",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/land-mine.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "explosives",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "landfill",
+      "kind": "technology",
+      "name": "Landfill",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/landfill.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "laser",
+      "kind": "technology",
+      "name": "Laser",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "battery",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-1",
+      "kind": "technology",
+      "name": "Laser shooting speed 1",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-2",
+      "kind": "technology",
+      "name": "Laser shooting speed 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-1"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-3",
+      "kind": "technology",
+      "name": "Laser shooting speed 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-2"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-4",
+      "kind": "technology",
+      "name": "Laser shooting speed 4",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-3"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-5",
+      "kind": "technology",
+      "name": "Laser shooting speed 5",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-4",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-6",
+      "kind": "technology",
+      "name": "Laser shooting speed 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-5"
+      ]
+    },
+    {
+      "id": "laser-shooting-speed-7",
+      "kind": "technology",
+      "name": "Laser shooting speed 7",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-shooting-speed-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-shooting-speed-6"
+      ]
+    },
+    {
+      "id": "laser-turret",
+      "kind": "technology",
+      "name": "Laser turret",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-turret.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-1",
+      "kind": "technology",
+      "name": "Energy weapons damage 1",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-2",
+      "kind": "technology",
+      "name": "Energy weapons damage 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-1"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-3",
+      "kind": "technology",
+      "name": "Energy weapons damage 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-2"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-4",
+      "kind": "technology",
+      "name": "Energy weapons damage 4",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-3"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-5",
+      "kind": "technology",
+      "name": "Energy weapons damage 5",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-4",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-6",
+      "kind": "technology",
+      "name": "Energy weapons damage 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-5"
+      ]
+    },
+    {
+      "id": "laser-weapons-damage-7",
+      "kind": "technology",
+      "name": "Energy weapons damage",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/laser-weapons-damage-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-weapons-damage-6",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "logistic-robotics",
+      "kind": "technology",
+      "name": "Logistic robotics",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/logistic-robotics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "logistic-science-pack",
+      "kind": "technology",
+      "name": "Logistic science pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/logistic-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "logistic-system",
+      "kind": "technology",
+      "name": "Logistic system",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/logistic-system.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "utility-science-pack",
+        "logistic-robotics"
+      ]
+    },
+    {
+      "id": "logistics",
+      "kind": "technology",
+      "name": "Logistics",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/logistics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "logistics-2",
+      "kind": "technology",
+      "name": "Logistics 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/logistics-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistics",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "logistics-3",
+      "kind": "technology",
+      "name": "Logistics 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/logistics-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "production-science-pack",
+        "lubricant"
+      ]
+    },
+    {
+      "id": "low-density-structure",
+      "kind": "technology",
+      "name": "Low density structure",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/low-density-structure.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-material-processing",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "lubricant",
+      "kind": "technology",
+      "name": "Lubricant",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/lubricant.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-oil-processing"
+      ]
+    },
+    {
+      "id": "military",
+      "kind": "technology",
+      "name": "Military",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/military.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "military-2",
+      "kind": "technology",
+      "name": "Military 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/military-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military",
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "military-3",
+      "kind": "technology",
+      "name": "Military 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/military-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "chemical-science-pack",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "military-4",
+      "kind": "technology",
+      "name": "Military 4",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/military-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-3",
+        "utility-science-pack",
+        "explosives"
+      ]
+    },
+    {
+      "id": "military-science-pack",
+      "kind": "technology",
+      "name": "Military science pack",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/military-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-2",
+        "stone-wall"
+      ]
+    },
+    {
+      "id": "mining-productivity-1",
+      "kind": "technology",
+      "name": "Mining productivity 1",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/mining-productivity-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-circuit"
+      ]
+    },
+    {
+      "id": "mining-productivity-2",
+      "kind": "technology",
+      "name": "Mining productivity 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/mining-productivity-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "mining-productivity-1",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "mining-productivity-3",
+      "kind": "technology",
+      "name": "Mining productivity 3",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/mining-productivity-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "mining-productivity-2",
+        "production-science-pack",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "mining-productivity-4",
+      "kind": "technology",
+      "name": "Mining productivity",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/mining-productivity-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "mining-productivity-3",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "modular-armor",
+      "kind": "technology",
+      "name": "Modular armor",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/modular-armor.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "heavy-armor",
+        "advanced-circuit"
+      ]
+    },
+    {
+      "id": "modules",
+      "kind": "technology",
+      "name": "Modules",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/modules.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "advanced-circuit"
+      ]
+    },
+    {
+      "id": "night-vision-equipment",
+      "kind": "technology",
+      "name": "Nightvision equipment",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/night-vision-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "nuclear-fuel-reprocessing",
+      "kind": "technology",
+      "name": "Nuclear fuel reprocessing",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/nuclear-fuel-reprocessing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "nuclear-power",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "nuclear-power",
+      "kind": "technology",
+      "name": "Nuclear power",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/nuclear-power.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "uranium-processing"
+      ]
+    },
+    {
+      "id": "oil-gathering",
+      "kind": "technology",
+      "name": "Oil gathering",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/oil-gathering.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "fluid-handling"
+      ]
+    },
+    {
+      "id": "oil-processing",
+      "kind": "technology",
+      "name": "Oil processing",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/oil-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "oil-gathering"
+      ]
+    },
+    {
+      "id": "personal-laser-defense-equipment",
+      "kind": "technology",
+      "name": "Personal laser defense",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/personal-laser-defense-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "laser-turret",
+        "military-3",
+        "low-density-structure",
+        "power-armor",
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "personal-roboport-equipment",
+      "kind": "technology",
+      "name": "Personal roboport",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/personal-roboport-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "construction-robotics",
+        "solar-panel-equipment"
+      ]
+    },
+    {
+      "id": "personal-roboport-mk2-equipment",
+      "kind": "technology",
+      "name": "Personal roboport MK2",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/personal-roboport-mk2-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "personal-roboport-equipment",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-1",
+      "kind": "technology",
+      "name": "Physical projectile damage 1",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-2",
+      "kind": "technology",
+      "name": "Physical projectile damage 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-1",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-3",
+      "kind": "technology",
+      "name": "Physical projectile damage 3",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-2",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-4",
+      "kind": "technology",
+      "name": "Physical projectile damage 4",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-3"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-5",
+      "kind": "technology",
+      "name": "Physical projectile damage 5",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-4",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-6",
+      "kind": "technology",
+      "name": "Physical projectile damage 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-5",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "physical-projectile-damage-7",
+      "kind": "technology",
+      "name": "Physical projectile damage",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/physical-projectile-damage-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "physical-projectile-damage-6",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "plastics",
+      "kind": "technology",
+      "name": "Plastics",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/plastics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "oil-processing"
+      ]
+    },
+    {
+      "id": "power-armor",
+      "kind": "technology",
+      "name": "Power armor",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/power-armor.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "modular-armor",
+        "electric-engine",
+        "processing-unit"
+      ]
+    },
+    {
+      "id": "power-armor-mk2",
+      "kind": "technology",
+      "name": "Power armor MK2",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/power-armor-mk2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "power-armor",
+        "military-4",
+        "speed-module-2",
+        "efficiency-module-2"
+      ]
+    },
+    {
+      "id": "processing-unit",
+      "kind": "technology",
+      "name": "Processing unit",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/processing-unit.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "production-science-pack",
+      "kind": "technology",
+      "name": "Production science pack",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/production-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "productivity-module",
+        "advanced-material-processing-2",
+        "railway"
+      ]
+    },
+    {
+      "id": "productivity-module",
+      "kind": "technology",
+      "name": "Productivity module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/productivity-module.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "modules"
+      ]
+    },
+    {
+      "id": "productivity-module-2",
+      "kind": "technology",
+      "name": "Productivity module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/productivity-module-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "productivity-module",
+        "processing-unit"
+      ]
+    },
+    {
+      "id": "productivity-module-3",
+      "kind": "technology",
+      "name": "Productivity module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/productivity-module-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "productivity-module-2",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "radar",
+      "kind": "technology",
+      "name": "Radar",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/radar.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "railway",
+      "kind": "technology",
+      "name": "Railway",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/railway.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistics-2",
+        "engine"
+      ]
+    },
+    {
+      "id": "refined-flammables-1",
+      "kind": "technology",
+      "name": "Refined flammables 1",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "flamethrower"
+      ]
+    },
+    {
+      "id": "refined-flammables-2",
+      "kind": "technology",
+      "name": "Refined flammables 2",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-1"
+      ]
+    },
+    {
+      "id": "refined-flammables-3",
+      "kind": "technology",
+      "name": "Refined flammables 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-2",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "refined-flammables-4",
+      "kind": "technology",
+      "name": "Refined flammables 4",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-3",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "refined-flammables-5",
+      "kind": "technology",
+      "name": "Refined flammables 5",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-4"
+      ]
+    },
+    {
+      "id": "refined-flammables-6",
+      "kind": "technology",
+      "name": "Refined flammables 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-5"
+      ]
+    },
+    {
+      "id": "refined-flammables-7",
+      "kind": "technology",
+      "name": "Refined flammables",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/refined-flammables-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "refined-flammables-6",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "repair-pack",
+      "kind": "technology",
+      "name": "Repair pack",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/repair-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "research-speed-1",
+      "kind": "technology",
+      "name": "Lab research speed 1",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-2"
+      ]
+    },
+    {
+      "id": "research-speed-2",
+      "kind": "technology",
+      "name": "Lab research speed 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "research-speed-1"
+      ]
+    },
+    {
+      "id": "research-speed-3",
+      "kind": "technology",
+      "name": "Lab research speed 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "research-speed-2",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "research-speed-4",
+      "kind": "technology",
+      "name": "Lab research speed 4",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "research-speed-3"
+      ]
+    },
+    {
+      "id": "research-speed-5",
+      "kind": "technology",
+      "name": "Lab research speed 5",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "research-speed-4",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "research-speed-6",
+      "kind": "technology",
+      "name": "Lab research speed 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/research-speed-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "research-speed-5",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "robotics",
+      "kind": "technology",
+      "name": "Robotics",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/robotics.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "electric-engine",
+        "battery"
+      ]
+    },
+    {
+      "id": "rocket-fuel",
+      "kind": "technology",
+      "name": "Rocket fuel",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/rocket-fuel.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "flammables",
+        "advanced-oil-processing"
+      ]
+    },
+    {
+      "id": "rocket-silo",
+      "kind": "technology",
+      "name": "Rocket silo",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/rocket-silo.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "concrete",
+        "rocket-fuel",
+        "electric-energy-accumulators",
+        "solar-energy",
+        "utility-science-pack",
+        "speed-module-3",
+        "productivity-module-3",
+        "radar"
+      ]
+    },
+    {
+      "id": "rocketry",
+      "kind": "technology",
+      "name": "Rocketry",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/rocketry.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "explosives",
+        "flammables",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "solar-energy",
+      "kind": "technology",
+      "name": "Solar energy",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/solar-energy.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steel-processing",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "solar-panel-equipment",
+      "kind": "technology",
+      "name": "Portable solar panel",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/solar-panel-equipment.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "modular-armor",
+        "solar-energy"
+      ]
+    },
+    {
+      "id": "space-science-pack",
+      "kind": "technology",
+      "name": "Space science pack",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/space-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "rocket-silo"
+      ]
+    },
+    {
+      "id": "speed-module",
+      "kind": "technology",
+      "name": "Speed module",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/speed-module.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "modules"
+      ]
+    },
+    {
+      "id": "speed-module-2",
+      "kind": "technology",
+      "name": "Speed module 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/speed-module-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "speed-module",
+        "processing-unit"
+      ]
+    },
+    {
+      "id": "speed-module-3",
+      "kind": "technology",
+      "name": "Speed module 3",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/speed-module-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "speed-module-2",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "spidertron",
+      "kind": "technology",
+      "name": "Spidertron",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/spidertron.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-4",
+        "exoskeleton-equipment",
+        "fission-reactor-equipment",
+        "rocketry",
+        "efficiency-module-3",
+        "radar"
+      ]
+    },
+    {
+      "id": "steam-power",
+      "kind": "technology",
+      "name": "Steam power",
+      "gate": "steam-power",
+      "icon": {
+        "src": "assets/vanilla/technology/steam-power.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": []
+    },
+    {
+      "id": "steel-axe",
+      "kind": "technology",
+      "name": "Steel axe",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/steel-axe.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "steel-processing"
+      ]
+    },
+    {
+      "id": "steel-processing",
+      "kind": "technology",
+      "name": "Steel processing",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/steel-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "stone-wall",
+      "kind": "technology",
+      "name": "Stone wall",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/stone-wall.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automation-science-pack"
+      ]
+    },
+    {
+      "id": "stronger-explosives-1",
+      "kind": "technology",
+      "name": "Stronger explosives 1",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military-2"
+      ]
+    },
+    {
+      "id": "stronger-explosives-2",
+      "kind": "technology",
+      "name": "Stronger explosives 2",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-1",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "stronger-explosives-3",
+      "kind": "technology",
+      "name": "Stronger explosives 3",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-2",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "stronger-explosives-4",
+      "kind": "technology",
+      "name": "Stronger explosives 4",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-3",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "stronger-explosives-5",
+      "kind": "technology",
+      "name": "Stronger explosives 5",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-4"
+      ]
+    },
+    {
+      "id": "stronger-explosives-6",
+      "kind": "technology",
+      "name": "Stronger explosives 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-5"
+      ]
+    },
+    {
+      "id": "stronger-explosives-7",
+      "kind": "technology",
+      "name": "Stronger explosives",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/stronger-explosives-7.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "stronger-explosives-6",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "sulfur-processing",
+      "kind": "technology",
+      "name": "Sulfur processing",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/sulfur-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "oil-processing"
+      ]
+    },
+    {
+      "id": "tank",
+      "kind": "technology",
+      "name": "Tank",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/tank.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "automobilism",
+        "military-3",
+        "explosives"
+      ]
+    },
+    {
+      "id": "toolbelt",
+      "kind": "technology",
+      "name": "Toolbelt",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/toolbelt.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "uranium-ammo",
+      "kind": "technology",
+      "name": "Uranium ammo",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/uranium-ammo.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "uranium-processing",
+        "military-4",
+        "tank"
+      ]
+    },
+    {
+      "id": "uranium-mining",
+      "kind": "technology",
+      "name": "Uranium mining",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/uranium-mining.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "chemical-science-pack",
+        "concrete"
+      ]
+    },
+    {
+      "id": "uranium-processing",
+      "kind": "technology",
+      "name": "Uranium processing",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/uranium-processing.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "uranium-mining"
+      ]
+    },
+    {
+      "id": "utility-science-pack",
+      "kind": "technology",
+      "name": "Utility science pack",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/utility-science-pack.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "robotics",
+        "processing-unit",
+        "low-density-structure"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-1",
+      "kind": "technology",
+      "name": "Weapon shooting speed 1",
+      "gate": "red-science",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "military"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-2",
+      "kind": "technology",
+      "name": "Weapon shooting speed 2",
+      "gate": "green-science",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "weapon-shooting-speed-1",
+        "logistic-science-pack"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-3",
+      "kind": "technology",
+      "name": "Weapon shooting speed 3",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "weapon-shooting-speed-2",
+        "military-science-pack"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-4",
+      "kind": "technology",
+      "name": "Weapon shooting speed 4",
+      "gate": "military",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "weapon-shooting-speed-3"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-5",
+      "kind": "technology",
+      "name": "Weapon shooting speed 5",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "weapon-shooting-speed-4",
+        "chemical-science-pack"
+      ]
+    },
+    {
+      "id": "weapon-shooting-speed-6",
+      "kind": "technology",
+      "name": "Weapon shooting speed 6",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/weapon-shooting-speed-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "weapon-shooting-speed-5",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-1",
+      "kind": "technology",
+      "name": "Worker robot speed 1",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-2",
+      "kind": "technology",
+      "name": "Worker robot speed 2",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-speed-1"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-3",
+      "kind": "technology",
+      "name": "Worker robot speed 3",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-speed-2",
+        "utility-science-pack"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-4",
+      "kind": "technology",
+      "name": "Worker robot speed 4",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-4.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-speed-3"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-5",
+      "kind": "technology",
+      "name": "Worker robot speed 5",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-5.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-speed-4",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "worker-robots-speed-6",
+      "kind": "technology",
+      "name": "Worker robot speed",
+      "gate": "rocket",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-speed-6.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-speed-5",
+        "space-science-pack"
+      ]
+    },
+    {
+      "id": "worker-robots-storage-1",
+      "kind": "technology",
+      "name": "Worker robot cargo size 1",
+      "gate": "oil",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-storage-1.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "worker-robots-storage-2",
+      "kind": "technology",
+      "name": "Worker robot cargo size 2",
+      "gate": "production",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-storage-2.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-storage-1",
+        "production-science-pack"
+      ]
+    },
+    {
+      "id": "worker-robots-storage-3",
+      "kind": "technology",
+      "name": "Worker robot cargo size 3",
+      "gate": "utility",
+      "icon": {
+        "src": "assets/vanilla/technology/worker-robots-storage-3.png",
+        "width": 256,
+        "height": 256
+      },
+      "prerequisites": [
+        "worker-robots-storage-2",
+        "utility-science-pack"
+      ]
+    }
+  ]
+}

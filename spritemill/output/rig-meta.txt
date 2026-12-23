@@ -1,8 +1,8 @@
 px_per_tile=256
-frame_tiles=12.0
+frame_tiles=8.0
 vertical_stretch=1.0
 camera_elevation_deg=31.0
 crate_w=0.84
 crate_d=0.84
 crate_h=0.68
-subject=1.0
+subject=0.0

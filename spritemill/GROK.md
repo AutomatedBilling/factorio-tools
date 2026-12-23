@@ -1,12 +1,14 @@
 # Agent instructions
 
-This folder is Spritemill, a Factorio tool for turning 3D models into entity sprites. It lives in the `factorio-tools` repo. `README.md` is the map. This file is how to work here.
+This folder is Spritemill, an AI-first Factorio tool for turning 3D models into entity sprites. It lives in the `factorio-tools` repo. `README.md` is the map. This file is how to work here.
 
-The calibration renderer exists. Run `py -3 make.py` from this folder. Do not download a 3D generator or sign up for a paid API unless the user asks for that later phase.
+You are allowed to add scripts, subjects, Blender builders, checks, Lua, and preview placement. The crate and the furnace are a starting set, not a closed list. When a brief needs something the current programs do not do, write the new program and run it. Do not stop at a one-off picture. Do not hand-edit a PNG. The pictures are judged in the game, so build the tool that can make the next one the same way.
+
+The calibration renderer exists. From this folder, `py -3 make.py swatches` renders the material library, `py -3 make.py ducts` (also `drum` and `crown`) renders a steel-furnace blockout, `py -3 make.py kiln` (also `dome` and `hearth`) renders a stone-furnace attempt, `py -3 make.py stone` renders the cobble furnace, `py -3 make.py furnace` renders the dark furnace, and `py -3 make.py crate` renders the crate. `py -3 make.py steel-sheet` builds the steel blockout strip. Cairn and arch are discarded. Do not download a 3D generator or sign up for a paid API unless the user asks for that later phase.
 
 ## What this tool is for
 
-Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). A whole machine is the wrong job for Pillow geometry.
+Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). Do not draw a whole machine with Pillow geometry.
 
 Read these before proposing work:
 
@@ -24,24 +26,105 @@ Forest Crawler's art notes still apply when the subject is that vehicle:
 
 Blender 4.4 is installed at `C:\Program Files\Blender Foundation\Blender 4.4\blender.exe`. `make.py` drives it headless. Python on this PC is `py -3`.
 
-The first proof is a static original crate, not a 64-facing walker. Color and shadow are separate files. Place the result with `/spritemill-preview` and look at it next to the wooden chest.
+Color and shadow are separate files. Place the result with `/spritemill-preview` and look at it next to a stock machine of the same footprint.
 
-Prefer scripted hard-surface models for machines. Use an AI mesh generator only after the rig can make a crate look at home, and only after the user has approved any account or key.
+Prefer scripted hard-surface models for machines. Do not use an AI mesh generator until the rig can make a crate look at home, and only after the user has approved any account or key.
 
-## Sprite rules that do not wait for code
+## Sprite rules
 
 - PNG, RGBA, real transparency.
 - High-definition art: 64 PNG pixels per tile, `scale = 0.5`.
 - Shadow is its own file with `draw_as_shadow = true`.
-- No baked black outline. The game draws one from the alpha.
-- No mip strip packed on the right.
+- Do not bake a black outline. The game draws one from the alpha.
+- Do not pack a mip strip on the right.
 - Do not copy a Wube PNG into this repo or into a mod to recolor it.
 - Judge the picture in-game at normal zoom. A gallery render is not the test.
 
-## Things to avoid
+## What the game has already taught us
 
-- Starting with Forest Crawler's body sheet.
-- Treating xQc's Roblox or Unreal pipeline as if Factorio loaded 3D meshes.
-- Trusting a generator's "transparent" PNG without checking the alpha.
-- Running many Blender renders at once on this machine.
-- Overwriting a sprite the user has already accepted unless they asked for that file to change.
+When the user looks at a sprite in Factorio and says what is off, write that down here. Do not leave it as a one-time tweak.
+
+- Do not leave a fuzzy shadow. Stock shadows are a hard, nearly opaque shape. A soft gray blur reads as wrong next to a chest or a furnace.
+- Shadows fall straight to the right, the way stock chests and furnaces do.
+- Do not let the player walk onto the building. The solid body stops where the character stops. Match the walk line of the official entity with the same footprint. A thin lip may hang past that line. A full-width floor must not.
+- Early buildings look simple. Later buildings look more finished, and they show the materials they are made from. Do not give a stone furnace the finish of an electric one.
+- A plain shape with a speckle pattern is not a building. Put in the effort the design needs: the stage of the game, the materials in the recipe, and the parts that show what the machine does.
+- Do not build the next machine out of a few flat boxes with one flat color. The cobble furnace was rejected for that: it was the crate's shape again. A stone furnace needs its own silhouette, a taper or a curve, separate stones, a deep mouth, and color that changes across each stone.
+- Do not leave a filler body showing through the masonry. The kiln, cairn, and arch were rejected for a gray cone visible in the gaps. Bricks or rocks are the body. A gap shows another brick, or mortar, or shadow.
+- The top of a furnace is a chimney: a shaft with an opening. Do not cap it with a ring of spheres. That read as a flower on the kiln, the cairn, and the arch.
+- Cairn and arch are discarded. Do not keep iterating a pile of small random pebbles. The arch over the arch furnace's mouth was fine. The pebbles were too small, too random, and the gray body showed through.
+- Dome is the shape to keep: cone, stone texture, recessed mouth, chimney. Do not break that cone up with a scatter of small round pebbles. Added pieces are larger, and they are placed on purpose.
+- Hearth stays a taper with a chimney and color that changes up the body. Do not build it from stacked toroids. That read as coiled clay. Courses are separate bricks that follow the curve, closer to cut blocks than to a snake.
+- The steel-furnace blockouts were rejected as flat stacks of rectangles. A building needs varied 3D forms: round stacks, pipes or ducts, plates, a recessed mouth, and a silhouette that is not a box. Detail on a boring mass does not fix the mass. The stock steel furnace is interesting because those forms are already different from each other.
+- The drum furnace is the steel direction to keep. The surfaces are the bottleneck. Do not reuse one noise shader with a new tint and call that a new material. Brick, steel, rust, soot, and pipe metal have to read as different surfaces.
+- A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
+- Steel plate is panels with seams. A gray brick wall is the wrong surface. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface.
+- Drive procedural textures from world position. Generated coordinates follow the object's bounding box, so a short cylinder stretches the pattern and the sides go streaky again.
+
+## How to design a building
+
+Before modeling, write down four things: where the building sits in the game, what the recipe is made of, what footprint it occupies, and what job the player should be able to see. A shape that ignores those is not ready to render.
+
+### Stage of the game
+
+Early buildings are simpler than late buildings. The further into the tech tree a building sits, the more advanced it should look. The crate and the furnaces so far are early-game work, and a simple read is right for them. Do not spend late-game detail on a starter machine, and do not leave a late machine looking like a starter one.
+
+Power poles are the pattern. The wooden pole is plain. The medium pole looks assembled from steel, rivets, and bolts. The big pole looks like a finished piece of technology. A series should feel like an upgrade when the player places the next tier.
+
+If the brief does not say the stage, infer it from the recipe and the technology that unlocks the building, and say that assumption out loud.
+
+### Materials
+
+A building looks like the items it is crafted from. A stone recipe produces a stone building. A steel recipe shows steel. Do not dress a stone furnace in the metal of an electric one.
+
+The recipe is the material list. What the player can also craft at that stage is the ceiling: do not use a material the player cannot have yet. If the recipe and the stage disagree, follow the recipe and say so.
+
+### Purpose
+
+The building has to look like it does its job, even though the sprite itself does no work. The player should see the parts that make the job believable.
+
+A stone furnace is stacked stone. It needs a front opening for the ore, and a stack where the hot gas leaves. A burner may show a place to load fuel. Do not add a second hatch unless the brief asks for one. One front opening is enough until then.
+
+An oil refinery takes several fluids in and sends several fluids out. It needs pipes, and it can carry tanks, flare stacks, and round steel because that is the work it does. A steel furnace moves hot gas, so ducts and a round stack belong on it. Do not cover a building in pipes, tanks, or vents for a job the prototype does not have.
+
+The working face belongs where the camera can see it. At normal zoom the building is small, so the outline and the one or two parts that name the job have to read before any surface grain. Bolts and speckles that vanish at that zoom are not the design.
+
+The shape still has to fit the footprint and the walk line, and it still has to look like something that belongs in the world. Stock machines of the same role are the quality bar and the footprint reference. They are not a silhouette to copy. An original shape is allowed when the stage, the material, and the job still read.
+
+A cone, a stack of bricks, or a ring of blocks can be the body. The body is not finished until the material and the purpose are on it. Noise on a plain solid does not count as that work.
+
+## Build process
+
+Most finished Factorio buildings are animated. Animation is expensive, so a design has to be accepted as a static sprite before any of that work starts. Do not skip ahead. Do not start a later step until the user accepts the current one.
+
+### 1. Brief
+
+Write a design brief before any model exists. The brief names the stage of the game, the recipe materials, the footprint, the parts that show the job, and the mistakes already rejected for this kind of building. It also names the surfaces the building needs: brick, stone, steel, pipe, rust, soot, or whatever the recipe and the job call for. Show that brief to the user. If another agent will build from it, the user reviews the brief before that agent receives it.
+
+Textures are part of this step. Look in the material library before modeling. If a needed surface is missing, or if a new surface would make the building read better, make that material and render it on the swatch sheet before the blockouts. Do not wait to be asked. Do not start blockouts on a recolor of the old noise shader when the building needs a real surface. The user can reject a swatch the same way they reject a blockout.
+
+### 2. Blockouts
+
+The mockup is a cheap blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main material masses. It does not need fine stonework. It does need varied forms. A stack of rectangles is not a blockout.
+
+Make three blockouts, each a different silhouette or construction. Render them one at a time. Show them beside the stock machine of the same footprint. The user picks one, or says what to change. Do not make a set of nine. Do not use a painted 2D image as the thing the user approves. A painting will not keep the game camera, and the 3D step would have to reinterpret it.
+
+### 3. Static model
+
+Build the chosen blockout into one finished static sprite: color, shadow, and placement next to the stock machine. If two blockouts were close, finish those two and let the user pick again. Fine-tune the winner. Keep any part that will later move, such as the fire or a glow, as its own piece. Do not animate in this step. The user accepts the static sprite before the work moves on.
+
+### 4. Animation
+
+Animate only after the static sprite is accepted. Animate the pieces that were kept separate. Do not rebuild the building in order to animate it.
+
+## Do not
+
+- Do not start with Forest Crawler's body sheet.
+- Do not treat xQc's Roblox or Unreal pipeline as if Factorio loaded 3D meshes.
+- Do not trust a generator's "transparent" PNG without checking the alpha.
+- Do not run many Blender renders at once on this machine.
+- Do not overwrite a sprite the user has already accepted unless they asked for that file to change.
+- Do not hand a design brief to another agent until the user has reviewed it.
+- Do not animate a building before the user has accepted its static sprite.
+- Do not reuse one noise shader with a new tint and call that a new material.
+- Do not start blockouts while a surface the brief needs is still missing from the material library.

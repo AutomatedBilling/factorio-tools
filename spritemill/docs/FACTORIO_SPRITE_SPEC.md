@@ -52,6 +52,8 @@ For original art:
 
 - Set `scale = 0.5` on high-definition sheets.
 - Use `shift` so the entity's feet or center sit on the logic position.
+- The solid body stops where the character stops. Match the walk line of the official entity with the same footprint. Do not leave a full-width floor past the collision box.
+- The shadow is a hard, nearly opaque shape and falls straight to the right. Do not ship a soft gray blur.
 - `direction_count` is rotation. `frame_count` is time. Mixing those slices the sheet into garbage.
 - A rotating vehicle in this game commonly uses `direction_count = 64` and `line_length = 8`.
 - A first turntable can use 16 facings. It will step when it turns. 64 is the real target for a car, tank, or spidertron-style cabin.

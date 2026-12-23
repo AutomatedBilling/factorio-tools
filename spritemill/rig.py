@@ -18,6 +18,22 @@ RENDER_PX_PER_TILE = 256
 FRAME_TILES = 3.0
 CAMERA_DISTANCE = 6.0
 SUBJECT = "crate"
+STONE_SUBJECTS = ("stone", "kiln", "dome", "cairn", "arch", "hearth")
+STEEL_STEMS = {
+    "ducts": "ducts-furnace",
+    "drum": "drum-furnace",
+    "crown": "crown-furnace",
+    "bands": "bands-furnace",
+    "jacket": "jacket-furnace",
+    "pipes": "pipes-furnace",
+}
+ATTEMPT_STEMS = {
+    "kiln": "kiln-furnace",
+    "dome": "dome-furnace",
+    "cairn": "cairn-furnace",
+    "arch": "arch-furnace",
+    "hearth": "hearth-furnace",
+}
 # Elevation from the ground, looking from the south. Lower than 44 deg so
 # the player-facing front reads as tall as the stock chests.
 CAMERA_ELEVATION_DEG = 31.0
@@ -191,7 +207,8 @@ def setup_world(scene):
 def setup_sun(scene):
     data = bpy.data.lights.new("Sun", "SUN")
     data.energy = 4.4
-    data.angle = math.radians(10)
+    # A wide sun angle paints a fuzzy penumbra. Stock shadows are a hard edge.
+    data.angle = math.radians(0.4)
     sun = bpy.data.objects.new("Sun", data)
     scene.collection.objects.link(sun)
     # From the west, so the ground shadow falls straight right like the
@@ -199,11 +216,15 @@ def setup_sun(scene):
     if SUBJECT == "furnace":
         # Higher sun so the tall stack does not throw a shadow several tiles long.
         sun.location = (-2.3, 0.12, 4.6)
+    elif SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS:
+        sun.location = (-3.2, 0.12, 3.6)
     else:
         sun.location = (-4.2, 0.15, 3.1)
 
     fill_data = bpy.data.lights.new("Fill", "SUN")
-    fill_data.energy = 1.45 if SUBJECT == "furnace" else 1.05
+    fill_data.energy = (
+        1.45 if SUBJECT == "furnace" or SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS else 1.05
+    )
     fill_data.angle = math.radians(24)
     fill = bpy.data.objects.new("Fill", fill_data)
     scene.collection.objects.link(fill)
@@ -308,9 +329,42 @@ def build_furnace():
     add_box("StackMouth", (0.28, 0.28, 0.06), (stack_x, stack_y, stack_base_z + 1.02), soot, bevel=0.004)
 
 
+def build_stone_furnace():
+    """Early-game pile: uneven stones, a dark mouth, no finished metal."""
+    dust = material("StoneDust", (0.32, 0.28, 0.22), roughness=0.9, metallic=0.0)
+    block = material("StoneBlock", (0.24, 0.21, 0.17), roughness=0.86, metallic=0.0)
+    dark = material("StoneDark", (0.13, 0.11, 0.09), roughness=0.9, metallic=0.0)
+    warm = material("StoneWarm", (0.36, 0.28, 0.18), roughness=0.84, metallic=0.0)
+    soot = material("StoneSoot", (0.06, 0.05, 0.04), roughness=0.95, metallic=0.0)
+    glow = material(
+        "StoneGlow",
+        (0.45, 0.16, 0.04),
+        roughness=0.4,
+        metallic=0.0,
+        emission=(1.0, 0.34, 0.05),
+        emission_strength=1.4,
+    )
+
+    add_box("Plinth", (1.68, 1.58, 0.12), (0.0, 0.02, 0.06), dark, bevel=0.01)
+    # Offset courses so the pile looks stacked, not milled.
+    add_box("CourseLeft", (0.78, 1.42, 0.36), (-0.40, 0.02, 0.30), block, bevel=0.012)
+    add_box("CourseRight", (0.74, 1.36, 0.40), (0.42, -0.02, 0.32), dust, bevel=0.012)
+    add_box("CourseBack", (1.36, 0.46, 0.32), (0.02, 0.48, 0.28), warm, bevel=0.01)
+    add_box("Upper", (1.12, 1.05, 0.34), (0.04, 0.08, 0.62), block, bevel=0.014)
+    add_box("Crown", (0.78, 0.70, 0.22), (0.02, 0.12, 0.86), warm, bevel=0.01)
+    add_box("Cap", (0.46, 0.40, 0.12), (-0.04, 0.18, 1.02), dark, bevel=0.008)
+    add_box("LooseLeft", (0.28, 0.22, 0.12), (-0.72, -0.55, 0.16), warm, bevel=0.008)
+    add_box("LooseRight", (0.24, 0.20, 0.10), (0.74, -0.48, 0.14), dust, bevel=0.008)
+
+    front_y = -0.70
+    add_box("MouthFrame", (0.46, 0.08, 0.28), (0.0, front_y, 0.30), dark, bevel=0.006)
+    add_box("Mouth", (0.30, 0.05, 0.16), (0.0, front_y - 0.03, 0.29), soot, bevel=0.004)
+    add_box("Fire", (0.20, 0.03, 0.10), (0.0, front_y - 0.05, 0.28), glow, bevel=0.002)
+
+
 def setup_ground(scene):
     # The angled camera sees more ground than the ortho frame is wide.
-    size = 48.0 if SUBJECT == "furnace" else 10.0
+    size = 48.0 if SUBJECT == "furnace" or SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS else 10.0
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0))
     ground = bpy.context.object
     ground.name = "ShadowCatcher"
@@ -348,10 +402,25 @@ def main():
     global FRAME_TILES, SUBJECT
     out = parse_out()
     SUBJECT = parse_subject()
-    if SUBJECT not in ("crate", "furnace"):
+    if SUBJECT not in ("crate", "furnace", "stone", "swatches", *ATTEMPT_STEMS, *STEEL_STEMS):
         raise SystemExit(f"unknown subject: {SUBJECT}")
-    FRAME_TILES = 12.0 if SUBJECT == "furnace" else 3.0
-    stem = "dark-furnace" if SUBJECT == "furnace" else "iron-crate"
+    if SUBJECT == "furnace":
+        FRAME_TILES = 12.0
+    elif SUBJECT == "swatches":
+        FRAME_TILES = 10.0
+    elif SUBJECT in STEEL_STEMS:
+        FRAME_TILES = 8.0
+    elif SUBJECT in STONE_SUBJECTS:
+        FRAME_TILES = 6.0
+    else:
+        FRAME_TILES = 3.0
+    stem = {
+        "furnace": "dark-furnace",
+        "stone": "cobble-furnace",
+        **ATTEMPT_STEMS,
+        **STEEL_STEMS,
+        "swatches": "material-swatches",
+    }.get(SUBJECT, "iron-crate")
     out.mkdir(parents=True, exist_ok=True)
 
     clear_scene()
@@ -363,16 +432,36 @@ def main():
     ground = setup_ground(scene)
     if SUBJECT == "furnace":
         build_furnace()
+    elif SUBJECT == "stone":
+        build_stone_furnace()
+    elif SUBJECT in ATTEMPT_STEMS:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from furnaces import build_attempt
+
+        build_attempt(SUBJECT)
+    elif SUBJECT in STEEL_STEMS:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from steel import build_steel
+
+        build_steel(SUBJECT)
+    elif SUBJECT == "swatches":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from materials import build_swatches
+
+        build_swatches()
     else:
         build_crate()
 
     ground.hide_render = True
     render_to(scene, out / f"{stem}-raw.png")
+    if SUBJECT == "swatches":
+        print("stretch", VERTICAL_STRETCH)
+        return
 
     # Keep the crate visible so Eevee's shadow catcher stays transparent.
     # The color silhouette is subtracted later. Turn the fills off so the
     # catcher shadow is dark, and leave the sun so lit ground stays white.
-    for name in ("Fill", "SideFill"):
+    for name in ("Fill", "SideFill", "FireLight"):
         light = bpy.data.objects.get(name)
         if light is not None:
             light.data.energy = 0.0
