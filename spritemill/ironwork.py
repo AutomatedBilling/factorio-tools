@@ -1,5 +1,6 @@
 """Small, beveled machine parts in tile units. Axles are actual object axes."""
 
+from functools import cached_property
 from math import cos, sin, tau
 
 import bmesh
@@ -25,6 +26,18 @@ class Iron:
         shader.inputs["Base Color"].default_value = (0.40, 0.05, 0.005, 1)
         shader.inputs["Emission Color"].default_value = (1, 0.155, 0.009, 1)
         shader.inputs["Emission Strength"].default_value = 3.0
+
+    @cached_property
+    def burnished(self):
+        return materials.burnished_iron()
+
+    @cached_property
+    def gunmetal(self):
+        return materials.scuffed_gunmetal()
+
+    @cached_property
+    def satin(self):
+        return materials.satin_iron()
 
 
 def mesh(name, verts, faces, mat, center, bevel=0, edge=None, axis=UP):

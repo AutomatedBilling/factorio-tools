@@ -39,9 +39,39 @@ def _math(nodes, links, operation, a, b=None, value=None):
     return node.outputs[0]
 
 
-def _world_position(nodes):
+def _surface_geometry(nodes):
+    """Mark pattern inputs separately from light, reflection and occlusion."""
     geometry = nodes.new("ShaderNodeNewGeometry")
-    return geometry.outputs["Position"]
+    geometry["spritemill_surface"] = True
+    return geometry
+
+
+def _world_position(nodes):
+    return _surface_geometry(nodes).outputs["Position"]
+
+
+def moving_surface(material, rest_attribute=None):
+    """Sample rigid meshes in object space or deforming meshes at rest coordinates."""
+    if not material.use_nodes or not any(n.get("spritemill_surface") for n in material.node_tree.nodes):
+        return material
+    local = material.copy()
+    tree = local.node_tree
+    coords = tree.nodes.new("ShaderNodeTexCoord")
+    # Object has tile units, unlike Generated (normalized to the bounding box).
+    # With no target object, each mesh samples its own frame, including bevels.
+    position = coords.outputs["Object"]
+    if rest_attribute:
+        rest = tree.nodes.new("ShaderNodeAttribute")
+        rest.attribute_name = rest_attribute
+        position = rest.outputs["Vector"]
+    for node in list(tree.nodes):
+        if not node.get("spritemill_surface"):
+            continue
+        for source, target in (("Position", position), ("Normal", coords.outputs["Normal"])):
+            for link in list(node.outputs[source].links):
+                tree.links.new(target, link.to_socket)
+        tree.nodes.remove(node)
+    return local
 
 
 def _plane_vector(nodes, links, separated, axis_a, axis_b):
@@ -64,7 +94,7 @@ def triplanar_brick(
     offset=0.5,
 ):
     """Brick pattern on every face. A top-only projection streaks down the sides."""
-    geometry = nodes.new("ShaderNodeNewGeometry")
+    geometry = _surface_geometry(nodes)
     position = nodes.new("ShaderNodeSeparateXYZ")
     normal = nodes.new("ShaderNodeSeparateXYZ")
     links.new(geometry.outputs["Position"], position.inputs["Vector"])
@@ -370,6 +400,104 @@ def worn_iron():
     return _iron("Worn iron", "wear", (0.41, 0.42, 0.44), (0.86, 0.87, 0.89), 0.27, 0.47, 0.001)
 
 
+def scuffed_gunmetal():
+    return _scuffed_iron("Scuffed gunmetal", (0.031, 0.038, 0.048), (0.099, 0.121, 0.14),
+                         (0.28, 0.30, 0.305), metallic=0.56, roughness=0.79)
+
+
+def satin_iron():
+    return _scuffed_iron("Satin iron", (0.115, 0.119, 0.124), (0.325, 0.342, 0.35),
+                         (0.59, 0.61, 0.615), metallic=0.49, roughness=0.69)
+
+
+def _scuffed_iron(name, low, mid, high, *, metallic, roughness):
+    """Oxide broken by fine lengthwise rub marks, without a polished sky band."""
+    mat, nodes, links, bsdf = _nodes(name)
+    position = _world_position(nodes)
+    oxide = nodes.new("ShaderNodeTexNoise")
+    oxide.inputs["Scale"].default_value = 14
+    oxide.inputs["Detail"].default_value = 3
+    links.new(position, oxide.inputs["Vector"])
+    # For a spring these coordinates are on the straight wire, before winding.
+    grain = nodes.new("ShaderNodeVectorMath")
+    grain.operation = "MULTIPLY"
+    grain.inputs[1].default_value = (96, 96, 9)
+    links.new(position, grain.inputs[0])
+    marks = nodes.new("ShaderNodeTexNoise")
+    marks.inputs["Scale"].default_value = 1
+    marks.inputs["Detail"].default_value = 2
+    links.new(grain.outputs[0], marks.inputs["Vector"])
+    wear = _math(nodes, links, "ADD", _math(nodes, links, "MULTIPLY", oxide.outputs["Fac"], 0.42),
+                 _math(nodes, links, "MULTIPLY", marks.outputs["Fac"], 0.58))
+    tone = nodes.new("ShaderNodeValToRGB")
+    ramp = tone.color_ramp
+    ramp.elements[0].position = 0.31
+    ramp.elements[0].color = (*low, 1)
+    ramp.elements[1].position = 0.71
+    ramp.elements[1].color = (*high, 1)
+    ramp.elements.new(0.56).color = (*mid, 1)
+    links.new(wear, tone.inputs["Fac"])
+    links.new(tone.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Metallic"].default_value = metallic
+    scuffs = _math(nodes, links, "MULTIPLY_ADD", wear, -0.34)
+    scuffs.node.inputs[2].default_value = roughness
+    links.new(scuffs, bsdf.inputs["Roughness"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.24
+    bump.inputs["Distance"].default_value = 0.002
+    links.new(marks.outputs["Fac"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def burnished_iron():
+    """Sliding rods: fine axial polish and a reflected horizon on the round face."""
+    mat, nodes, links, bsdf = _nodes("Burnished iron")
+    bsdf.inputs["Metallic"].default_value = 0.84
+
+    # ironwork cylinders are extruded along local Z. The bush wipes along that
+    # axis, changing gloss rather than carving dark rings across the shaft.
+    grain = nodes.new("ShaderNodeVectorMath")
+    grain.operation = "MULTIPLY"
+    grain.inputs[1].default_value = (62, 62, 5)
+    links.new(_world_position(nodes), grain.inputs[0])
+    polish = nodes.new("ShaderNodeTexNoise")
+    polish.inputs["Scale"].default_value = 1
+    polish.inputs["Detail"].default_value = 2
+    links.new(grain.outputs[0], polish.inputs["Vector"])
+    gloss = polish.outputs["Fac"]
+    iron = nodes.new("ShaderNodeValToRGB")
+    iron.color_ramp.elements[0].color = (0.12, 0.12, 0.13, 1)
+    iron.color_ramp.elements[1].color = (0.41, 0.43, 0.45, 1)
+    links.new(gloss, iron.inputs["Fac"])
+    links.new(iron.outputs["Color"], bsdf.inputs["Base Color"])
+    roughness = _math(nodes, links, "MULTIPLY_ADD", gloss, -0.22)
+    roughness.node.inputs[2].default_value = 0.40
+    links.new(roughness, bsdf.inputs["Roughness"])
+
+    # The transparent rig has no environment map. Reflect a warm floor, a
+    # dark horizon and a strip of sky; only the polish travels with the rod.
+    reflection = nodes.new("ShaderNodeTexCoord").outputs["Reflection"]
+    direction = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(reflection, direction.inputs["Vector"])
+    height = _math(nodes, links, "MULTIPLY_ADD", direction.outputs["Z"], 0.5)
+    height.node.inputs[2].default_value = 0.5
+    sky = nodes.new("ShaderNodeValToRGB")
+    links.new(height, sky.inputs["Fac"])
+    ramp = sky.color_ramp
+    ramp.elements[0].color = (0.11, 0.093, 0.076, 1)
+    ramp.elements.new(0.46).color = (0.012, 0.014, 0.018, 1)
+    ramp.elements.new(0.59).color = (0.035, 0.041, 0.054, 1)
+    ramp.elements.new(0.77).color = (0.62, 0.68, 0.74, 1)
+    ramp.elements.new(0.88).color = (0.21, 0.24, 0.27, 1)
+    ramp.elements[-1].color = (0.095, 0.106, 0.12, 1)
+    links.new(sky.outputs["Color"], bsdf.inputs["Emission Color"])
+    strength = _math(nodes, links, "MULTIPLY_ADD", gloss, 1.65)
+    strength.node.inputs[2].default_value = 0.16
+    links.new(strength, bsdf.inputs["Emission Strength"])
+    return mat
+
+
 def scoured_iron():
     """Directional scoring through a bed of dark fines, aligned with the slide."""
     mat, nodes, links, bsdf = _nodes("Scoured iron")
@@ -415,6 +543,9 @@ BUILDERS = {
     "hammered-iron": hammered_iron,
     "worn-iron": worn_iron,
     "scoured-iron": scoured_iron,
+    "burnished-iron": burnished_iron,
+    "scuffed-gunmetal": scuffed_gunmetal,
+    "satin-iron": satin_iron,
 }
 
 

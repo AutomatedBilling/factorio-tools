@@ -1,0 +1,34 @@
+"""Blender entry point for isolated color passes. Invoked by python -m doodads."""
+
+import sys
+from math import radians
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rig
+from doodads.examples import EXAMPLES
+from doodads.mount import mount
+from ironwork import Iron
+from subjects import MINER
+
+
+def render(part, folder, frames):
+    rig.clear_scene()
+    scene = bpy.context.scene
+    rig.setup_render(scene, 4)
+    scene.eevee.taa_render_samples = 16
+    rig.setup_world(scene)
+    rig.setup_sun(scene, MINER)
+    rig.setup_camera(scene, 4)
+    machine = mount(part, Iron())
+    machine.root.rotation_euler.z = radians(14)
+    for i in range(frames):
+        machine.pose(i / frames)
+        rig.render_to(scene, folder / f"{i}.png")
+
+
+if __name__ == "__main__":
+    name, destination, count = sys.argv[sys.argv.index("--") + 1:]
+    render(EXAMPLES[name], Path(destination), int(count))

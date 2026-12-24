@@ -1,0 +1,81 @@
+# Doodad Workshop
+
+A doodad is a small working 3D assembly. Place it in a machine, pose it with the machine's clock and render everything together. The PNGs and GIFs are inspection aids, not parts to paste onto a sprite.
+
+## Try it
+
+From `spritemill/`, using the [normal setup](../README.md#first-run), run one command at a time:
+
+```powershell
+py -3 -m doodads --list
+py -3 -m doodads crank
+py -3 -m doodads slider
+py -3 -m doodads yoke --animate
+py -3 -m doodads piston --animate
+py -3 -m doodads spring --animate
+```
+
+Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-sprite.png` (64 px/tile) and, with `--animate`, `<name>.gif` (32 poses, 20 fps, one crop and palette). These are color-only studies in the Spritemill rig. No ground pass, Lua, `output/` writes or mod installation. A still-only run does not replace an earlier GIF.
+
+The [Scotch yoke](examples.py) turns rotation into straight-line travel. A roller rides on the crank's `throw`. The slot lets the roller move vertically while forcing the slider to follow its horizontal position. Both motions reference the same `Spin`; the slider travels twice the crank radius. The standalone previews reuse those exact parts and joints.
+
+The [spring piston](piston.py) has a short rotating crank and a longer connecting rod pinned to the plunger. `RodSwing` tips the rod toward the guide while `Lift` places the wrist pin at the rod's upper eye. The upper spring seat stays fixed; the lower pan moves 0.49 tiles. `spring` isolates the approved satin iron coil and motion. These are prescribed poses, not a force simulation.
+
+### Reuse a compression spring
+
+Add two `Socket("spring", ...)` seats and pass a tuple of [Spring](springs.py) definitions to the owning `Part` via `springs=`. For example:
+
+```python
+from doodads import Spring
+
+return_spring = Spring(
+    lower=("guide", "pan"), upper=("crown",),
+    diameter=0.58, wire=0.088, turns=5,
+    relaxed=1.18, compressed=0.65, finish="satin",
+)
+```
+
+Each path follows child joints by socket name, then names a seat. Here the pan is on the moving child attached at `guide`, while `crown` is on the owner. The seats determine the length after every pose. `relaxed` and `compressed` bound the allowed seat spacing; excessive travel raises an error. The diameter is measured between wire centerlines, so allow `diameter + wire` for the outside. `finish` names a palette material.
+
+The wire keeps a circular section perpendicular to the helix. Its texture coordinates are stored on the straight wire before winding, so the finish follows the same material points during compression. Do not compress a mesh by scaling Z: that flattens the wire too.
+
+## Attach a mechanism
+
+Inside a Blender builder with `spritemill/` on the import path:
+
+```python
+from math import radians
+from doodads import Joint, Part, Socket, Spin
+from doodads.examples import yoke
+from doodads.mount import mount
+from ironwork import Iron
+
+host = Part("Bench", None, {"pad": Socket("base", (0.2, 0, 0.4))}, (
+    Joint("pad", yoke(Spin(-2, offset=0.125)), "foot", roll=radians(30)),
+))
+assembly = mount(host, Iron())
+assembly.pose(0.25)
+```
+
+The yoke's foot lands on the pad, rotated 30° about the pad's axis. `None` makes an invisible fixture; replace it with a function accepting the palette to build the host. `mount` creates fresh Blender objects, optionally under a Blender `parent`. Move `assembly.root` to position everything. Call `assembly.pose(i / frame_count)` before each color and shadow pass. Never include the duplicate endpoint.
+
+### Moving finishes
+
+`mount` makes one local copy of each procedural finish per assembly, shared across meshes. Blender's **Object** coordinates keep the grain and relief attached during translation and rotation. Use applied mesh scale so one local unit remains one tile. For new library patterns use `_world_position(nodes)` or `_surface_geometry(nodes)` in [materials.py](../materials.py); these mark the inputs that `moving_surface` converts. Don't mark lighting or reflection inputs. The original palette remains available for static scenery.
+
+## Make another part
+
+1. Build geometry in **local tile coordinates** with [ironwork](../ironwork.py) or a new builder. Use +Z up, −Y toward the camera. The adapter collects new unparented objects; don't move existing scene objects in a builder. Keep moving pieces in separate parts.
+2. Define a `Part` with named `Socket`s. Each socket has a kind, position, axis and roll in radians. Frames align **in the same direction**: local +Z follows the axis by the shortest rotation, using +X for an exact reversal. Use roll to set the orientation around that axis.
+3. `Joint(parent_socket, child, child_socket, motion, roll)` matches two free sockets of the same kind. Omit motion for a rigid mount. Use `Spin` for signed whole turns per loop, or `Stroke(travel, drive)` for centered, peak-to-peak motion along the parent socket axis. One turn vs. two turns sets a 1:2 ratio. Offsets are fractions of a turn, not radians.
+4. Add a definition to `EXAMPLES` in `examples.py` to preview it. Use `isolated(joint)` for a moving part without the rest of the machine. Inspect clearance through a full cycle. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages.
+
+## Verify
+
+`py -3 -m unittest` covers definitions, wire thickness, travel and linkage alignment without Blender. To check the mounted yoke and piston, including both spring seats, connecting rod pivots and texture coordinates, run from `spritemill/`:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background --factory-startup --python-exit-code 1 --python doodads/verify.py
+```
+
+The approved Auger is still a separate reference. This foundation does not migrate its builders or register a new Factorio entity.

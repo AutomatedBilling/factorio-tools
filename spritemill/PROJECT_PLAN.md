@@ -2,9 +2,23 @@
 
 ## Current state
 
-The static pipeline works. Scripted Blender models produce separate color and shadow sprites, a thumbnail, and a Lua module with the shifts and sizes. The local preview mod places selected entities for review. It is not included in this repo. See [README](README.md) for commands and [GROK.md](GROK.md) for the user's art feedback and approval steps.
+Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [GROK.md](GROK.md) for art feedback and approval steps.
 
-**Awaiting motion review:** [Burner mining drill](briefs/burner-mining-drill.md). The user accepted the static Auger with the narrower chute and separate wear plate. Preserve it as the idle sprite. `auger` is the original blockout, `auger-static` is the approved idle, and `auger-working` builds a separate south-facing cycle. [Review the loop](README.md#burner-mining-drill-previews) with `/spritemill-auger` in a test save. Other facings and designs are out of scope for this POC.
+**Accepted proof of concept:** [Burner mining drill](briefs/burner-mining-drill.md). `auger` is the original blockout, `auger-static` is the approved idle and `auger-working` is the approved south-facing loop. Preserve both finished states and their builders as the reference. [Review instructions](README.md#burner-mining-drill-previews). No other facings are planned for this POC.
+
+### Auger retrospective
+
+- **Keep:** The user saw a large improvement with a more capable agent. A clear brief, swatches and three different constructions let us select the Auger before committing to motion. Seeing the iron parts drive one another was the highlight. Test placement, coal use, ore delivery and blocked output separately from visual review.
+- **Change:** A broad chute made a weak surface obvious in game. Narrowing the channel, adding rails and separating the wear plate fixed it without replacing the rest of the model. Check broad faces early. The material library may need work, but a new shader wasn't required for this fix.
+- **Improve:** Too many relationships live in machine-specific coordinates and animation code. A reusable mechanism should know where it mounts, what it drives and how to preview a cycle by itself.
+
+### Doodad Workshop
+
+**Accepted reference:** The [Workshop](doodads/README.md) Scotch yoke (`yoke`) demonstrates rigid parts, named attachments and synchronized motion. Keep its mesh-local finishes and burnished slider.
+
+**Accepted reference:** `piston` uses a rotating crank and pinned connecting rod in place of the cam wheel. The user chose **B, satin iron** for the spring after comparing finishes in motion. Preserve the coil's wire thickness, 0.49-tile stroke and attached wear pattern. `py -3 -m doodads piston --animate` renders the assembly; `py -3 -m doodads spring --animate` isolates the coil.
+
+Possible later phases, not authorized by Phase 1: extract the Auger's assemblies, add a visual catalog in Atlas, expand the material library, then demonstrate reuse on a second machine.
 
 ## What the names mean
 

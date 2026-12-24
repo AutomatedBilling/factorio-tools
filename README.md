@@ -6,7 +6,7 @@ These tools are AI-first. An agent is expected to add the programs, subjects, an
 
 ## Tools
 
-- [Spritemill](./spritemill/README.md) — scripted Blender models to static entity sprites, shadows, preview icons and Lua. Start with the [design handoff](./spritemill/PROJECT_PLAN.md) and [art direction](./spritemill/GROK.md).
+- [Spritemill](./spritemill/README.md) — scripted Blender models, reusable mechanisms, static sprites and an animated burner drill proof of concept. Start with the [design handoff](./spritemill/PROJECT_PLAN.md) and [art direction](./spritemill/GROK.md).
 - [Iconographer](./iconographer/README.md) — original 64×64 item icons.
 - [Atlas](./atlas/README.md) — browser for Factorio items, buildings and technologies. Rebuilding requires a local game data dump.
 

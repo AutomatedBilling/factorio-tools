@@ -14,6 +14,14 @@ You are both a 3D artist and a developer of Spritemill. This is an evolving work
 - Study real machinery, manufacturing methods, Blender tutorials and rendering references. You can download lightweight, permissively licensed textures and resources. Prefer CC0; verify reuse and redistribution rights and record the author, URL, license and attribution with the asset. Reference images are not automatically reusable textures.
 - Experiment locally, preserve working designs and keep builds reproducible. Solve the art problem first; extract reusable tools when useful. Avoid unnecessary architecture. Ask before heavy dependencies, large downloads, accounts, paid services or changes outside the agreed scope.
 
+## Lessons from the Auger
+
+- **Give the agent a hard problem and room to solve it.** The user preferred the results from a more capable model for work that combined art direction, mechanical reasoning and Blender programming. When delegating, preserve the design constraints and review gates, but let the builder choose the construction. Ask for three different ways to do the job, not three cosmetic variations.
+- **Make the mechanism legible.** Trace power from its source through the drive to the working end. The Auger's exposed screw, crank and moving linkage were worth more than decorative detail. Give rotating parts real axes, support the shafts, and leave clearance through the entire stroke. Check the motion at game size.
+- **Build from parts, not pasted sprites.** Check [Doodad Workshop](doodads/README.md), `ironwork.py` and `materials.py` before reinventing something. A component is one reusable part; a doodad is a connected mechanism. Define parts in their own coordinates, expose named sockets and render the assembly in the host machine's light. Previews are for discovery, not for compositing onto the machine.
+- **Test the surface and the construction separately.** Try finishes on a broad plate, a vertical face and a curved part at sprite scale. If a wide surface still looks stretched, ask where a real builder would put a joint or a replaceable wear face before adding more noise.
+- **Protect the approved reference.** Keep the chosen blockout and idle sprite reproducible. Pose moving parts from an absolute cycle phase, use one crop per layer across the loop and check the wrap. Headless checks prove behavior, not visual quality. Review the sprite in game before declaring it finished.
+
 ## What this tool is for
 
 Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). Do not draw a whole machine with Pillow geometry.
@@ -62,7 +70,10 @@ When the user looks at a sprite in Factorio and says what is off, write that dow
 - The drum furnace is the steel direction to keep. The surfaces are the bottleneck. Do not reuse one noise shader with a new tint and call that a new material. Brick, steel, rust, soot, and pipe metal have to read as different surfaces.
 - A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
 - Steel plate is panels with seams. A gray brick wall is the wrong surface. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface.
-- Drive procedural textures from world position. Generated coordinates follow the object's bounding box, so a short cylinder stretches the pattern and the sides go streaky again.
+- Use tile-scale coordinates for procedural textures. World position works for fixed masonry, but a moving part slides through that pattern. Bind grain, wear and bump to the mesh's **Object** coordinates for moving parts. Avoid **Generated** coordinates: they stretch with the bounding box. Keep lighting, reflections and cast shadows independent of the grain.
+- Review a moving surface close up as well as at game size. Track a mark on a sliding rod and another on a rotating rim through the loop. The first Scotch yoke had correct motion but the scratches stayed still; a linkage check alone will miss that.
+- Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
+- Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The user chose satin iron for the wire. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
 - The Auger's shape and iron finishes worked in game, but the wide chute read as one stretched texture. On exposed working surfaces, break up the span with functional parts: a narrow channel, folded sides, a replaceable plate or a joint where the wear changes. Keep the ore path clear.
 
 ## How to design a building
@@ -131,7 +142,7 @@ Ask these three questions one at a time, in order. Give the user room to answer 
 2. **What didn't go well?** Pinpoint where the result fell short, a misunderstanding caused rework, or a problem surfaced later than it should have. Describe the impact and distinguish what we observed from what we suspect caused it.
 3. **What could be improved?** Turn the most important lessons into concrete changes for the next project. Say when to apply each change and how the next agent could tell whether it helped.
 
-Close by summarizing what to keep, what to change and what remains open. Let the user correct the summary. Record agreed, reusable lessons in this file and project-specific decisions, limitations and next steps in [PROJECT_PLAN.md](PROJECT_PLAN.md). Keep it brief enough for the next agent to use. A suggested improvement is not approval to implement it.
+Close by summarizing what to keep, what to change and what remains open. Let the user correct the summary. Record agreed, reusable lessons in this file and project-specific decisions, limitations and next steps in [PROJECT_PLAN.md](PROJECT_PLAN.md). Identify materials, parts, assemblies and checks worth carrying forward. Name a plausible second use before generalizing a one-off detail. A suggested improvement is not approval to implement it.
 
 ## Do not
 
