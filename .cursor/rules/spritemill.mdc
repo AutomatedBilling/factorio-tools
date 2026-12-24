@@ -1,0 +1,13 @@
+---
+description: Spritemill rendering, design approvals and handoff
+globs: "spritemill/**"
+alwaysApply: false
+---
+
+Start with `spritemill/README.md` for commands, `spritemill/PROJECT_PLAN.md`
+for current design decisions and `spritemill/GROK.md` for the art review process.
+Do not infer user approval from a saved render.
+
+Run commands from `spritemill/`. Use `py -3 make.py drum --draft` as a
+non-publishing smoke test. Run only one Blender process at a time. Never
+hand-edit generated PNGs or Lua, or commit local stock comparison images.

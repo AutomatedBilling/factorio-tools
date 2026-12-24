@@ -6,12 +6,8 @@ These tools are AI-first. An agent is expected to add the programs, subjects, an
 
 ## Tools
 
-- [iconographer](./iconographer) — Python tool for original 64×64 item icons
-- [spritemill](./spritemill) — 3D models to Factorio entity sprites. First proof is an iron crate.
-- [atlas](./atlas) — Gate browser for reviewing Factorio items, buildings, and technologies
+- [Spritemill](./spritemill/README.md) — scripted Blender models to static entity sprites, shadows, preview icons and Lua. Start with the [design handoff](./spritemill/PROJECT_PLAN.md) and [art direction](./spritemill/GROK.md).
+- [Iconographer](./iconographer/README.md) — original 64×64 item icons.
+- [Atlas](./atlas/README.md) — browser for Factorio items, buildings and technologies. Rebuilding requires a local game data dump.
 
-Run a tool from its folder:
-
-```
-py -3 make.py
-```
+Run each tool from its own folder. For a read-only Spritemill check, run `py -3 check.py` from `spritemill/`. Blender and Factorio are not needed for that check. See each tool's README for prerequisites and commands.

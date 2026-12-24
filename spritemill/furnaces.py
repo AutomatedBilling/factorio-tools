@@ -595,7 +595,3 @@ BUILDERS = {
     "arch": build_arch,
     "hearth": build_hearth,
 }
-
-
-def build_attempt(name):
-    BUILDERS[name]()

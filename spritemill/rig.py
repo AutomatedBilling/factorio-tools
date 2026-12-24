@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import argparse
 import math
 import sys
 from pathlib import Path
@@ -12,56 +13,17 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from subjects import AUGER_FRAMES, CHEST, RENDER_PX_PER_TILE, SUBJECTS
+
 # 1 Blender unit = 1 Factorio tile.
-TILE = 1.0
-RENDER_PX_PER_TILE = 256
-FRAME_TILES = 3.0
 CAMERA_DISTANCE = 6.0
-SUBJECT = "crate"
-STONE_SUBJECTS = ("stone", "kiln", "dome", "cairn", "arch", "hearth")
-STEEL_STEMS = {
-    "ducts": "ducts-furnace",
-    "drum": "drum-furnace",
-    "crown": "crown-furnace",
-    "bands": "bands-furnace",
-    "jacket": "jacket-furnace",
-    "pipes": "pipes-furnace",
-}
-ATTEMPT_STEMS = {
-    "kiln": "kiln-furnace",
-    "dome": "dome-furnace",
-    "cairn": "cairn-furnace",
-    "arch": "arch-furnace",
-    "hearth": "hearth-furnace",
-}
 # Elevation from the ground, looking from the south. Lower than 44 deg so
 # the player-facing front reads as tall as the stock chests.
 CAMERA_ELEVATION_DEG = 31.0
-VERTICAL_STRETCH = 1.0
 
 CRATE_W = 0.84
 CRATE_D = 0.84
-CRATE_H = 0.68
-
-
-def argv_after_dash():
-    if "--" in sys.argv:
-        return sys.argv[sys.argv.index("--") + 1 :]
-    return []
-
-
-def parse_out():
-    args = argv_after_dash()
-    if "--out" in args:
-        return Path(args[args.index("--out") + 1])
-    return Path(__file__).resolve().parent / "output"
-
-
-def parse_subject():
-    args = argv_after_dash()
-    if "--subject" in args:
-        return args[args.index("--subject") + 1]
-    return "crate"
 
 
 def clear_scene():
@@ -204,7 +166,7 @@ def setup_world(scene):
     bg.inputs[1].default_value = 0.15
 
 
-def setup_sun(scene):
+def setup_sun(scene, profile):
     data = bpy.data.lights.new("Sun", "SUN")
     data.energy = 4.4
     # A wide sun angle paints a fuzzy penumbra. Stock shadows are a hard edge.
@@ -213,18 +175,10 @@ def setup_sun(scene):
     scene.collection.objects.link(sun)
     # From the west, so the ground shadow falls straight right like the
     # stock chests. Height keeps the shadow about half a chest-width long.
-    if SUBJECT == "furnace":
-        # Higher sun so the tall stack does not throw a shadow several tiles long.
-        sun.location = (-2.3, 0.12, 4.6)
-    elif SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS:
-        sun.location = (-3.2, 0.12, 3.6)
-    else:
-        sun.location = (-4.2, 0.15, 3.1)
+    sun.location = profile.sun
 
     fill_data = bpy.data.lights.new("Fill", "SUN")
-    fill_data.energy = (
-        1.45 if SUBJECT == "furnace" or SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS else 1.05
-    )
+    fill_data.energy = profile.fill
     fill_data.angle = math.radians(24)
     fill = bpy.data.objects.new("Fill", fill_data)
     scene.collection.objects.link(fill)
@@ -245,10 +199,10 @@ def setup_sun(scene):
     return sun
 
 
-def setup_camera(scene):
+def setup_camera(scene, frame_tiles):
     data = bpy.data.cameras.new("FactorioCam")
     data.type = "ORTHO"
-    data.ortho_scale = FRAME_TILES
+    data.ortho_scale = frame_tiles
     data.clip_start = 0.1
     data.clip_end = 40.0
     cam = bpy.data.objects.new("FactorioCam", data)
@@ -362,9 +316,9 @@ def build_stone_furnace():
     add_box("Fire", (0.20, 0.03, 0.10), (0.0, front_y - 0.05, 0.28), glow, bevel=0.002)
 
 
-def setup_ground(scene):
+def setup_ground(profile):
     # The angled camera sees more ground than the ortho frame is wide.
-    size = 48.0 if SUBJECT == "furnace" or SUBJECT in STONE_SUBJECTS or SUBJECT in STEEL_STEMS else 10.0
+    size = 10.0 if profile == CHEST else 48.0
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0))
     ground = bpy.context.object
     ground.name = "ShadowCatcher"
@@ -372,11 +326,11 @@ def setup_ground(scene):
     return ground
 
 
-def setup_render(scene):
+def setup_render(scene, frame_tiles):
     scene.render.engine = "BLENDER_EEVEE_NEXT"
     scene.render.film_transparent = True
-    scene.render.resolution_x = int(FRAME_TILES * RENDER_PX_PER_TILE)
-    scene.render.resolution_y = int(FRAME_TILES * RENDER_PX_PER_TILE)
+    scene.render.resolution_x = frame_tiles * RENDER_PX_PER_TILE
+    scene.render.resolution_y = frame_tiles * RENDER_PX_PER_TILE
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
@@ -388,77 +342,86 @@ def setup_render(scene):
     scene.eevee.use_shadows = True
 
 
-def crate_objects():
-    return [obj for obj in bpy.data.objects if obj.type == "MESH" and obj.name != "ShadowCatcher"]
-
-
 def render_to(scene, path):
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
     print("wrote", path)
 
 
+def render_pass(scene, out, stem, working, shadow=False):
+    suffix = "-shadow-raw.png" if shadow else "-raw.png"
+    if not working:
+        render_to(scene, out / f"{stem}{suffix}")
+        return
+    import auger
+
+    for i in range(AUGER_FRAMES):
+        auger.pose(i / AUGER_FRAMES, shadow)
+        render_to(scene, out / f"{stem}-{i:03d}{suffix}")
+
+
+def entity_builders():
+    import auger
+    import furnaces
+    import miners
+    import steel
+
+    builders = {
+        "crate": build_crate,
+        "furnace": build_furnace,
+        "stone": build_stone_furnace,
+        "auger-static": auger.build,
+    }
+    for group in (furnaces.BUILDERS, steel.BUILDERS, miners.BUILDERS):
+        duplicates = builders.keys() & group.keys()
+        if duplicates:
+            raise ValueError(f"duplicate builders: {duplicates}")
+        builders.update(group)
+    mismatch = builders.keys() ^ SUBJECTS.keys()
+    if mismatch:
+        raise ValueError(f"builders and subjects.py disagree: {mismatch}")
+    return builders
+
+
 def main():
-    global FRAME_TILES, SUBJECT
-    out = parse_out()
-    SUBJECT = parse_subject()
-    if SUBJECT not in ("crate", "furnace", "stone", "swatches", *ATTEMPT_STEMS, *STEEL_STEMS):
-        raise SystemExit(f"unknown subject: {SUBJECT}")
-    if SUBJECT == "furnace":
-        FRAME_TILES = 12.0
-    elif SUBJECT == "swatches":
-        FRAME_TILES = 10.0
-    elif SUBJECT in STEEL_STEMS:
-        FRAME_TILES = 8.0
-    elif SUBJECT in STONE_SUBJECTS:
-        FRAME_TILES = 6.0
+    from materials import build_swatches
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--subject", choices=(*SUBJECTS, "swatches", "auger-working"), default="crate")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    out = args.out
+    working = args.subject == "auger-working"
+    if args.subject == "swatches":
+        stem, profile, frame_tiles = "material-swatches", CHEST, 10
+        build = build_swatches
     else:
-        FRAME_TILES = 3.0
-    stem = {
-        "furnace": "dark-furnace",
-        "stone": "cobble-furnace",
-        **ATTEMPT_STEMS,
-        **STEEL_STEMS,
-        "swatches": "material-swatches",
-    }.get(SUBJECT, "iron-crate")
+        key = "auger-static" if working else args.subject
+        subject = SUBJECTS[key]
+        stem, profile = subject.stem, subject.profile
+        frame_tiles = profile.frame_tiles
+        build = entity_builders()[key]
     out.mkdir(parents=True, exist_ok=True)
 
     clear_scene()
     scene = bpy.context.scene
-    setup_render(scene)
+    setup_render(scene, frame_tiles)
     setup_world(scene)
-    setup_sun(scene)
-    setup_camera(scene)
-    ground = setup_ground(scene)
-    if SUBJECT == "furnace":
-        build_furnace()
-    elif SUBJECT == "stone":
-        build_stone_furnace()
-    elif SUBJECT in ATTEMPT_STEMS:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from furnaces import build_attempt
-
-        build_attempt(SUBJECT)
-    elif SUBJECT in STEEL_STEMS:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from steel import build_steel
-
-        build_steel(SUBJECT)
-    elif SUBJECT == "swatches":
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from materials import build_swatches
-
-        build_swatches()
+    setup_sun(scene, profile)
+    setup_camera(scene, frame_tiles)
+    ground = setup_ground(profile)
+    if working:
+        scene.eevee.taa_render_samples = 24
+        build(working=True)
     else:
-        build_crate()
+        build()
 
     ground.hide_render = True
-    render_to(scene, out / f"{stem}-raw.png")
-    if SUBJECT == "swatches":
-        print("stretch", VERTICAL_STRETCH)
+    render_pass(scene, out, stem, working)
+    if args.subject == "swatches":
         return
 
-    # Keep the crate visible so Eevee's shadow catcher stays transparent.
+    # Keep the model visible during the ground pass.
     # The color silhouette is subtracted later. Turn the fills off so the
     # catcher shadow is dark, and leave the sun so lit ground stays white.
     for name in ("Fill", "SideFill", "FireLight"):
@@ -467,26 +430,7 @@ def main():
             light.data.energy = 0.0
     scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.06
     ground.hide_render = False
-    render_to(scene, out / f"{stem}-shadow-raw.png")
-
-    meta = out / "rig-meta.txt"
-    meta.write_text(
-        "\n".join(
-            [
-                f"px_per_tile={RENDER_PX_PER_TILE}",
-                f"frame_tiles={FRAME_TILES}",
-                f"vertical_stretch={VERTICAL_STRETCH}",
-                f"camera_elevation_deg={CAMERA_ELEVATION_DEG}",
-                f"crate_w={CRATE_W}",
-                f"crate_d={CRATE_D}",
-                f"crate_h={CRATE_H}",
-                f"subject={1.0 if SUBJECT == 'furnace' else 0.0}",
-            ]
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    print("stretch", VERTICAL_STRETCH)
+    render_pass(scene, out, stem, working, shadow=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,124 @@
+"""Regression tests for the local pipeline. No Blender, game or mod required."""
+
+import shutil
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from PIL import Image
+
+import auger_animation
+import check
+import make
+import preview
+from sprites import crop_and_shift
+from subjects import MINER_ROW, STEEL, SUBJECTS
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def test_all_furnaces_compare_against_their_own_tier(self):
+        with patch.object(preview, "paste_entity") as paste, patch.object(preview, "save_preview") as save:
+            for key in ("ducts", "drum", "crown", "bands", "jacket", "pipes", "cairn", "arch"):
+                with self.subTest(key=key):
+                    tier = "stone" if key in ("cairn", "arch") else "steel"
+                    preview.compare(key, make.OUTPUT, self.root)
+                    self.assertEqual(paste.call_args.args[3], f"{tier}-furnace")
+                    self.assertEqual(save.call_args.args[1].name, f"{key}-beside-{tier}.png")
+
+    def test_south_drill_uses_separate_frame_sizes(self):
+        stem = "burner-mining-drill"
+        for shadow, height in ((False, 174), (True, 137)):
+            suffix = "-shadow" if shadow else ""
+            atlas = Image.new("RGBA", (348, height * 2))
+            atlas.putpixel((173, height - 1), (1, 2, 3, 255))
+            atlas.save(self.root / f"{stem}-S{suffix}.png")
+            frame = preview.layer(self.root, stem, shadow)
+            self.assertEqual(frame.size, (174, height))
+            self.assertEqual(frame.getpixel((173, height - 1)), (1, 2, 3, 255))
+
+    def test_unapproved_miner_row_uses_only_drafts(self):
+        self.assertTrue(all(SUBJECTS[key].draft_only for key in MINER_ROW))
+        with patch.object(preview, "sheet") as sheet:
+            make.make("miner-sheet")
+            drafts = make.PREVIEW / "drafts"
+            sheet.assert_called_once_with("miner-sheet", drafts, drafts)
+
+    def test_odd_crop_round_trips_to_same_pixel(self):
+        image = Image.new("RGBA", (100, 100))
+        image.putpixel((37, 72), (0, 0, 0, 255))
+        cropped, shift = crop_and_shift(image, threshold=8)
+        self.assertEqual(preview.position((50, 50), shift, cropped), (33, 68))
+
+    def test_motion_uses_one_window_for_all_poses(self):
+        frames = [Image.new("RGBA", (64, 64)) for _ in range(2)]
+        frames[0].putpixel((10, 21), (1, 2, 3, 255))
+        frames[1].putpixel((43, 40), (1, 2, 3, 255))
+        bounds, shift = auger_animation.window(frames, 8)
+        self.assertEqual(bounds, (6, 17, 48, 45))
+        self.assertEqual(preview.position((32, 32), shift, frames[0].crop(bounds)), bounds[:2])
+        frames[1].putpixel((63, 40), (0, 0, 0, 255))
+        with self.assertRaisesRegex(ValueError, "clipped"):
+            auger_animation.window(frames, 8)
+
+    def test_shadow_cleanup_keeps_thin_connected_edges(self):
+        shadow = Image.new("RGBA", (16, 16))
+        for point in ((2, 3), (6, 6), (7, 7)):
+            shadow.putpixel(point, (0, 0, 0, 240))
+        auger_animation.remove_specks(shadow)
+        self.assertEqual(shadow.getbbox(), (6, 6, 8, 8))
+        self.assertEqual(shadow.getpixel((6, 6))[3], 240)
+
+    def test_wrong_format_or_mode_is_not_silently_converted(self):
+        path = self.root / "color.png"
+        for mode, fmt in (("LA", "PNG"), ("RGBA", "TIFF")):
+            with self.subTest(mode=mode, fmt=fmt):
+                Image.new(mode, (64, 64)).save(path, format=fmt)
+                with self.assertRaisesRegex(ValueError, "RGBA PNG"):
+                    check.check_color(path)
+
+    def test_mismatched_lua_and_walk_line_fail(self):
+        stem = SUBJECTS["drum"].stem
+        for suffix in (".png", "-shadow.png", "-icon.png", ".lua"):
+            shutil.copy2(make.OUTPUT / (stem + suffix), self.root)
+        with self.assertRaisesRegex(ValueError, "bottom"):
+            check.check_bundle(self.root, stem, SUBJECTS["crate"].profile)
+        path = self.root / (stem + ".lua")
+        path.write_text(path.read_text().replace("scale = 0.5", "scale = 1"))
+        with self.assertRaisesRegex(ValueError, "Lua"):
+            check.check_bundle(self.root, stem, STEEL)
+
+    def test_missing_pass_cannot_reuse_or_replace_existing_output(self):
+        old = self.root / "iron-crate.png"
+        old.write_bytes(b"keep")
+        with patch.object(make, "OUTPUT", self.root), patch.object(make, "run_blender"), \
+                patch.object(make, "publish") as publish:
+            with self.assertRaises(FileNotFoundError):
+                make.make("crate")
+            publish.assert_not_called()
+        self.assertEqual(old.read_bytes(), b"keep")
+
+    def test_draft_does_not_publish_to_mod_or_output(self):
+        def fake_blender(key, folder):
+            for suffix in ("-raw.png", "-shadow-raw.png"):
+                shutil.copy2(original / (SUBJECTS[key].stem + suffix), folder)
+
+        original = make.OUTPUT
+        mod = self.root / "mod"
+        mod.mkdir()
+        (mod / "info.json").write_text("{}")
+        with patch.multiple(make, PREVIEW=self.root, OUTPUT=self.root / "out", MOD_ROOT=mod,
+                            run_blender=fake_blender), patch.object(preview, "compare"):
+            make.make("crate", draft=True)
+        self.assertFalse((self.root / "out").exists())
+        self.assertEqual(list(mod.iterdir()), [mod / "info.json"])
+        check.check_bundle(self.root / "drafts", "iron-crate", SUBJECTS["crate"].profile)
+
+
+if __name__ == "__main__":
+    unittest.main()

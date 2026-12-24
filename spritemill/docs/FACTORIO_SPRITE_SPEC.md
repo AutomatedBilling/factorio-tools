@@ -66,7 +66,7 @@ Icons are a different file contract, already handled by iconographer:
 - Technology icons: 256×256, drawn at that size
 - Plain square, transparent edge, no baked outline, no mip strip
 
-If Spritemill later renders icons from the same model, emit those sizes as their own files. Do not scale a 64 up to 256 and hope.
+Spritemill generates a 64×64 thumbnail from the color layer for the preview mod. This is not a finished item or technology icon. Do not scale a 64 up to 256.
 
 ## Camera and light, as far as public notes go
 
@@ -78,7 +78,7 @@ Wube did not publish exact camera numbers. Community work that matches vanilla w
 
 FFF-133 states the official projection: dimetric, 45°, with a square tile drawn as a 1 by √2 rectangle. Models often need a stretch or a cheated footprint so they sit on the square grid. The oil refinery is four models, not one rotatable model.
 
-Treat community camera numbers as a starting rig, then tune against a chest placed in the same scene.
+Those are starting references, not Spritemill settings. The calibrated [rig](../rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
 
 ## License
 
@@ -89,15 +89,8 @@ Treat community camera numbers as a starting rig, then tune against a chest plac
 
 Source: [Factorio Terms of Service](https://www.factorio.com/terms-of-service), mod portal and intellectual-property sections.
 
-## Checks a future script should refuse
+## Current checks
 
-A saved entity sprite should fail the build unless:
+[check.py](../check.py) verifies the actual PNG format and RGBA mode, transparent edges, solid pixels, near-black shadow, 64×64 icon, generated single-frame Lua against the PNG sizes, and color bottom against the profile. It checks saved files without rendering.
 
-- the file is a PNG
-- the mode is RGBA
-- some pixels are fully transparent
-- the declared frame grid fits inside the file
-- the color file does not contain a baked opaque floor
-- the shadow file is mostly black plus transparent, not a second color render
-
-Then look at the PNG in the game. A checker cannot tell whether the object reads as Factorio.
+Inspect shadow direction, softness, layer registration, baked floors, apparent footprint and silhouette in the game. The checker cannot judge these or validate future animation sheets.

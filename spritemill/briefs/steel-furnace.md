@@ -1,6 +1,6 @@
 # Steel furnace
 
-This is the prompt for the steel furnace. The user reviews it before any agent builds from it. One prompt covers all three versions. Do not split it into three prompts.
+Historical brief for the first three silhouettes. Drum was retained as the direction for the later Bands, Jacket and Pipes studies. See the [current handoff](../PROJECT_PLAN.md) before acting on this brief. The original requirements follow.
 
 ## What to make
 

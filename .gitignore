@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 .preview/
+spritemill/output/*-raw.png
+spritemill/output/rig-meta.txt
 atlas/assets/vanilla/
-atlas/.preview/

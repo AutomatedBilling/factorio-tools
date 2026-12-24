@@ -1,12 +1,10 @@
 """Steel-furnace blockouts from briefs/steel-furnace.md.
 
-Three arrangements of the same furnace: ducts, drum, and crown.
+Original silhouettes: ducts, drum, and crown. Drum studies: bands, jacket, and pipes.
 Brick is the hot mass. Steel is the frame, the ducts, and the stack.
 """
 
 from __future__ import annotations
-
-import math
 
 import bpy
 
@@ -246,7 +244,3 @@ BUILDERS = {
     "jacket": build_jacket,
     "pipes": build_pipes,
 }
-
-
-def build_steel(name):
-    BUILDERS[name]()

@@ -1,4 +1,4 @@
-"""Refuse a sprite that Factorio cannot use."""
+"""Check saved bundles without Blender, a game install or a preview mod."""
 
 from __future__ import annotations
 
@@ -6,69 +6,72 @@ from pathlib import Path
 
 from PIL import Image
 
+import auger_animation
+from sprites import lua_text, opaque_bottom_screen, read_shifts
+from subjects import SNAPSHOTS, STEEL, SUBJECTS
 
-def load_rgba(path: Path) -> Image.Image:
-    image = Image.open(path)
-    if image.mode != "RGBA":
-        image = image.convert("RGBA")
+
+def load_rgba(path: Path, edge_threshold=0) -> Image.Image:
+    with Image.open(path) as source:
+        if source.format != "PNG" or source.mode != "RGBA":
+            raise ValueError(f"{path.name}: expected RGBA PNG, got {source.mode} {source.format}")
+        image = source.copy()
+    alpha = image.getchannel("A")
+    amin, amax = alpha.getextrema()
+    if amin != 0:
+        raise ValueError(f"{path.name}: background is not transparent")
+    if amax < 200:
+        raise ValueError(f"{path.name}: no solid pixels")
+    left, top, right, bottom = alpha.point(lambda a: 255 if a > edge_threshold else 0).getbbox()
+    if left == 0 or top == 0 or right == image.width or bottom == image.height:
+        raise ValueError(f"{path.name}: outer edge is not transparent")
     return image
-
-
-def alpha_stats(image: Image.Image):
-    extrema = image.getextrema()
-    alpha = extrema[3]
-    return alpha
 
 
 def check_color(path: Path):
     image = load_rgba(path)
-    width, height = image.size
-    if width < 16 or height < 16:
-        raise SystemExit(f"{path.name}: too small ({width}x{height})")
-    amin, amax = alpha_stats(image)
-    if amin != 0:
-        raise SystemExit(f"{path.name}: background is not transparent")
-    if amax < 200:
-        raise SystemExit(f"{path.name}: no solid body")
-    pixels = image.load()
-    edge = []
-    for x in range(width):
-        edge.append(pixels[x, 0][3])
-        edge.append(pixels[x, height - 1][3])
-    for y in range(height):
-        edge.append(pixels[0, y][3])
-        edge.append(pixels[width - 1, y][3])
-    if max(edge) != 0:
-        raise SystemExit(f"{path.name}: outer edge is not fully transparent")
+    if min(image.size) < 16:
+        raise ValueError(f"{path.name}: too small ({image.size})")
     return image
 
 
 def check_shadow(path: Path):
-    image = load_rgba(path)
-    amin, amax = alpha_stats(image)
-    if amin != 0:
-        raise SystemExit(f"{path.name}: shadow background is not transparent")
-    if amax < 20:
-        raise SystemExit(f"{path.name}: shadow is empty")
-    pixels = image.load()
-    width, height = image.size
-    colored = 0
-    for y in range(height):
-        for x in range(width):
-            r, g, b, a = pixels[x, y]
-            if a > 8 and (r > 12 or g > 12 or b > 12):
-                colored += 1
+    image = load_rgba(path, edge_threshold=8)
+    colored = sum(1 for r, g, b, a in image.getdata() if a > 8 and max(r, g, b) > 12)
     if colored > 8:
-        raise SystemExit(f"{path.name}: shadow has {colored} non-black pixels")
-    pixels = image.load()
-    width, height = image.size
-    edge = []
-    for x in range(width):
-        edge.append(pixels[x, 0][3])
-        edge.append(pixels[x, height - 1][3])
-    for y in range(height):
-        edge.append(pixels[0, y][3])
-        edge.append(pixels[width - 1, y][3])
-    if max(edge) > 8:
-        raise SystemExit(f"{path.name}: shadow outer edge is not transparent")
+        raise ValueError(f"{path.name}: shadow has {colored} non-black pixels")
     return image
+
+
+def check_bundle(folder: Path, stem: str, profile):
+    color = check_color(folder / f"{stem}.png")
+    shadow = check_shadow(folder / f"{stem}-shadow.png")
+    icon = check_color(folder / f"{stem}-icon.png")
+    if icon.size != (64, 64):
+        raise ValueError(f"{stem}: icon must be 64x64")
+    path = folder / f"{stem}.lua"
+    color_shift, shadow_shift = read_shifts(path)
+    expected = lua_text(stem, color_shift, shadow_shift, color.size, shadow.size)
+    if path.read_text(encoding="utf-8") != expected:
+        raise ValueError(f"{path.name}: expected generated Lua matching the PNGs")
+    bottom = opaque_bottom_screen(color, color_shift[1])
+    if bottom != profile.bottom:
+        raise ValueError(f"{stem}: bottom is {bottom}, expected {profile.bottom}")
+
+
+def main():
+    folder = Path(__file__).resolve().parent / "output"
+    saved = [subject for subject in SUBJECTS.values() if not subject.draft_only]
+    for subject in saved:
+        check_bundle(folder, subject.stem, subject.profile)
+    for stem in SNAPSHOTS:
+        check_bundle(folder, stem, STEEL)
+    auger_animation.check(folder)
+    print(f"Checked {len(saved)} saved subjects, {len(SNAPSHOTS)} snapshots and the working Auger cycle.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        raise SystemExit(str(exc)) from exc

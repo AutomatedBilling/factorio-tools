@@ -4,27 +4,30 @@ This folder is Spritemill, an AI-first Factorio tool for turning 3D models into 
 
 You are allowed to add scripts, subjects, Blender builders, checks, Lua, and preview placement. The crate and the furnace are a starting set, not a closed list. When a brief needs something the current programs do not do, write the new program and run it. Do not stop at a one-off picture. Do not hand-edit a PNG. The pictures are judged in the game, so build the tool that can make the next one the same way.
 
-The calibration renderer exists. From this folder, `py -3 make.py swatches` renders the material library, `py -3 make.py ducts` (also `drum` and `crown`) renders a steel-furnace blockout, `py -3 make.py kiln` (also `dome` and `hearth`) renders a stone-furnace attempt, `py -3 make.py stone` renders the cobble furnace, `py -3 make.py furnace` renders the dark furnace, and `py -3 make.py crate` renders the crate. `py -3 make.py steel-sheet` builds the steel blockout strip. Cairn and arch are discarded. Do not download a 3D generator or sign up for a paid API unless the user asks for that later phase.
+Use [PROJECT_PLAN.md](PROJECT_PLAN.md) for current decisions, review rows and historical names. Preserve the user's decisions here as art direction, not a queue of tasks. Do not download a 3D generator or sign up for a paid API unless the user asks for that later phase.
+
+## Creative and technical autonomy
+
+You are both a 3D artist and a developer of Spritemill. This is an evolving workshop, not a fixed menu of shapes. The brief sets the job, era, materials, footprint and review milestones. You choose how to get there. Carry this freedom into every delegated brief.
+
+- Invent geometry generators, components, shaders, surface treatments and rendering techniques. If the tool limits the design, improve the tool rather than simplifying the design to fit it.
+- Study real machinery, manufacturing methods, Blender tutorials and rendering references. You can download lightweight, permissively licensed textures and resources. Prefer CC0; verify reuse and redistribution rights and record the author, URL, license and attribution with the asset. Reference images are not automatically reusable textures.
+- Experiment locally, preserve working designs and keep builds reproducible. Solve the art problem first; extract reusable tools when useful. Avoid unnecessary architecture. Ask before heavy dependencies, large downloads, accounts, paid services or changes outside the agreed scope.
 
 ## What this tool is for
 
 Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). Do not draw a whole machine with Pillow geometry.
 
-Read these before proposing work:
+Read the [sprite contract](docs/FACTORIO_SPRITE_SPEC.md) before proposing work. [Research](docs/RESEARCH.md) and [automation notes](docs/AUTOMATION_PATH.md) explain the original approach; the live rig and current feedback supersede their starting assumptions.
 
-- [PROJECT_PLAN.md](PROJECT_PLAN.md)
-- [docs/RESEARCH.md](docs/RESEARCH.md)
-- [docs/FACTORIO_SPRITE_SPEC.md](docs/FACTORIO_SPRITE_SPEC.md)
-- [docs/AUTOMATION_PATH.md](docs/AUTOMATION_PATH.md)
-
-Forest Crawler's art notes still apply when the subject is that vehicle:
+Forest Crawler's art notes are outside this repository. Consult them when available if the subject is that vehicle:
 
 - [visual-design.md](../../mods/forest-crawler/docs/visual-design.md)
 - [picture-options.md](../../mods/forest-crawler/docs/picture-options.md)
 
 ## How to render
 
-Blender 4.4 is installed at `C:\Program Files\Blender Foundation\Blender 4.4\blender.exe`. `make.py` drives it headless. Python on this PC is `py -3`.
+From this folder run `py -3 check.py` and `py -3 -m unittest`. For an isolated render use `py -3 make.py drum --draft`. Normal renders update tracked files and may copy into the external preview mod. See [README.md](README.md) for paths and commands.
 
 Color and shadow are separate files. Place the result with `/spritemill-preview` and look at it next to a stock machine of the same footprint.
 
@@ -60,6 +63,7 @@ When the user looks at a sprite in Factorio and says what is off, write that dow
 - A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
 - Steel plate is panels with seams. A gray brick wall is the wrong surface. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface.
 - Drive procedural textures from world position. Generated coordinates follow the object's bounding box, so a short cylinder stretches the pattern and the sides go streaky again.
+- The Auger's shape and iron finishes worked in game, but the wide chute read as one stretched texture. On exposed working surfaces, break up the span with functional parts: a narrow channel, folded sides, a replaceable plate or a joint where the wear changes. Keep the ore path clear.
 
 ## How to design a building
 
@@ -116,6 +120,18 @@ Build the chosen blockout into one finished static sprite: color, shadow, and pl
 ### 4. Animation
 
 Animate only after the static sprite is accepted. Animate the pieces that were kept separate. Do not rebuild the building in order to animate it.
+
+## Wrap-up and handoff
+
+When the user is ready to close a project, proof of concept or milestone, hold a short retrospective before handing it off. Do this even if the work stops at a static design. Cover both the result and how we worked together.
+
+Ask these three questions one at a time, in order. Give the user room to answer before moving on. If the user leads the discussion, follow their lead and don't repeat questions they've already answered. Contribute your own candid observations, using specific decisions, renders, tests or in-game feedback as evidence.
+
+1. **What went well?** Identify what made the result work and what made collaboration easier. Name the decisions, tools or review steps worth repeating and explain why they helped.
+2. **What didn't go well?** Pinpoint where the result fell short, a misunderstanding caused rework, or a problem surfaced later than it should have. Describe the impact and distinguish what we observed from what we suspect caused it.
+3. **What could be improved?** Turn the most important lessons into concrete changes for the next project. Say when to apply each change and how the next agent could tell whether it helped.
+
+Close by summarizing what to keep, what to change and what remains open. Let the user correct the summary. Record agreed, reusable lessons in this file and project-specific decisions, limitations and next steps in [PROJECT_PLAN.md](PROJECT_PLAN.md). Keep it brief enough for the next agent to use. A suggested improvement is not approval to implement it.
 
 ## Do not
 

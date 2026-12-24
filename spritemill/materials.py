@@ -9,17 +9,6 @@ from __future__ import annotations
 import bpy
 
 
-LIBRARY = (
-    "fired-brick",
-    "rough-stone",
-    "bare-steel",
-    "steel-plate",
-    "pipe-metal",
-    "rust",
-    "soot",
-)
-
-
 def _nodes(name):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -305,6 +294,115 @@ def soot(name="Soot"):
     return mat
 
 
+def _iron(name, surface, low, high, roughness, metal, relief):
+    """World-space relief and color with a broad sky band on turned surfaces."""
+    mat, nodes, links, bsdf = _nodes(name)
+    world = _world_position(nodes)
+    if surface == "hammer":
+        # Broad, irregular shallow dents with brighter shoulders.
+        flats = nodes.new("ShaderNodeTexVoronoi")
+        flats.inputs["Scale"].default_value = 6.5
+        flats.inputs["Randomness"].default_value = 0.82
+        links.new(world, flats.inputs["Vector"])
+        pattern = flats.outputs["Distance"]
+        # The hammer strikes shape the normal, not a polka-dot pigment.
+        mottling = nodes.new("ShaderNodeTexNoise")
+        mottling.inputs["Scale"].default_value = 6.0
+        mottling.inputs["Detail"].default_value = 4.0
+        links.new(world, mottling.inputs["Vector"])
+    else:
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 8.5
+        noise.inputs["Detail"].default_value = 5
+        noise.inputs["Roughness"].default_value = 0.73
+        if surface == "wear":
+            # Fine directional scuffing on contact faces.
+            streak = nodes.new("ShaderNodeVectorMath")
+            streak.operation = "MULTIPLY"
+            links.new(world, streak.inputs[0])
+            streak.inputs[1].default_value = (0.6, 1.2, 9.0)
+            world = streak.outputs[0]
+        links.new(world, noise.inputs["Vector"])
+        pattern = noise.outputs["Fac"]
+
+    ramp = nodes.new("ShaderNodeValToRGB")
+    links.new(mottling.outputs["Fac"] if surface == "hammer" else pattern, ramp.inputs["Fac"])
+    for stop, pos, color in zip(ramp.color_ramp.elements, (0.31, 0.68), (low, high)):
+        stop.position = pos
+        stop.color = (*color, 1)
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.48
+    bump.inputs["Distance"].default_value = relief
+    links.new(pattern, bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Metallic"].default_value = metal
+    bsdf.inputs["Roughness"].default_value = roughness
+
+    # The transparent rig has no environment map. Make the sky reflection
+    # follow the surface normal, keeping a highlight on curved working edges.
+    reflection = nodes.new("ShaderNodeTexCoord").outputs["Reflection"]
+    dot = nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    dot.inputs[1].default_value = (-0.40, -0.16, 0.90)
+    links.new(reflection, dot.inputs[0])
+    sky = _math(nodes, links, "MAXIMUM", dot.outputs["Value"], 0)
+    band = _math(nodes, links, "POWER", sky, 5.0)
+    links.new(ramp.outputs["Color"], bsdf.inputs["Emission Color"])
+    links.new(_math(nodes, links, "MULTIPLY", band, metal), bsdf.inputs["Emission Strength"])
+
+    ao = nodes.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = 0.22
+    ao.samples = 8
+    links.new(ramp.outputs["Color"], ao.inputs["Color"])
+    links.new(ao.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
+
+
+def forge_scale():
+    return _iron("Black scale", "scale", (0.016, 0.014, 0.021), (0.115, 0.105, 0.112), 0.63, 0.34, 0.015)
+
+
+def hammered_iron():
+    return _iron("Hammer flats", "hammer", (0.135, 0.093, 0.067), (0.415, 0.353, 0.286), 0.47, 0.47, 0.018)
+
+
+def worn_iron():
+    return _iron("Worn iron", "wear", (0.41, 0.42, 0.44), (0.86, 0.87, 0.89), 0.27, 0.47, 0.001)
+
+
+def scoured_iron():
+    """Directional scoring through a bed of dark fines, aligned with the slide."""
+    mat, nodes, links, bsdf = _nodes("Scoured iron")
+    mapping = nodes.new("ShaderNodeMapping")
+    mapping.inputs["Rotation"].default_value[2] = -0.32
+    links.new(_world_position(nodes), mapping.inputs["Vector"])
+    stretch = nodes.new("ShaderNodeVectorMath")
+    stretch.operation = "MULTIPLY"
+    stretch.inputs[1].default_value = (46, 6, 7)
+    links.new(mapping.outputs["Vector"], stretch.inputs[0])
+    grooves = nodes.new("ShaderNodeTexNoise")
+    grooves.inputs["Scale"].default_value = 1
+    grooves.inputs["Detail"].default_value = 4
+    links.new(stretch.outputs[0], grooves.inputs["Vector"])
+    tone = nodes.new("ShaderNodeValToRGB")
+    ramp = tone.color_ramp
+    ramp.elements[0].color = (0.014, 0.012, 0.013, 1)
+    ramp.elements[0].position = 0.29
+    ramp.elements[1].color = (0.35, 0.34, 0.33, 1)
+    ramp.elements[1].position = 0.72
+    ramp.elements.new(0.49).color = (0.105, 0.084, 0.073, 1)
+    links.new(grooves.outputs["Fac"], tone.inputs["Fac"])
+    links.new(tone.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Metallic"].default_value = 0.48
+    bsdf.inputs["Roughness"].default_value = 0.56
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 0.005
+    bump.inputs["Strength"].default_value = 0.42
+    links.new(grooves.outputs["Fac"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
 BUILDERS = {
     "fired-brick": fired_brick,
     "rough-stone": rough_stone,
@@ -313,19 +411,21 @@ BUILDERS = {
     "pipe-metal": pipe_metal,
     "rust": rust,
     "soot": soot,
+    "forge-scale": forge_scale,
+    "hammered-iron": hammered_iron,
+    "worn-iron": worn_iron,
+    "scoured-iron": scoured_iron,
 }
 
 
-def make(name):
-    return BUILDERS[name]()
-
-
 def build_swatches():
-    """One block per library material, left to right in LIBRARY order."""
-    for index, key in enumerate(LIBRARY):
-        mat = make(key)
-        x = (index - (len(LIBRARY) - 1) / 2.0) * 1.15
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(x, 0.0, 0.45))
+    """A plate and a round test piece per finish, in rows of five."""
+    print("swatch order:", ", ".join(BUILDERS))
+    for index, (key, build) in enumerate(BUILDERS.items()):
+        mat = build()
+        row, col = divmod(index, 5)
+        x, y = (col - 2) * 1.84, 0.70 - row * 2.8
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(x - 0.34, y, 0.45))
         obj = bpy.context.object
         obj.name = key
         obj.scale = (0.9, 0.55, 0.9)
@@ -334,3 +434,9 @@ def build_swatches():
         bevel.width = 0.03
         bevel.segments = 2
         obj.data.materials.append(mat)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.32, depth=0.90, location=(x + 0.49, y, 0.45))
+        rod = bpy.context.object
+        rod.data.materials.append(mat)
+        bevel = rod.modifiers.new("Turned rim", "BEVEL")
+        bevel.width = 0.025
+        bevel.segments = 2
