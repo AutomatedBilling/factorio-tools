@@ -24,6 +24,7 @@ STEEL = Profile("steel", 8, 31.0, (-3.2, 0.12, 3.6))
 # Stock south frame ends at +38.75; its broad feet thin out at +34.
 # Only the folded discharge lip projects beyond the feet on the blockouts.
 MINER = Profile("miner", 6, 36.0, (-2.04, 0.08, 3.6), 1.10)
+CRAWLER = Profile("crawler", 6, 34.0, (-2.3, 0.08, 3.6), 1.35)
 
 # Three shaft turns and two screw turns. Sample each wheel turn often
 # enough that the 18 teeth don't appear to turn backwards.
@@ -43,6 +44,7 @@ class Subject:
 STONE_ROW = ("kiln", "dome", "hearth")
 STEEL_ROW = ("bands", "jacket", "pipes")
 MINER_ROW = ("auger", "walking-beam", "bite-wheel")
+CRAWLER_ROW = ("fiddler", "shore-crab", "hermit")
 SUBJECTS = {
     "crate": Subject("iron-crate", CHEST),
     "furnace": Subject("dark-furnace", ELECTRIC),
@@ -50,6 +52,9 @@ SUBJECTS = {
     **{key: Subject(f"{key}-furnace", STONE) for key in (*STONE_ROW, "cairn", "arch")},
     **{key: Subject(f"{key}-furnace", STEEL) for key in (*STEEL_ROW, "ducts", "drum", "crown")},
     **{key: Subject(f"{key}-miner", MINER, draft_only=True) for key in MINER_ROW},
+    **{key: Subject(f"{key}-crawler", CRAWLER, draft_only=True) for key in CRAWLER_ROW},
+    "crawler-v2": Subject("forest-crawler-v2", CRAWLER, draft_only=True),
+    "crawler-v3": Subject("forest-crawler-v3", CRAWLER, draft_only=True),
     "auger-static": Subject("auger-drill", MINER),
 }
 

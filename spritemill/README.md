@@ -1,6 +1,6 @@
 # Spritemill
 
-Spritemill turns scripted Blender models into original Factorio entity sprites. It supports static bundles and a working animation for the south-facing Auger. Change the builder, not the PNG. Standalone item icons belong in [Iconographer](../iconographer).
+Spritemill turns scripted Blender models into original Factorio entity sprites. It supports static bundles, the south-facing Auger cycle and the Forest Crawler vehicle exporter. Change the builder, not the PNG. Standalone item icons belong in [Iconographer](../iconographer).
 
 **Start here:** [current designs and open decisions](PROJECT_PLAN.md) · [art direction and approval steps](GROK.md) · [sprite contract](docs/FACTORIO_SPRITE_SPEC.md). A saved image is not evidence of approval.
 
@@ -26,7 +26,7 @@ py -3 make.py drum --draft
 py -3 make.py swatches --draft
 ```
 
-`--draft` confines results to `.preview/drafts/`. Omit it **only when updating the named output is intended**. A normal entity render replaces `output/<stem>.png`, `-shadow.png`, `-icon.png` and `.lua`, and copies them to the external preview mod if present. The icon is a 64×64 thumbnail for testing. `swatches` only writes a local preview.
+`--draft` confines results to `.preview/`. Omit it **only when updating the named output is intended**. A normal entity render replaces `output/<stem>.png`, `-shadow.png`, `-icon.png` and `.lua`, and copies them to the external preview mod if present. The icon is a 64×64 thumbnail for testing. `swatches` only writes a local preview. The `crawler` exporter instead targets the Forest Crawler checkout directly.
 
 - `py -3 make.py sheet` and `py -3 make.py steel-sheet` compose the current review rows from saved bundles without rendering. With `--draft`, all the row's bundles must already exist in `.preview/drafts/`.
 - Comparisons use local game art and stay under `.preview/` (ignored by Git). If stock graphics are missing, entity renders skip the comparison; sheets require them. Do not vendor stock art.
@@ -35,6 +35,31 @@ py -3 make.py swatches --draft
 ### Doodad Workshop
 
 Use [doodads/](doodads/README.md) to build and preview reusable 3D mechanisms before installing them in a model. From this folder, `py -3 -m doodads --list` lists examples. `py -3 -m doodads yoke --animate` renders an isolated crank and slider under `.preview/doodads/`. No publication step, game installation or preview mod is involved.
+
+### Forest Crawler exporter
+
+Run from `spritemill/`, one command at a time:
+
+- `py -3 make.py crawler --draft` renders 16 directions under `.preview/crawler-16/` only. `headings.png` shows the turning cab over a fixed ring without legs.
+- `py -3 make.py crawler` renders and validates 64 directions, then replaces the generated graphics and `crawler-sprites.lua` in `../../mods/forest-crawler/`. Inspect `.preview/crawler-64/headings.png`. Only the mod needs to ship these assets.
+- `py -3 check_crawler.py` checks the installed PNGs and metadata and exercises both startup modes using base and a temporary mod copy. `--graphics` runs graphical benchmarks on disposable saves and writes day and night captures to `.preview/crawler-game/`. Requires Factorio 2.1 and a working display for captures. No player saves or settings are used.
+
+`crawler_render.py` turns the rigid cab and base separately. `crawler_export.py` packs each layer with one crop and offsets elevated color separately from ground shadows. Keep the lens positions in the same frame order. Leg parts are 128 px/tile, with color above shadow and enough overlap to hide seams. The mod chooses a single base direction or the entire sheet via a startup setting.
+
+### Forest Crawler studies
+
+Render the [faceted cab and headlights](briefs/forest-crawler.md) with `py -3 make.py crawler-v3 --draft`. Compare `.preview/drafts/forest-crawler-v3-game-size.png` and `forest-crawler-v3-review.png`. Substitute `v2` for the round roof. Both run independently of the original review row.
+
+All walkers in `crawlers.py` are static, south-facing and draft-only. To reproduce the three original studies, run sequentially:
+
+```
+py -3 make.py fiddler --draft
+py -3 make.py shore-crab --draft
+py -3 make.py hermit --draft
+py -3 make.py crawler-sheet --draft
+```
+
+In `.preview/drafts/`, compare `crawler-game-size.png` (finished sprite processing at 32 screen pixels per tile) and `crawler-blockouts.png` (close-ups from the higher-resolution Blender passes at 128 pixels per tile). The sheet command reuses the draft bundles and their `-detail.png` previews. These are whole-walker poses for choosing a design, not the separate hip ring, turning cab and leg parts needed by the mod.
 
 ### Burner mining drill previews
 

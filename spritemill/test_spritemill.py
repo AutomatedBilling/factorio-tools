@@ -10,10 +10,11 @@ from PIL import Image
 
 import auger_animation
 import check
+import crawler_export
 import make
 import preview
 from sprites import crop_and_shift
-from subjects import MINER_ROW, STEEL, SUBJECTS
+from subjects import CRAWLER_ROW, MINER_ROW, STEEL, SUBJECTS
 
 
 class PipelineTests(unittest.TestCase):
@@ -42,18 +43,57 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(frame.size, (174, height))
             self.assertEqual(frame.getpixel((173, height - 1)), (1, 2, 3, 255))
 
-    def test_unapproved_miner_row_uses_only_drafts(self):
-        self.assertTrue(all(SUBJECTS[key].draft_only for key in MINER_ROW))
-        with patch.object(preview, "sheet") as sheet:
-            make.make("miner-sheet")
-            drafts = make.PREVIEW / "drafts"
-            sheet.assert_called_once_with("miner-sheet", drafts, drafts)
+    def test_unapproved_rows_use_only_drafts(self):
+        drafts = make.PREVIEW / "drafts"
+        for command, row in (("miner-sheet", MINER_ROW), ("crawler-sheet", CRAWLER_ROW)):
+            with self.subTest(command=command), patch.object(preview, "sheet") as sheet:
+                self.assertTrue(all(SUBJECTS[key].draft_only for key in row))
+                make.make(command)
+                sheet.assert_called_once_with(command, drafts, drafts)
+
+    def test_crawler_review_keeps_game_scale_separate_from_detail(self):
+        for key in CRAWLER_ROW:
+            stem = SUBJECTS[key].stem
+            Image.new("RGBA", (768, 768), "red").save(self.root / f"{stem}-detail.png")
+        with patch.object(preview, "paste_subject") as paste:
+            preview.sheet("crawler-sheet", self.root, self.root)
+            self.assertEqual([c.args[-1] for c in paste.call_args_list], list(CRAWLER_ROW))
+        with Image.open(self.root / "crawler-game-size.png") as small, \
+                Image.open(self.root / "crawler-blockouts.png") as large:
+            self.assertEqual(large.width, 4 * small.width)
+            self.assertNotEqual(small.getpixel((50, 50)), (255, 0, 0))
+            self.assertEqual(large.getpixel((200, 200)), (255, 0, 0))
 
     def test_odd_crop_round_trips_to_same_pixel(self):
         image = Image.new("RGBA", (100, 100))
         image.putpixel((37, 72), (0, 0, 0, 255))
         cropped, shift = crop_and_shift(image, threshold=8)
         self.assertEqual(preview.position((50, 50), shift, cropped), (33, 68))
+
+    def test_crawler_turntable_keeps_pivot_and_compensates_only_body_height(self):
+        for n, cols in ((16, 4), (64, 8)):
+            frames = []
+            for i in range(n):
+                frame = Image.new("RGBA", (48, 48))
+                frame.putpixel((16 + i % 16, 24), (i, 0, 0, 255))
+                frames.append(frame)
+            path = self.root / "head.png"
+            spec = crawler_export.pack(frames, path, 17.5)
+            self.assertIn("util.by_pixel(0.000, 17.750)", spec)
+            with Image.open(path) as sheet:
+                self.assertEqual(sheet.size, (24 * cols, 9 * cols))
+                for i in range(n):
+                    row, col = divmod(i, cols)
+                    self.assertEqual(sheet.getpixel((col * 24 + 4 + i % 16, row * 9 + 4))[0], i)
+            shadow = crawler_export.pack(frames, self.root / "shadow.png", 0)
+            self.assertIn("util.by_pixel(0.000, 0.250)", shadow)
+
+    def test_crawler_draft_and_production_use_separate_export_path(self):
+        with patch.object(crawler_export, "export") as export, patch.object(make, "publish") as publish:
+            for draft in (True, False):
+                make.make("crawler", draft=draft)
+                export.assert_called_with(make.BLENDER, draft)
+            publish.assert_not_called()
 
     def test_motion_uses_one_window_for_all_poses(self):
         frames = [Image.new("RGBA", (64, 64)) for _ in range(2)]

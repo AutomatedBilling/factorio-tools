@@ -4,6 +4,8 @@
 
 Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [GROK.md](GROK.md) for art feedback and approval steps.
 
+**Approved design, in-game review:** [Forest Crawler](briefs/forest-crawler.md) `crawler-v3` has a faceted roof, flush hatch and two stalk-mounted headlights. The [vehicle exporter](README.md#forest-crawler-exporter) installs the 64-direction version in the sibling mod. The claw and saw stay rigid by design. Leg art uses straight shafts and pointed caps. Keep both startup stances available, fixed by default. The original south-facing studies remain draft-only.
+
 **Accepted proof of concept:** [Burner mining drill](briefs/burner-mining-drill.md). `auger` is the original blockout, `auger-static` is the approved idle and `auger-working` is the approved south-facing loop. Preserve both finished states and their builders as the reference. [Review instructions](README.md#burner-mining-drill-previews). No other facings are planned for this POC.
 
 ### Auger retrospective
@@ -37,4 +39,4 @@ The steel models are blockouts. In `steel.py`, `add_mouth` places a dark block a
 
 ## Later, not current work
 
-Animation needs an accepted static design first. Turntables (16 facings, then 64) and a Forest Crawler body are future milestones, not implemented features. This remains a local tool, not a public mod pack. External mesh generators and paid services require explicit user approval.
+Other animation and vehicle turntables need an accepted static design first. This remains a local tool, not a public mod pack. External mesh generators and paid services require explicit user approval.

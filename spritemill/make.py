@@ -85,6 +85,9 @@ def finish_animation(folder: Path, draft: bool):
 
 
 def make(key: str, draft: bool = False):
+    if key == "crawler":
+        from crawler_export import export
+        return export(BLENDER, draft)
     keys = preview.SHEETS[key][1] if key in preview.SHEETS else (key,)
     if any(SUBJECTS[k].draft_only for k in keys if k in SUBJECTS):
         draft = True
@@ -115,7 +118,7 @@ def make(key: str, draft: bool = False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("subject", choices=(*SUBJECTS, "auger-working", "swatches", *preview.SHEETS))
+    parser.add_argument("subject", choices=(*SUBJECTS, "crawler", "auger-working", "swatches", *preview.SHEETS))
     parser.add_argument("--draft", action="store_true",
                         help="use .preview/drafts/ only; never update output/ or the preview mod")
     if len(sys.argv) == 1:

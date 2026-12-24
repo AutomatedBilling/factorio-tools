@@ -362,6 +362,7 @@ def render_pass(scene, out, stem, working, shadow=False):
 
 def entity_builders():
     import auger
+    import crawlers
     import furnaces
     import miners
     import steel
@@ -372,7 +373,7 @@ def entity_builders():
         "stone": build_stone_furnace,
         "auger-static": auger.build,
     }
-    for group in (furnaces.BUILDERS, steel.BUILDERS, miners.BUILDERS):
+    for group in (furnaces.BUILDERS, steel.BUILDERS, miners.BUILDERS, crawlers.BUILDERS):
         duplicates = builders.keys() & group.keys()
         if duplicates:
             raise ValueError(f"duplicate builders: {duplicates}")

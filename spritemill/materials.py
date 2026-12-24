@@ -273,6 +273,44 @@ def pipe_metal(name="PipeMetal"):
     return _metal(name, (0.28, 0.29, 0.28), 0.34, bump_strength=0.12)
 
 
+def raised_copper():
+    """Sheet copper beaten over a form, with dull oxide between rubbed patches."""
+    mat, nodes, links, bsdf = _nodes("Raised copper")
+    position = _world_position(nodes)
+
+    # Overlapping shallow tool marks break up the reflection, not the pigment.
+    blows = nodes.new("ShaderNodeTexVoronoi")
+    blows.feature = "SMOOTH_F1"
+    blows.inputs["Scale"].default_value = 9.0
+    blows.inputs["Smoothness"].default_value = 0.38
+    links.new(position, blows.inputs["Vector"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.32
+    bump.inputs["Distance"].default_value = 0.012
+    links.new(blows.outputs["Distance"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    # Broad red-brown tarnish is rougher and less reflective than fresh copper.
+    rub = nodes.new("ShaderNodeTexNoise")
+    rub.inputs["Scale"].default_value = 4.0
+    rub.inputs["Detail"].default_value = 3.0
+    links.new(position, rub.inputs["Vector"])
+    tone = nodes.new("ShaderNodeValToRGB")
+    ramp = tone.color_ramp
+    ramp.elements[0].position = 0.26
+    ramp.elements[0].color = (0.23, 0.054, 0.025, 1)
+    ramp.elements[1].position = 0.74
+    ramp.elements[1].color = (0.93, 0.44, 0.22, 1)
+    ramp.elements.new(0.52).color = (0.68, 0.205, 0.081, 1)
+    links.new(rub.outputs["Fac"], tone.inputs["Fac"])
+    links.new(tone.outputs["Color"], bsdf.inputs["Base Color"])
+    gloss = _math(nodes, links, "MULTIPLY_ADD", rub.outputs["Fac"], -0.54)
+    gloss.node.inputs[2].default_value = 0.71
+    links.new(gloss, bsdf.inputs["Roughness"])
+    links.new(rub.outputs["Fac"], bsdf.inputs["Metallic"])
+    return mat
+
+
 def rust(name="Rust"):
     mat, nodes, links, bsdf = _nodes(name)
     position = _world_position(nodes)
@@ -546,6 +584,7 @@ BUILDERS = {
     "burnished-iron": burnished_iron,
     "scuffed-gunmetal": scuffed_gunmetal,
     "satin-iron": satin_iron,
+    "raised-copper": raised_copper,
 }
 
 

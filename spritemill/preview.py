@@ -7,8 +7,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from sprites import read_shifts
-from subjects import MINER_ROW, STEEL_ROW, STONE_ROW, SUBJECTS
+from sprites import read_shifts, shadow_to_black
+from subjects import CRAWLER_ROW, MINER_ROW, RENDER_PX_PER_TILE, STEEL_ROW, STONE_ROW, SUBJECTS
 
 GAME = Path(os.getenv("FACTORIO_ROOT", r"C:\Program Files (x86)\Steam\steamapps\common\Factorio"))
 ENTITIES = GAME / "data" / "base" / "graphics" / "entity"
@@ -29,6 +29,7 @@ SHEETS = {
     "sheet": ("furnace-attempts.png", STONE_ROW),
     "steel-sheet": ("steel-blockouts.png", STEEL_ROW),
     "miner-sheet": ("miner-blockouts.png", MINER_ROW),
+    "crawler-sheet": ("crawler-blockouts.png", CRAWLER_ROW),
     "auger-sheet": ("auger-review.png", ("auger", "auger-static")),
 }
 
@@ -78,6 +79,8 @@ def save_preview(canvas, path, zoom, labels=(), spacing=0):
 
 def compare(key: str, folder: Path, preview: Path):
     reference = SUBJECTS[key].profile.reference
+    if reference == "crawler":
+        return crawler_detail(key, folder, preview)
     size, origin, spacing = {
         "chest": ((420, 160), (70, 90), 130),
         "electric": ((720, 320), (180, 175), 320),
@@ -122,8 +125,61 @@ def miner_review(folder, preview, filename, keys):
         print("preview", preview / name)
 
 
+def crawler_detail(key, folder, preview):
+    """Keep a close-up from the same passes before the sprite loses fine detail."""
+    stem = SUBJECTS[key].stem
+
+    def plate(suffix):
+        with Image.open(folder / f"{stem}{suffix}-raw.png") as source:
+            # Four times game scale, with the same ground origin in every study.
+            side = source.width * 128 // RENDER_PX_PER_TILE
+            return source.convert("RGBA").resize((side, side), Image.Resampling.LANCZOS)
+
+    color = plate("")
+    shade = shadow_to_black(plate("-shadow"), color)
+    shade.putalpha(shade.getchannel("A").point(lambda a: round(a * 0.55)))
+    shade.alpha_composite(color)
+    save_preview(shade, preview / f"{stem}-detail.png", 1)
+    if key not in CRAWLER_ROW:
+        # Show the revision on its own, without replacing the original study row.
+        crawler_review(folder, preview, f"{stem}-review.png", (key,))
+
+
+def crawler_review(folder, preview, filename, keys):
+    # The high knees and raised claw cast shadows past the right and lower toes.
+    # Offset the common pivot slightly left so neither shadow hits the next walker.
+    origin = (74, 84)
+    ground = (87, 83, 66)
+    single = len(keys) == 1
+    prefix = SUBJECTS[keys[0]].stem if single else "crawler"
+    for detail, name in ((False, f"{prefix}-game-size.png"), (True, filename)):
+        scale = 4 if detail else 1
+        width, height = 156 * scale, 140 * scale
+        caption = 0 if single else (60 if detail else 24)
+        board = Image.new("RGB", (width * len(keys), height + caption), (36, 35, 32))
+        draw = ImageDraw.Draw(board)
+        font = ImageFont.load_default(size=25 if detail else 13)
+        for i, key in enumerate(keys):
+            if detail:
+                tile = Image.new("RGBA", (width, height), ground)
+                with Image.open(preview / f"{SUBJECTS[key].stem}-detail.png") as image:
+                    tile.alpha_composite(image, position(tuple(n * scale for n in origin), (0, 0), image))
+            else:
+                sprite = Image.new("RGBA", (2 * width, 2 * height), ground)
+                paste_subject(sprite, tuple(n * 2 for n in origin), folder, key)
+                tile = sprite.resize((width, height), Image.Resampling.LANCZOS)
+            board.paste(tile, (i * width, 0))
+            if caption:
+                draw.text(((i + 0.5) * width, height + caption / 2), key.replace("-", " ").title(),
+                          font=font, anchor="mm", fill=(238, 229, 206))
+        board.save(preview / name)
+        print("preview", preview / name)
+
+
 def sheet(command: str, folder: Path, preview: Path):
     filename, keys = SHEETS[command]
+    if command == "crawler-sheet":
+        return crawler_review(folder, preview, filename, keys)
     if SUBJECTS[keys[0]].profile.reference == "miner":
         return miner_review(folder, preview, filename, keys)
     reference = SUBJECTS[keys[0]].profile.reference
