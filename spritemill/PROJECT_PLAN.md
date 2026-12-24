@@ -20,6 +20,14 @@ Scripted Blender models produce separate color and shadow sprites, a thumbnail a
 
 **Accepted reference:** `piston` uses a rotating crank and pinned connecting rod in place of the cam wheel. The user chose **B, satin iron** for the spring after comparing finishes in motion. Preserve the coil's wire thickness, 0.49-tile stroke and attached wear pattern. `py -3 -m doodads piston --animate` renders the assembly; `py -3 -m doodads spring --animate` isolates the coil.
 
+**Accepted reference:** [Geneva drive](briefs/geneva-drive.md) `geneva-table` is the chosen six-slot station table. The driver turns under a locking disc, a crank arm carries the pin, and the star indexes a flush station table. Keep the worn outer rim on the driver, the short pin head just above the star, and the six-turn loop. `py -3 -m doodads geneva-table` renders the still; `py -3 -m doodads geneva-table --animate` renders the cycle. `geneva-star` and `geneva-ring` remain unused studies. The drive is not mounted on a host machine.
+
+### Geneva retrospective
+
+- **Keep:** Brief, three constructions, stills, then animate the chosen one. Separate moving parts. The user's visual notes as the review. Animation was easy to revise because the still was already the real assembly.
+- **Change:** Publish the part names with the preview. Check engaged and dwell poses, and the pin's connection to the driver, before calling a mechanism still done.
+- **Open:** Iron textures are still the weakest surface. The parts list is now a review step in [GROK.md](GROK.md); it is not a built catalog. The under-disc crank arm may later serve the star plate or ring drive, and it should earn that second use before it becomes a general part.
+
 Possible later phases, not authorized by Phase 1: extract the Auger's assemblies, add a visual catalog in Atlas, expand the material library, then demonstrate reuse on a second machine.
 
 ## What the names mean

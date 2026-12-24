@@ -22,6 +22,13 @@ You are both a 3D artist and a developer of Spritemill. This is an evolving work
 - **Test the surface and the construction separately.** Try finishes on a broad plate, a vertical face and a curved part at sprite scale. If a wide surface still looks stretched, ask where a real builder would put a joint or a replaceable wear face before adding more noise.
 - **Protect the approved reference.** Keep the chosen blockout and idle sprite reproducible. Pose moving parts from an absolute cycle phase, use one crop per layer across the loop and check the wrap. Headless checks prove behavior, not visual quality. Review the sprite in game before declaring it finished.
 
+## Lessons from the Geneva drive
+
+- **Keep stills first, then animate the chosen construction.** Three different Geneva studies, a still review, and motion only on the station table let the user pick a silhouette before paying for a loop. Once the parts and the Geneva pose were real, animation was the same assembly moving through a cycle, so later notes stayed cheap to apply.
+- **Name the parts when you show the work.** The user had to invent labels such as driving gear, driven gear and hubcap, while the builder was using locking disc, index plate and station table. After a doodad or building preview, give a short parts list: the name you will use, and one line for what it is. The next review can tell this helped if the notes use those names, or if the user says the list was enough.
+- **A still is not proof that a mechanism is assembled.** The station-table pin looked seated in the bite, and the missing crank arm only became obvious once the driver turned. Before treating a mechanism still as finished, check one engaged pose and one dwell pose, and look for a real connection from the drive to the pin. Use a second camera when the workshop view hides that joint.
+- **Iron surfaces are still the weak read.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
+
 ## What this tool is for
 
 Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). Do not draw a whole machine with Pillow geometry.
@@ -123,6 +130,8 @@ Textures are part of this step. Look in the material library before modeling. If
 The mockup is a cheap blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main material masses. It does not need fine stonework. It does need varied forms. A stack of rectangles is not a blockout.
 
 Make three blockouts, each a different silhouette or construction. Render them one at a time. Show them beside the stock machine of the same footprint. The user picks one, or says what to change. Do not make a set of nine. Do not use a painted 2D image as the thing the user approves. A painting will not keep the game camera, and the 3D step would have to reinterpret it.
+
+When you show a doodad or building for review, include a short parts list. Name each visible piece the user might mention, and say in one line where it sits and what it does. Use those names in later notes. Update the list if a revision adds, removes, or renames a part.
 
 ### 3. Static model
 

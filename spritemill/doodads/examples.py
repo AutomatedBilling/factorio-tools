@@ -3,6 +3,7 @@
 from math import cos, sin
 
 from . import Joint, Part, Socket, Spin, Stroke
+from .geneva import ring_drive, star_plate, station_table
 from .piston import piston
 
 FRONT = (0, -1, 0)
@@ -103,4 +104,7 @@ EXAMPLES = {
     "yoke": YOKE,
     "piston": piston(),
     "spring": piston(spring_only=True),
+    "geneva-star": star_plate(),
+    "geneva-table": station_table(),
+    "geneva-ring": ring_drive(),
 }

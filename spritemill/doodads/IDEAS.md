@@ -1,6 +1,6 @@
 # Doodad Workshop ideas
 
-These are possibilities, not scheduled work. The [Workshop README](README.md) explains how to preview the two accepted mechanisms: the Scotch yoke and the spring piston.
+These are possibilities, not scheduled work. The [Workshop README](README.md) explains how to preview the accepted mechanisms: the Scotch yoke, the spring piston and the Geneva station table.
 
 ## Chain and sprocket drive
 
@@ -18,7 +18,7 @@ Use a crank to squeeze a pleated leather chamber between two iron plates. Make t
 
 ## Geneva drive
 
-A pin on a continuously rotating driver enters a slot, advances the output wheel one position, then disengages. The output holds still between steps. Useful for indexing a rotary assembly table or feeding parts into a machine one at a time.
+Built. The accepted construction is the [station table](../briefs/geneva-drive.md): a pin on a continuously rotating driver enters a slot, advances the output wheel one position, then disengages. The output holds still between steps. Useful for indexing a rotary assembly table or feeding parts into a machine one at a time.
 
 ## Pneumatic impact hammer
 

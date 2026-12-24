@@ -48,11 +48,28 @@ def finish(folder, count, destination, name):
         save_loop(loop, destination / f"{name}.gif")
 
 
+def preview_frames(part, animate, step=32):
+    """Keep 32 poses per driver turn so a multi-turn loop stays readable."""
+    if not animate:
+        return 1
+    turns = 1
+    pending = [part]
+    while pending:
+        current = pending.pop()
+        for joint in current.joints:
+            motion = joint.motion
+            drive = motion if hasattr(motion, "turns") else getattr(motion, "drive", None)
+            if drive is not None:
+                turns = max(turns, abs(drive.turns))
+            pending.append(joint.child)
+    return step * turns
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=EXAMPLES, nargs="?")
     parser.add_argument("--list", action="store_true", help="list preview names without Blender")
-    parser.add_argument("--animate", action="store_true", help="also render a 32-frame loop")
+    parser.add_argument("--animate", action="store_true", help="also render a looping animation")
     args = parser.parse_args()
     if args.list:
         print(*EXAMPLES, sep="\n")
@@ -64,7 +81,7 @@ def main():
 
     if not BLENDER.is_file():
         parser.error(f"Blender not found: {BLENDER}. Set BLENDER_EXE to the executable.")
-    count = 32 if args.animate else 1
+    count = preview_frames(EXAMPLES[args.name], args.animate)
     with TemporaryDirectory(prefix="spritemill-doodad-") as temp:
         subprocess.run([
             str(BLENDER), "--background", "--factory-startup", "--python-exit-code", "1",
