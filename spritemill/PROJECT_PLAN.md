@@ -22,6 +22,10 @@ Scripted Blender models produce separate color and shadow sprites, a thumbnail a
 
 **Accepted reference:** [Geneva drive](briefs/geneva-drive.md) `geneva-table` is the chosen six-slot station table. The driver turns under a locking disc, a crank arm carries the pin, and the star indexes a flush station table. Keep the worn outer rim on the driver, the short pin head just above the star, and the six-turn loop. `py -3 -m doodads geneva-table` renders the still; `py -3 -m doodads geneva-table --animate` renders the cycle. `geneva-star` and `geneva-ring` remain unused studies. The drive is not mounted on a host machine.
 
+**Next doodads:** briefs for review are [centrifugal governor](briefs/centrifugal-governor.md), [industrial bellows](briefs/industrial-bellows.md) and [pneumatic impact hammer](briefs/pneumatic-impact-hammer.md). Chain and sprocket drive stays on the ideas list and is not in this pass. The user reviews those briefs before any model exists. The first 3D models are untextured grayscale machines, reviewed as standalone images before any finish is applied. Keep the accepted yoke, piston and Geneva as textured references; do not restyle them for this process change.
+
+**Process:** After a brief is accepted, the first 3D models have no textures. Review those gray standalones for construction, then add textures. This applies to new doodads and new buildings. See [GROK.md](GROK.md#untextured-models-first).
+
 ### Geneva retrospective
 
 - **Keep:** Brief, three constructions, stills, then animate the chosen one. Separate moving parts. The user's visual notes as the review. Animation was easy to revise because the still was already the real assembly.

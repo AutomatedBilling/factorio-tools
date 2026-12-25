@@ -1,0 +1,58 @@
+# Slider-crank — a wheel that pushes a block
+
+**Accepted for gray stills.** The original brief follows.
+
+## The picture
+
+Build a small iron slider-crank a machinist would bolt onto a bigger machine. A crank turns on a fixed pivot. A connecting rod joins that crank to a slider. As the crank turns, the slider travels back and forth on a straight guide. The player should be able to see that push and pull coming, even in a frozen picture.
+
+At a glance, show **three connected arms**: a round crank, a square connecting rod, and a square slider. A moment later the eye should find the fixed crank pivot, the two pins, and the guide that keeps the slider on its line. Leave daylight around the crank path. Cover the crank pin with a thumb and the linkage must still read as a slider-crank, not as a loose pile of bars.
+
+This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../doodads/README.md), [spring piston](../doodads/piston.py), and [Geneva drive](geneva-drive.md): forged masses, supported shafts, clear joints. The earlier bellows and side-ram studies are rejected. Their driving arms cut through the supports that held them. Do not repeat that mistake.
+
+This brief also asks for a reusable builder, not only three pictures. A caller must be able to pass the crank length, the connecting-rod length, and the slider travel or guide placement. The crank is always round. The connecting rod and the slider arm are always square. The builder must refuse lengths that cannot turn through a full circle without binding or intersecting.
+
+## Your creative freedom
+
+The descriptions below communicate design intent, not an exhaustive construction manual. Study in-line slider-cranks, offset slider-cranks, steam-engine crossheads, and pump drives. Look at how the crank clears its own stand, how the connecting rod clears the guide, and how a real builder keeps the pins from walking off their arms.
+
+Invent the tools you need: a pose solver for the three arms, a clearance check, pin joints, or a guide block. Research techniques under the [workshop rules](../GROK.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+
+The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the linkage readable. The workshop aligns frames and evaluates explicit motions; it does not solve closed linkages. Write the pose from the crank angle. Do not fake a rod that could not reach the slider.
+
+## Shared constraints
+
+- **Three arms, always.** One round crank spinning on a fixed pivot. One square connecting rod between the crank pin and the slider pin. One square slider, or slider arm, moving back and forth on a straight guide. Do not add a fourth moving arm.
+- **Parameterized lengths.** Expose a function that takes the crank length and the connecting-rod length, and the placement needed to pose the guide. The same function builds every study.
+- **Refuse bad inputs.** Raise an error when a length is not positive, when the crank is longer than half the connecting rod, or when the chosen lengths and placement cannot complete a full crank turn without the arms intersecting each other or their supports. The half-length rule is required even if a longer crank could still turn in a bare diagram.
+- **Clearance through the turn.** Animate is later, but the geometry must already clear a full turn. Check the crank at several angles, not only the review pose. The crank must not hit its stand. The connecting rod must not hit the guide, the stand, or the crank hub. The slider must stay on the guide.
+- **Workshop parts.** Define each moving piece as a `Part` in local tile coordinates, with named sockets. +Z up, −Y toward the camera. Keep the crank, connecting rod, and slider separate even though this pass is stills only.
+- **One frozen moment.** Pose each study at a single readable phase, partway through the stroke, so the three arms and both pins are obvious.
+- **Readable at sprite size.** The first read should be the construction's silhouette. The round crank, the two square arms, and the guide must survive the 64 px/tile sprite. Fine engraving that vanishes at that size is not the design.
+- **Gray first.** The first models are untextured gray clay. No grain, wear, rust, paint, or other finish. Do not review `materials.py` before these stills.
+
+## Three different ways to link
+
+**In-line drive — the slider runs through the crank pivot.** Put a classic in-line slider-crank. The slider pin travels on a line that passes through the crank pivot. The stroke is even in both directions. The three arms are the hero. Freeze partway through the stroke.
+
+**Offset drive — the slider runs beside the crank pivot.** Put an offset slider-crank. The slider line misses the crank pivot, so the stroke is quicker one way than the other. Keep the offset readable. Do not hide it under a solid deck. If this collapses into the in-line silhouette, throw it out and invent another construction.
+
+**Low bed — the linkage laid along a machine bed.** Put the same three arms on a low iron bed, with the crank at one end and the slider traveling toward the work side. The bed and the clear crank path are the hero. The arms must still be the first read.
+
+If two of these collapse into the same silhouette, throw one out and invent a third construction. Three cosmetic variations of one in-line crank are a failed set.
+
+## Surfaces, later
+
+Name the surfaces this doodad will need, but do not make swatches or apply finishes yet. Later iron work can use forge scale on the bed and stands, hammered iron on the arms, and bright wear where pins and the guide rub. That work starts only after the user accepts a gray construction.
+
+## The review shot
+
+- Use the Doodad Workshop preview path, one Blender job at a time. Same camera, light, and scale as the yoke and piston. Gray stills under `.preview/doodads/`. No ground pass, Lua, `output/` writes, or mod installation.
+- Render a still for each construction: a transparent close-up and the 64 px/tile sprite. Do not animate in this first review. Do not replace an earlier GIF.
+- Show the three sprites at game size first, then the close-ups. Name each study by its construction.
+- Include a short parts list: the name you will use, and one line for what each visible piece is.
+- Check that the three arms, pins, and guide still read after downsampling, and that no part intersects in the frozen pose.
+- Also show one call of the builder with caller-chosen lengths, and one refused call where the crank is longer than half the connecting rod.
+- Before calling a still done, check at least four crank angles for clearance, including the two dead centers.
+
+Stop after the gray stills. Do not texture, animate, or mount the linkage on a host machine unless that work is asked for. After a gray construction is accepted, the animation must show a full crank turn with the same clearance.

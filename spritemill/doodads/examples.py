@@ -1,5 +1,6 @@
 """Workshop preview registry and the Scotch yoke reference assembly."""
 
+from importlib import import_module
 from math import cos, sin
 
 from . import Joint, Part, Socket, Spin, Stroke
@@ -108,3 +109,18 @@ EXAMPLES = {
     "geneva-table": station_table(),
     "geneva-ring": ring_drive(),
 }
+
+
+def _study_modules():
+    """Load optional study modules without requiring every doodad to exist yet."""
+    for name in ("governor", "bellows", "hammer", "gears", "slider_crank"):
+        try:
+            module = import_module(f".{name}", __package__)
+        except ModuleNotFoundError as exc:
+            if exc.name not in {f"{__package__}.{name}", name}:
+                raise
+            continue
+        EXAMPLES.update(getattr(module, "STUDIES", {}))
+
+
+_study_modules()

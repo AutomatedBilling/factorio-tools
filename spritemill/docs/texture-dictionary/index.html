@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spritemill texture dictionary</title>
+  <style>
+    :root {
+      --bg: #161513;
+      --panel: #221f1b;
+      --ink: #efe8dc;
+      --muted: #b7ad9e;
+      --line: #3a342c;
+      --accent: #d08a3a;
+      --chip: #2c2822;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header, main, nav { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 20px; padding-bottom: 8px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    h2 { margin: 22px 0 8px; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+    h3 { margin: 0 0 4px; font-size: 16px; }
+    p, li { color: var(--ink); }
+    article p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+    .muted { color: var(--muted); }
+    a { color: #f0c27a; }
+    nav {
+      position: sticky; top: 0; z-index: 2;
+      background: rgba(22,21,19,.94);
+      padding-top: 12px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    nav input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chips a {
+      text-decoration: none;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag {
+      font-size: 12px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid #5a4630;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .grid.five {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    figure { margin: 0; }
+    img {
+      width: 100%;
+      height: auto;
+      background: #111;
+      border-radius: 4px;
+      display: block;
+      cursor: zoom-in;
+    }
+    figcaption { color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.3; }
+    .say {
+      background: #1b1916;
+      border-left: 3px solid var(--accent);
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+    footer { max-width: 1280px; margin: 28px auto 40px; padding: 0 20px; color: var(--muted); }
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(8, 7, 6, .92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox canvas,
+    #lightbox img {
+      max-width: min(96vw, 1400px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      cursor: zoom-out;
+      background: transparent;
+    }
+    #lightbox p {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 16px;
+      margin: 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .grid, .grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Spritemill texture dictionary</h1>
+    <p>A lookup book for asking how a surface should look. Each entry gives the everyday word, the Blender name, a rendered example on the same industrial test piece, and a phrase you can use in a brief.</p>
+    <p class="muted">Renders use Blender 4.4.3, Cycles, Standard view transform, and a Factorio-like 31° camera. The current sprite rig still uses EEVEE, so a few Cycles-only effects are marked. Strategy recommendations live in <a href="../TEXTURE_STRATEGY.md">TEXTURE_STRATEGY.md</a>, not here.</p>
+  </header>
+  <nav>
+    <input id="q" type="search" placeholder="Search terms: roughness, rust, pointiness, cavity, brushed...">
+    <div class="chips">
+      <a href="#how">How to use</a>
+      <a href="#words">Everyday words</a>
+      <a href="#light">Light and finish</a>
+      <a href="#nodes">Texture nodes</a>
+      <a href="#masks">Masks and geometry</a>
+      <a href="#mapping">Mapping and relief</a>
+      <a href="#shop">Shop finishes</a>
+      <a href="#weather">Weathering</a>
+      <a href="#library">Current library</a>
+    </div>
+  </nav>
+  <main>
+    <section id="how">
+      <h2>How to use this book</h2>
+      <p>If a render and a reference disagree, trust the mismatch. Say which picture is wrong and which word you meant. Useful distinctions:</p>
+      <ul>
+        <li><strong>Roughness</strong> is highlight blur. <strong>Bump</strong> is fake surface relief. They are not the same request.</li>
+        <li><strong>Smooth</strong> usually means low roughness. <strong>Polished</strong> usually means low roughness plus a clean metal reflection.</li>
+        <li><strong>Shiny</strong> can mean metal, coat, or a sharp highlight. Name which one if you can.</li>
+        <li><strong>Gradient</strong> is a blend across space. <strong>Shadow</strong> is lighting, not a texture.</li>
+        <li>At Factorio size, large readable changes beat tiny photoreal grain.</li>
+      </ul>
+      <p>Where a Blender manual strip exists, it sits next to our render. If those two pictures disagree, the word was probably misunderstood. Tutorial pages we cannot copy are linked in Sources. Thumbnails stay small so this page can be scanned; click any image to open it full size.</p>
+    </section>
+
+    <section id="words">
+      <h2>Everyday words</h2>
+      <p>These are the art-direction words most likely to show up in a brief. Each one points at the Blender control that usually carries it.</p>
+      <article data-terms="shiny gloss polished dull matte chalky">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Shiny, polished, dull, matte</h3>
+        <p><strong>Shiny</strong> is ambiguous: it can mean metal, a sharp highlight, or a Coat. <strong>Polished</strong> usually means low Roughness on metal. <strong>Dull</strong> or <strong>matte</strong> means high Roughness. Cast iron is dull. Burnished slider faces are polished.</p>
+        <div class="grid">
+          <figure><img src="renders/burnished.png" alt="Polished metal"><figcaption>Polished / burnished.</figcaption></figure>
+          <figure><img src="renders/cast-iron.png" alt="Matte cast iron"><figcaption>Dull / matte cast iron.</figcaption></figure>
+        </div>
+        <div class="say">Say: “polished metal, Roughness about 0.15” or “matte cast iron,” not just “shiny.”</div>
+      </article>
+      <article data-terms="dirty grimy filthy clean showroom">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Dirty, grimy, clean</h3>
+        <p><strong>Dirty</strong> and <strong>grimy</strong> belong in cavities and under lips. <strong>Clean</strong> or showroom paint is the Satisfactory read, not vanilla Factorio. A uniform brown wash is not dirt.</p>
+        <div class="grid">
+          <figure><img src="renders/cavity-grime.png" alt="Cavity grime"><figcaption>Grimy recesses.</figcaption></figure>
+          <figure><img src="renders/coat.png" alt="Clean coated paint"><figcaption>Clean coated paint.</figcaption></figure>
+        </div>
+        <div class="say">Say: “grime in the recesses, faces still readable.”</div>
+      </article>
+      <article data-terms="rusty corroded oxidized weathered used">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Rusty, oxidized, weathered</h3>
+        <p><strong>Rusty</strong> is orange-brown dielectric patches. <strong>Oxidized</strong> can also mean mill scale or heat tint, which are not orange. <strong>Weathered</strong> is the lived-in mix: dirt, wear, and a little rust, not a wreck.</p>
+        <div class="grid">
+          <figure><img src="renders/rust-bloom.png" alt="Rust bloom"><figcaption>Rust bloom.</figcaption></figure>
+          <figure><img src="renders/mill-scale.png" alt="Mill scale"><figcaption>Mill scale, not orange rust.</figcaption></figure>
+          <figure><img src="renders/lived-in.png" alt="Lived-in weathered iron"><figcaption>Weathered / lived-in.</figcaption></figure>
+        </div>
+        <div class="say">Say: “weathered mill scale” or “rust bloom,” depending on the color you mean.</div>
+      </article>
+      <article data-terms="painted enamel lacquer bare metal">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Painted, enamel, bare metal</h3>
+        <p>Paint is Metallic 0, often with a Coat. Bare metal is Metallic 1. Worn machines mix both: paint on the faces, metal on the edges.</p>
+        <div class="grid">
+          <figure><img src="renders/coat.png" alt="Painted enamel"><figcaption>Painted enamel.</figcaption></figure>
+          <figure><img src="renders/metallic-1.png" alt="Bare metal"><figcaption>Bare metal.</figcaption></figure>
+          <figure><img src="renders/edge-wear.png" alt="Paint with edge wear"><figcaption>Paint remaining, metal on the edges.</figcaption></figure>
+        </div>
+        <div class="say">Say: “painted enamel with edge wear,” not “make it metal” if the body is still painted.</div>
+      </article>
+      <article data-terms="grain brushed scratched hammered pitted">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Grain, scratches, hammered, pitted</h3>
+        <p>These are relief and direction words. Grain and scratches run one way. Hammered is overlapping dishes. Pitting is small craters. A color polka-dot is the usual miss.</p>
+        <div class="grid">
+          <figure><img src="renders/brushed.png" alt="Brushed grain"><figcaption>Brushed grain.</figcaption></figure>
+          <figure><img src="renders/scratches.png" alt="Scratches"><figcaption>Scratches.</figcaption></figure>
+          <figure><img src="renders/hammered.png" alt="Hammered"><figcaption>Hammered.</figcaption></figure>
+          <figure><img src="renders/pitting.png" alt="Pitting"><figcaption>Pitting.</figcaption></figure>
+        </div>
+        <div class="say">Say: “hammered relief” or “a few long scratches,” and name the direction if it matters.</div>
+      </article>
+    </section>
+
+    <section id="light">
+      <h2>Light and finish</h2>
+
+      <article data-terms="clay grayscale untextured">
+        <div class="meta"><span class="tag">review state</span><span class="tag">clay</span></div>
+        <h3>Clay / untextured</h3>
+        <p>One gray material with form shading only. This is the Spritemill review state before any finish. Use it to judge silhouette, joints, and construction.</p>
+        <div class="grid">
+          <figure><img src="renders/clay.png" alt="Gray clay test piece"><figcaption>Our render: clay test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “keep it clay” or “this still needs the gray review.”</div>
+      </article>
+
+      <article data-terms="base color albedo pigment diffuse">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Base Color</span></div>
+        <h3>Base Color</h3>
+        <p>The pigment of the surface. On metal it tints the reflection. On paint, stone, and rust it is the main color. Changing only Base Color is a tint, not a new material.</p>
+        <div class="grid">
+          <figure><img src="renders/base-color.png" alt="Base color example"><figcaption>Our render: a warm Base Color on a non-metal.</figcaption></figure>
+          <figure><img src="refs/render_shader-nodes_shader_principled-base-color.webp" alt="Blender manual base color spheres"><figcaption>Blender 4.4 manual: Base Color. CC-BY-SA 4.0.</figcaption></figure>
+        </div>
+        <div class="say">Say: “darker Base Color” or “the rust color is too orange.”</div>
+      </article>
+
+      <article data-terms="metallic metalness metal plastic paint">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Metallic</span></div>
+        <h3>Metallic</h3>
+        <p>0 is dielectric: paint, rubber, stone, rust. 1 is metal: reflections take the Base Color, and there is no diffuse clay look. Most worn machines sit in between because paint, oxide, and dirt are mixed in.</p>
+        <div class="grid">
+          <figure><img src="renders/metallic-0.png" alt="Metallic 0"><figcaption>Our render: Metallic 0, painted or plastic read.</figcaption></figure>
+          <figure><img src="renders/metallic-1.png" alt="Metallic 1"><figcaption>Our render: Metallic 1, bare metal.</figcaption></figure>
+          <figure><img src="refs/render_shader-nodes_shader_principled-metallic.webp" alt="Blender manual metallic spheres"><figcaption>Blender 4.4 manual: Metallic. CC-BY-SA 4.0.</figcaption></figure>
+        </div>
+        <div class="say">Say: “this should read as bare metal” or “the rust should stop being metallic.”</div>
+      </article>
+
+      <article data-terms="roughness smoothness shiny dull gloss highlight blur">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Roughness</span></div>
+        <h3>Roughness</h3>
+        <p>How blurred the highlight is. 0 is a sharp mirror. 1 is a dull, chalky reflection. This is the Blender name for what people often call smoothness, shininess, or gloss. A roughness map is usually more important than extra color noise.</p>
+        <div class="grid">
+          <figure><img src="renders/roughness-low.png" alt="Low roughness"><figcaption>Our render: Roughness 0.08, sharp reflections.</figcaption></figure>
+          <figure><img src="renders/roughness-mid.png" alt="Mid roughness"><figcaption>Our render: Roughness 0.38, satin metal.</figcaption></figure>
+          <figure><img src="renders/roughness-high.png" alt="High roughness"><figcaption>Our render: Roughness 0.88, dull metal.</figcaption></figure>
+          <figure><img src="refs/render_shader-nodes_shader_principled-roughness.webp" alt="Blender manual roughness spheres"><figcaption>Blender 4.4 manual: Roughness from 0 to 1. CC-BY-SA 4.0.</figcaption></figure>
+        </div>
+        <div class="say">Say: “raise Roughness” for duller, “lower Roughness” for sharper highlights. Avoid “make it smoother” unless you mean this.</div>
+      </article>
+
+      <article data-terms="specular ior level reflection strength plastic">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Specular IOR Level</span></div>
+        <h3>Specular / IOR Level</h3>
+        <p>On non-metals, this is the strength of the white highlight sitting on top of the Base Color. 0.5 is the default. Lower values kill the plastic shine. Metals mostly ignore this because Metallic already took over the reflection.</p>
+        <div class="grid">
+          <figure><img src="renders/specular.png" alt="Specular highlight on a dielectric"><figcaption>Our render: a dark dielectric with a strong specular highlight.</figcaption></figure>
+        </div>
+        <div class="say">Say: “less specular on the paint” if the highlight is too plastic.</div>
+      </article>
+
+      <article data-terms="coat clearcoat lacquer paint varnish">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Coat</span></div>
+        <h3>Coat</h3>
+        <p>A second, usually smoother, reflection on top of the base. Use it for lacquer, enamel, wet oil, or a painted machine that still has a clear finish. Coat Roughness controls that top highlight separately from the base Roughness.</p>
+        <div class="grid">
+          <figure><img src="renders/coat.png" alt="Coat example"><figcaption>Our render: a coated painted metal.</figcaption></figure>
+        </div>
+        <div class="say">Say: “add a Coat” for enamel or lacquer. Say “raise Coat Roughness” if the clear finish is too glassy.</div>
+      </article>
+
+      <article data-terms="sheen dust velvet fuzz peach fuzz">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Sheen</span></div>
+        <h3>Sheen</h3>
+        <p>A soft edge glow meant for cloth fibers. The manual also notes it can fake dust. On machines it is easy to overdo. Prefer cavity dirt and a dusty Base Color unless you specifically want this rim.</p>
+        <div class="grid">
+          <figure><img src="renders/sheen.png" alt="Sheen example"><figcaption>Our render: Sheen used as a dusty edge.</figcaption></figure>
+        </div>
+        <div class="say">Say: “a little Sheen for dust on the edges” if that is the look you want.</div>
+      </article>
+
+      <article data-terms="emission glow fire lamp light">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Emission</span></div>
+        <h3>Emission</h3>
+        <p>The surface gives off light. Use it for furnace mouths, lamps, and hot metal. It is not a substitute for a highlight.</p>
+        <div class="grid">
+          <figure><img src="renders/emission.png" alt="Emission example"><figcaption>Our render: Emission on the test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “the mouth needs Emission” rather than “make it brighter.”</div>
+      </article>
+
+      <article data-terms="anisotropy anisotropic brushed stretched highlight cycles">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Anisotropic</span><span class="tag">Cycles only</span></div>
+        <h3>Anisotropy</h3>
+        <p>Stretches the highlight along a tangent, the way brushed or turned metal does. EEVEE, which Spritemill currently uses for sprites, does not support this. A stretched roughness or bump can fake some of the grain, but not the stretched highlight.</p>
+        <div class="grid">
+          <figure><img src="renders/anisotropy.png" alt="Anisotropic metal"><figcaption>Our Cycles render: stretched highlights on the boss and pipe.</figcaption></figure>
+        </div>
+        <div class="say">Say: “anisotropic brushed highlight” if you want the stretched reflection, not just scratch lines.</div>
+      </article>
+
+      <article data-terms="thin film oil iridescence rainbow soap cycles">
+        <div class="meta"><span class="tag">Principled BSDF</span><span class="tag">Thin Film</span><span class="tag">Cycles only</span></div>
+        <h3>Thin Film</h3>
+        <p>Interference colors from a very thin layer, such as oil on water or a heat film. In Blender 4.4 this is Cycles only and, on that version, aimed at dielectrics. Later Blender 5.x added metal thin film. At sprite size it often collapses to a slight color shift.</p>
+        <div class="grid">
+          <figure><img src="renders/thin-film.png" alt="Thin film oil"><figcaption>Our render: Thin Film on a dark dielectric, the 4.4 case that actually shows interference color.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Thin Film oil rainbow” only if you want that interference color, not ordinary grease.</div>
+      </article>
+
+      <article data-terms="fresnel layer weight facing rim edge reflection">
+        <div class="meta"><span class="tag">Layer Weight</span><span class="tag">Fresnel</span></div>
+        <h3>Fresnel / Layer Weight</h3>
+        <p>Surfaces reflect more at glancing angles. Layer Weight’s Facing output is a cheap way to brighten or tint edges and rims. It is a view-dependent mask, not dirt in a corner.</p>
+        <div class="grid">
+          <figure><img src="renders/fresnel.png" alt="Fresnel edge brightening"><figcaption>Our render: Facing used to brighten glancing edges.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Fresnel edge brightening” if the rims should catch more light.</div>
+      </article>
+    </section>
+
+    <section id="nodes">
+      <h2>Texture nodes</h2>
+      <p>These are Blender’s built-in pattern generators. The left image is the raw pattern. The right image is that pattern on the test piece.</p>
+
+      <article data-terms="noise perlin fbm clouds grain scale 4 8 16 32 64">
+        <div class="meta"><span class="tag">Noise Texture</span></div>
+        <h3>Noise</h3>
+        <p>Soft cloudy variation. <strong>Scale</strong> sets the size: higher Scale shrinks the blotches. The earlier default of 6.5 was too coarse for most machine grain. Detail adds finer octaves on top of that size. Roughness on this node is <em>not</em> Principled Roughness: it controls how harsh the noise itself is. Distortion warps the clouds. This is the workhorse behind most of the current Spritemill library.</p>
+        <p>Current library Noise Scales sit in this range: about 4 for broad copper tarnish, 8.5–11 for iron grain and soot, 14–18 for rust, scuffed oxide, and metal bump. The ladder below is the same pattern at 4, 8, 16, 32, and 64.</p>
+        <p>Raw Noise at five Scales. Same Detail 8, same card.</p>
+        <div class="grid five">
+          <figure><img src="renders/card-noise-4.png" alt="Raw Noise Scale 4"><figcaption>Raw Noise, Scale 4. Large blotches.</figcaption></figure>
+          <figure><img src="renders/card-noise-8.png" alt="Raw Noise Scale 8"><figcaption>Raw Noise, Scale 8. Still coarse.</figcaption></figure>
+          <figure><img src="renders/card-noise-16.png" alt="Raw Noise Scale 16"><figcaption>Raw Noise, Scale 16. Default for this book.</figcaption></figure>
+          <figure><img src="renders/card-noise-32.png" alt="Raw Noise Scale 32"><figcaption>Raw Noise, Scale 32. Fine grain.</figcaption></figure>
+          <figure><img src="renders/card-noise-64.png" alt="Raw Noise Scale 64"><figcaption>Raw Noise, Scale 64. Very fine grain.</figcaption></figure>
+        </div>
+        <p>The same Scales as Base Color on the test piece.</p>
+        <div class="grid five">
+          <figure><img src="renders/noise-4.png" alt="Noise Scale 4 on test piece"><figcaption>Scale 4 on the test piece.</figcaption></figure>
+          <figure><img src="renders/noise-8.png" alt="Noise Scale 8 on test piece"><figcaption>Scale 8 on the test piece.</figcaption></figure>
+          <figure><img src="renders/noise-16.png" alt="Noise Scale 16 on test piece"><figcaption>Scale 16 on the test piece.</figcaption></figure>
+          <figure><img src="renders/noise-32.png" alt="Noise Scale 32 on test piece"><figcaption>Scale 32 on the test piece.</figcaption></figure>
+          <figure><img src="renders/noise-64.png" alt="Noise Scale 64 on test piece"><figcaption>Scale 64 on the test piece.</figcaption></figure>
+        </div>
+        <p class="muted"><a href="https://docs.blender.org/manual/en/4.4/render/shader_nodes/textures/noise.html">Blender 4.4 manual: Noise Texture</a></p>
+        <div class="say">Say: “raise Noise Scale” to shrink the blotches, “lower Noise Scale” for bigger clouds, “more Noise Detail” for finer grain on top.</div>
+      </article>
+
+      <article data-terms="ridged musgrave multifractal cracks">
+        <div class="meta"><span class="tag">Noise Texture</span><span class="tag">Ridged Multifractal</span></div>
+        <h3>Ridged noise</h3>
+        <p>Older tutorials say Musgrave. Since Blender 4.1 those types live inside Noise Texture. Ridged Multifractal makes sharp veins and cracks, useful for worn metal and stone fractures.</p>
+        <div class="grid">
+          <figure><img src="renders/card-ridged.png" alt="Ridged noise card"><figcaption>Raw ridged Noise.</figcaption></figure>
+          <figure><img src="renders/ridged.png" alt="Ridged noise on test piece"><figcaption>Our render: ridged Noise on the test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “ridged Noise” if you want veins rather than soft clouds.</div>
+      </article>
+
+      <article data-terms="voronoi cells hammered scales">
+        <div class="meta"><span class="tag">Voronoi Texture</span></div>
+        <h3>Voronoi cells</h3>
+        <p>Cellular pattern. Color gives each cell a random tint. Distance gives the blob of each cell. Smooth F1 is the usual start for hammered metal. The official manual even uses Voronoi for a hammered-metal example.</p>
+        <div class="grid">
+          <figure><img src="renders/card-voronoi.png" alt="Voronoi card"><figcaption>Raw Voronoi Color.</figcaption></figure>
+          <figure><img src="renders/voronoi.png" alt="Voronoi on test piece"><figcaption>Our render: Voronoi cells.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Voronoi hammer flats” rather than “make it blotchy.”</div>
+      </article>
+
+      <article data-terms="voronoi distance to edge cracks grout">
+        <div class="meta"><span class="tag">Voronoi Texture</span><span class="tag">Distance to Edge</span></div>
+        <h3>Voronoi edges</h3>
+        <p>Distance to Edge draws the cell borders. Use it for cracks, scale flakes, or a cheap grout line.</p>
+        <div class="grid">
+          <figure><img src="renders/card-voronoi-edge.png" alt="Voronoi edge card"><figcaption>Raw Distance to Edge.</figcaption></figure>
+          <figure><img src="renders/voronoi-edge.png" alt="Voronoi edges on test piece"><figcaption>Our render: cell edges as a mask.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Voronoi Distance to Edge cracks.”</div>
+      </article>
+
+      <article data-terms="wave bands rings wood ripple">
+        <div class="meta"><span class="tag">Wave Texture</span></div>
+        <h3>Wave</h3>
+        <p>Bands or rings. Distortion makes them wander. Useful for rolled grain, turned rings, or a cheap machined band. Easy to overdo into wood or marble.</p>
+        <div class="grid">
+          <figure><img src="renders/card-wave.png" alt="Wave card"><figcaption>Raw Wave pattern.</figcaption></figure>
+          <figure><img src="renders/wave.png" alt="Wave on test piece"><figcaption>Our render: distorted Wave.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Wave bands along the pipe” if you want rings, not random noise.</div>
+      </article>
+
+      <article data-terms="brick mortar panels tiles">
+        <div class="meta"><span class="tag">Brick Texture</span></div>
+        <h3>Brick</h3>
+        <p>A built-in brick or tile pattern with mortar. Spritemill already uses a triplanar Brick setup so vertical faces do not streak. Offset 0 and a thin mortar can also fake steel panels.</p>
+        <div class="grid">
+          <figure><img src="renders/card-brick.png" alt="Brick card"><figcaption>Raw Brick pattern.</figcaption></figure>
+          <figure><img src="renders/brick.png" alt="Brick on test piece"><figcaption>Our render: Brick on the test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Brick Texture with thin mortar” for panels or masonry.</div>
+      </article>
+
+      <article data-terms="checker debug uv">
+        <div class="meta"><span class="tag">Checker Texture</span></div>
+        <h3>Checker</h3>
+        <p>A debug pattern. Use it to see whether a coordinate system is stretching, sliding, or projected from the wrong side.</p>
+        <div class="grid">
+          <figure><img src="renders/card-checker.png" alt="Checker card"><figcaption>Raw Checker.</figcaption></figure>
+          <figure><img src="renders/checker.png" alt="Checker on test piece"><figcaption>Our render: Checker as a mapping test.</figcaption></figure>
+        </div>
+        <div class="say">Say: “show a Checker” when a finish looks stretched.</div>
+      </article>
+
+      <article data-terms="gradient linear spherical heat fade">
+        <div class="meta"><span class="tag">Gradient Texture</span></div>
+        <h3>Gradient</h3>
+        <p>A blend from one side of the coordinates to the other. Linear, quadratic, spherical, and radial types exist. Use it for heat fade, dirt rising from the ground, or a simple top-to-bottom change. A gradient is not a shadow.</p>
+        <div class="grid">
+          <figure><img src="renders/card-gradient.png" alt="Gradient card"><figcaption>Raw linear Gradient.</figcaption></figure>
+          <figure><img src="renders/gradient.png" alt="Gradient on test piece"><figcaption>Our render: Gradient as Base Color.</figcaption></figure>
+        </div>
+        <div class="say">Say: “vertical Gradient, darker at the base.”</div>
+      </article>
+
+      <article data-terms="magic psychedelic turbulence">
+        <div class="meta"><span class="tag">Magic Texture</span></div>
+        <h3>Magic</h3>
+        <p>A psychedelic interference pattern. Rarely the right industrial finish by itself. Useful as a distortion source, not as a factory surface.</p>
+        <div class="grid">
+          <figure><img src="renders/card-magic.png" alt="Magic card"><figcaption>Raw Magic pattern.</figcaption></figure>
+          <figure><img src="renders/magic.png" alt="Magic on test piece"><figcaption>Our render: Magic, shown so you can reject it by name.</figcaption></figure>
+        </div>
+        <div class="say">Say: “no Magic Texture” if a finish looks like oil-slick wallpaper.</div>
+      </article>
+
+      <article data-terms="white noise speck random">
+        <div class="meta"><span class="tag">White Noise Texture</span></div>
+        <h3>White Noise</h3>
+        <p>Independent random values with no smooth neighbors. Good for speck, salt, or per-cell variation. Bad as a full-surface grain: it reads as TV static, especially after downsample.</p>
+        <div class="grid">
+          <figure><img src="renders/card-white-noise.png" alt="White noise card"><figcaption>Raw White Noise.</figcaption></figure>
+          <figure><img src="renders/white-noise.png" alt="White noise on test piece"><figcaption>Our render: White Noise as color.</figcaption></figure>
+        </div>
+        <div class="say">Say: “a little White Noise speck,” not “cover it in White Noise.”</div>
+      </article>
+
+      <article data-terms="gabor brushed directional bands">
+        <div class="meta"><span class="tag">Gabor Texture</span></div>
+        <h3>Gabor</h3>
+        <p>Added in Blender 4.3. Makes directional interleaved bands. Anisotropy 1 is fully directional. This is the unused node most likely to help brushed metal and mill grain.</p>
+        <div class="grid">
+          <figure><img src="renders/card-gabor.png" alt="Gabor card"><figcaption>Raw directional Gabor.</figcaption></figure>
+          <figure><img src="renders/gabor.png" alt="Gabor on test piece"><figcaption>Our render: Gabor bands on the test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Gabor brushed grain” for directional mill or brush marks.</div>
+      </article>
+
+      <article data-terms="color ramp colorramp threshold mask">
+        <div class="meta"><span class="tag">Color Ramp</span></div>
+        <h3>Color Ramp</h3>
+        <p>Turns a grayscale mask into colors or a sharper threshold. Almost every industrial shader uses one. Moving the stops is how rust becomes patches instead of a brown fog.</p>
+        <div class="grid">
+          <figure><img src="renders/color-ramp.png" alt="Color ramp example"><figcaption>Our render: Noise through a Color Ramp into rust and iron colors.</figcaption></figure>
+        </div>
+        <div class="say">Say: “tighten the Color Ramp” if the wear is a soft stain instead of distinct patches.</div>
+      </article>
+    </section>
+
+    <section id="masks">
+      <h2>Masks and geometry</h2>
+
+      <article data-terms="ambient occlusion ao cavity dirt corners">
+        <div class="meta"><span class="tag">Ambient Occlusion</span></div>
+        <h3>Ambient Occlusion</h3>
+        <p>How enclosed a point is. Dark in pockets, under lips, and between parts. The usual dirt mask. Distance controls how far it looks. The current iron shaders already multiply Base Color by AO, but the effect is easy to miss if the dirt color is too close to the metal.</p>
+        <div class="grid">
+          <figure><img src="renders/ao-dirt.png" alt="AO dirt"><figcaption>Our render: AO darkening cavities.</figcaption></figure>
+        </div>
+        <p class="muted"><a href="https://docs.blender.org/manual/en/4.4/render/shader_nodes/input/ao.html">Blender 4.4 manual: Ambient Occlusion</a></p>
+        <div class="say">Say: “more AO cavity dirt” if recesses should collect grime.</div>
+      </article>
+
+      <article data-terms="pointiness curvature edge wear cycles">
+        <div class="meta"><span class="tag">Geometry</span><span class="tag">Pointiness</span><span class="tag">Cycles only</span></div>
+        <h3>Pointiness</h3>
+        <p>A curvature estimate. Convex edges go light, cavities go dark. Industrial Revolution’s Factorio mod used this for edge wear and corner dirt. It needs enough vertices, and EEVEE does not support it. That is one reason the current sprite path cannot do the usual edge-wear trick.</p>
+        <div class="grid">
+          <figure><img src="renders/pointiness.png" alt="Pointiness mask"><figcaption>Our Cycles render: Pointiness driving edge brightness.</figcaption></figure>
+          <figure><img src="renders/eevee-pointiness.png" alt="EEVEE pointiness failure"><figcaption>Same material in EEVEE: Pointiness is missing, so the mask fails.</figcaption></figure>
+        </div>
+        <p class="muted"><a href="https://docs.blender.org/manual/en/4.4/render/shader_nodes/input/geometry.html">Blender 4.4 manual: Geometry, including Pointiness</a></p>
+        <div class="say">Say: “Pointiness edge wear” if corners should polish or chip first.</div>
+      </article>
+
+      <article data-terms="bevel shader rounded edges highlight cycles">
+        <div class="meta"><span class="tag">Bevel shader</span><span class="tag">Cycles only</span></div>
+        <h3>Bevel shader</h3>
+        <p>Rounds shading on sharp edges without changing the mesh. Helps highlights catch the rim. Different from the Bevel modifier, which actually changes geometry. EEVEE does not support the shader node.</p>
+        <div class="grid">
+          <figure><img src="renders/bevel-shader.png" alt="Bevel shader"><figcaption>Our Cycles render: Bevel shader on a metal finish.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Bevel shader on the edges” if sharp corners need a highlight without more mesh bevel.</div>
+      </article>
+
+      <article data-terms="random per island variation plates bolts cycles">
+        <div class="meta"><span class="tag">Geometry</span><span class="tag">Random per Island</span><span class="tag">Cycles only</span></div>
+        <h3>Random per Island</h3>
+        <p>One random value per loose mesh piece. Useful if every plate, bolt, or brick should vary without a unique material. EEVEE does not support it. Object Info Random is the usual substitute for whole objects.</p>
+        <div class="grid">
+          <figure><img src="renders/random-island.png" alt="Random per island"><figcaption>Our render: each loose part gets its own tint.</figcaption></figure>
+        </div>
+        <div class="say">Say: “Random per Island plate variation.”</div>
+      </article>
+    </section>
+
+    <section id="mapping">
+      <h2>Mapping and relief</h2>
+
+      <article data-terms="generated coordinates bounding box stretch">
+        <div class="meta"><span class="tag">Texture Coordinate</span><span class="tag">Generated</span></div>
+        <h3>Generated coordinates</h3>
+        <p>0 to 1 across the object’s bounding box. Easy, and easy to stretch when the box is long. Spritemill already avoids Generated for moving parts.</p>
+        <div class="grid">
+          <figure><img src="renders/coords-generated.png" alt="Generated coordinates"><figcaption>Our render: Checker in Generated space.</figcaption></figure>
+        </div>
+        <div class="say">Say: “this looks like Generated stretch.”</div>
+      </article>
+
+      <article data-terms="object coordinates local tile scale">
+        <div class="meta"><span class="tag">Texture Coordinate</span><span class="tag">Object</span></div>
+        <h3>Object coordinates</h3>
+        <p>The mesh’s own space. Pattern size stays in tile units and follows a moving part. This is the Spritemill default for grain and wear.</p>
+        <div class="grid">
+          <figure><img src="renders/coords-object.png" alt="Object coordinates"><figcaption>Our render: Checker in Object space.</figcaption></figure>
+        </div>
+        <div class="say">Say: “keep it in Object coordinates.”</div>
+      </article>
+
+      <article data-terms="uv unwrap image texture">
+        <div class="meta"><span class="tag">Texture Coordinate</span><span class="tag">UV</span></div>
+        <h3>UV coordinates</h3>
+        <p>A flattened map of the mesh. Required for most image textures. Bad UVs make photo textures smear, just as bad Generated coordinates do.</p>
+        <div class="grid">
+          <figure><img src="renders/coords-uv.png" alt="UV coordinates"><figcaption>Our render: Checker in UV space after a smart unwrap.</figcaption></figure>
+        </div>
+        <div class="say">Say: “check the UVs” if an image texture is smeared.</div>
+      </article>
+
+      <article data-terms="mapping stretch directional grain brushed">
+        <div class="meta"><span class="tag">Mapping</span></div>
+        <h3>Mapping stretch</h3>
+        <p>The Mapping node moves, rotates, and scales coordinates. Stretching one axis turns round noise into directional grain. This is how the current burnished and scoured irons get their stroke.</p>
+        <div class="grid">
+          <figure><img src="renders/stretched.png" alt="Stretched mapping"><figcaption>Our render: Noise stretched into directional grain.</figcaption></figure>
+        </div>
+        <div class="say">Say: “stretch the Mapping along the slide.”</div>
+      </article>
+
+      <article data-terms="bump height fake relief">
+        <div class="meta"><span class="tag">Bump</span></div>
+        <h3>Bump</h3>
+        <p>Turns a height mask into fake shading relief. The silhouette does not change. Strength and Distance decide whether it reads as grain or as carved stone. Most current Spritemill finishes already use Bump.</p>
+        <div class="grid">
+          <figure><img src="renders/bump.png" alt="Bump example"><figcaption>Our render: Noise driving Bump.</figcaption></figure>
+        </div>
+        <div class="say">Say: “less Bump Strength” if the surface looks embossed.</div>
+      </article>
+
+      <article data-terms="normal map purple tangent">
+        <div class="meta"><span class="tag">Normal Map</span></div>
+        <h3>Normal map</h3>
+        <p>An image that stores direction of fake relief, usually purple-blue. Stronger and more detailed than a simple Bump from a photo. Must be set to Non-Color. Poly Haven and ambientCG ship these with their PBR sets.</p>
+        <div class="grid">
+          <figure><img src="maps/metal_plate_nor_gl_1k.jpg" alt="Diamond plate normal map"><figcaption>CC0 Poly Haven metal plate normal map.</figcaption></figure>
+          <figure><img src="renders/normal-map.png" alt="Normal map on test piece"><figcaption>Our render: that normal map plus the matching Base Color.</figcaption></figure>
+        </div>
+        <div class="say">Say: “use the normal map” if the photo texture looks flat.</div>
+      </article>
+
+      <article data-terms="image texture pbr photo scan">
+        <div class="meta"><span class="tag">Image Texture</span><span class="tag">PBR</span></div>
+        <h3>Image texture / PBR set</h3>
+        <p>A photographed or painted map. A PBR set usually includes Base Color, Roughness, Normal, Metallic, AO, and sometimes Height. This is the radical alternative to building every surface from Noise. The current library does not use image textures at all.</p>
+        <div class="grid">
+          <figure><img src="maps/rusty_metal_sheet_diff_1k.jpg" alt="Rusty metal sheet albedo"><figcaption>CC0 Poly Haven rusty metal sheet, Base Color.</figcaption></figure>
+          <figure><img src="maps/rusty_metal_sheet_rough_1k.jpg" alt="Rusty metal sheet roughness"><figcaption>Same set, Roughness map. White is duller.</figcaption></figure>
+          <figure><img src="renders/image-pbr.png" alt="PBR rust on test piece"><figcaption>Our render: those maps on the test piece.</figcaption></figure>
+        </div>
+        <div class="say">Say: “start from a CC0 PBR rust” if procedural rust keeps looking like brown noise.</div>
+      </article>
+    </section>
+
+    <section id="shop">
+      <h2>Shop finishes</h2>
+      <p>These are art-direction words. Each one is a look, not a single Blender button.</p>
+
+      <article data-terms="mill scale black oxide hot rolled">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Mill scale</h3>
+        <p>The dark blue-black oxide left on hot-rolled steel. Patchy, slightly metallic, not orange rust. Early Factorio iron often lives in this family.</p>
+        <div class="grid"><figure><img src="renders/mill-scale.png" alt="Mill scale"><figcaption>Our render: mill scale.</figcaption></figure></div>
+        <div class="say">Say: “mill scale, not rust.”</div>
+      </article>
+
+      <article data-terms="hammered peened planished">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Hammered</h3>
+        <p>Overlapping shallow dishes from a hammer. The relief should catch light. A polka-dot color pattern is the usual failure.</p>
+        <div class="grid"><figure><img src="renders/hammered.png" alt="Hammered metal"><figcaption>Our render: Voronoi hammer flats.</figcaption></figure></div>
+        <div class="say">Say: “hammered, with the flats in the Bump.”</div>
+      </article>
+
+      <article data-terms="brushed satin directional grain">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Brushed</h3>
+        <p>Fine parallel grain from abrasive finishing. Needs directional pattern, roughness variation, and ideally anisotropy.</p>
+        <div class="grid"><figure><img src="renders/brushed.png" alt="Brushed metal"><figcaption>Our render: Gabor brushed grain.</figcaption></figure></div>
+        <div class="say">Say: “brushed along the length.”</div>
+      </article>
+
+      <article data-terms="burnished polished contact wear">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Burnished</h3>
+        <p>A contact surface polished by rubbing. Lower roughness, fine axial marks, still metal. The Scotch yoke slider is the local reference.</p>
+        <div class="grid"><figure><img src="renders/burnished.png" alt="Burnished metal"><figcaption>Our render: burnished metal.</figcaption></figure></div>
+        <div class="say">Say: “burnished where it slides.”</div>
+      </article>
+
+      <article data-terms="cast iron sand casting pitted dull">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Cast iron</h3>
+        <p>Dull, slightly sandy, low contrast. Not a mirror and not orange rust. High roughness, modest metallic, fine bump.</p>
+        <div class="grid"><figure><img src="renders/cast-iron.png" alt="Cast iron"><figcaption>Our render: cast iron.</figcaption></figure></div>
+        <div class="say">Say: “cast iron, not machined steel.”</div>
+      </article>
+
+      <article data-terms="galvanized zinc spangle">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Galvanized</h3>
+        <p>Zinc coating with a crystalline spangle. Cool gray, medium roughness, cell-like variation.</p>
+        <div class="grid"><figure><img src="renders/galvanized.png" alt="Galvanized metal"><figcaption>Our render: galvanized spangle.</figcaption></figure></div>
+        <div class="say">Say: “galvanized, with zinc spangle.”</div>
+      </article>
+
+      <article data-terms="heat tint temper colors blue straw">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Heat tint</h3>
+        <p>Straw, purple, and blue oxide colors from heating steel. A Gradient plus a Color Ramp is the usual fake. Keep it local to a weld, exhaust, or cut.</p>
+        <div class="grid"><figure><img src="renders/heat-tint.png" alt="Heat tint"><figcaption>Our render: heat-tint Gradient.</figcaption></figure></div>
+        <div class="say">Say: “heat tint near the weld.”</div>
+      </article>
+
+      <article data-terms="panel seams plate joints">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Panel seams</h3>
+        <p>Steel plate reads as panels with joints. A gray brick wall is the wrong surface. Seams should be thin and darker, with a small bump.</p>
+        <div class="grid"><figure><img src="renders/panel-seams.png" alt="Panel seams"><figcaption>Our render: panel seams from Brick Texture.</figcaption></figure></div>
+        <div class="say">Say: “steel panels with seams.”</div>
+      </article>
+    </section>
+
+    <section id="weather">
+      <h2>Weathering and lived-in wear</h2>
+
+      <article data-terms="rust bloom corrosion orange">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Rust bloom</h3>
+        <p>Orange-brown corrosion in patches, not a uniform brown grain. Rust is dielectric and rough. Bare metal nearby should stay metallic. The current rust shader is a brown noise field; the photo PBR set is the comparison.</p>
+        <div class="grid">
+          <figure><img src="renders/rust-bloom.png" alt="Procedural rust bloom"><figcaption>Our procedural attempt: rust patches over iron.</figcaption></figure>
+          <figure><img src="renders/image-pbr.png" alt="Photo rust"><figcaption>Our PBR attempt: Poly Haven rusty sheet.</figcaption></figure>
+        </div>
+        <div class="say">Say: “rust bloom in patches, metal showing through.”</div>
+      </article>
+
+      <article data-terms="pitting pits corrosion holes">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Pitting</h3>
+        <p>Small corrosion craters. Voronoi Distance is the usual procedural start. At sprite size, a few readable pits beat a field of micro-noise.</p>
+        <div class="grid"><figure><img src="renders/pitting.png" alt="Pitting"><figcaption>Our render: pitting.</figcaption></figure></div>
+        <div class="say">Say: “pitting on the exposed face.”</div>
+      </article>
+
+      <article data-terms="edge wear chipped corners polished rims">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Edge wear</h3>
+        <p>Corners and rims lose paint and dirt first, and often polish brighter. Pointiness or a bevel-normal mask is the usual driver. Wear should not be equal everywhere.</p>
+        <div class="grid"><figure><img src="renders/edge-wear.png" alt="Edge wear"><figcaption>Our render: paint remaining on the faces, metal on the edges.</figcaption></figure></div>
+        <div class="say">Say: “edge wear on the rims.”</div>
+      </article>
+
+      <article data-terms="cavity grime dirt recesses grease">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Cavity grime</h3>
+        <p>Dirt, oil, and oxide collect in recesses and stay in the shadow. The opposite of edge wear. AO is the usual mask.</p>
+        <div class="grid"><figure><img src="renders/cavity-grime.png" alt="Cavity grime"><figcaption>Our render: grime in the pocket and under the pipe.</figcaption></figure></div>
+        <div class="say">Say: “cavity grime in the recesses.”</div>
+      </article>
+
+      <article data-terms="oil grease wet dark">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Oil and grease</h3>
+        <p>Darkens the Base Color, lowers roughness, and may add a Coat. It sits in recesses and around bearings, not as a uniform brown wash.</p>
+        <div class="grid"><figure><img src="renders/oil.png" alt="Oil and grease"><figcaption>Our render: oily metal.</figcaption></figure></div>
+        <div class="say">Say: “grease in the bearing recess.”</div>
+      </article>
+
+      <article data-terms="soot carbon smoke black">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Soot</h3>
+        <p>Dry black carbon from fire and exhaust. Very rough, almost non-metal. Different from oil, which is wet and glossy.</p>
+        <div class="grid"><figure><img src="renders/soot.png" alt="Soot"><figcaption>Our render: soot.</figcaption></figure></div>
+        <div class="say">Say: “soot above the mouth, not oil.”</div>
+      </article>
+
+      <article data-terms="scratches scuffs scoring">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Scratches</h3>
+        <p>Thin bright or dark lines, usually directional. Stretch Noise or Gabor, then a tight Color Ramp. Random scratches everywhere read as noise.</p>
+        <div class="grid"><figure><img src="renders/scratches.png" alt="Scratches"><figcaption>Our render: directional scratches.</figcaption></figure></div>
+        <div class="say">Say: “a few long scratches along the slide.”</div>
+      </article>
+
+      <article data-terms="dust settled tops">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Dust</h3>
+        <p>Settles on upward faces. A Normal Z mask is the cheap version. Dust is lighter and drier than cavity grime.</p>
+        <div class="grid"><figure><img src="renders/dust.png" alt="Dust"><figcaption>Our render: dust on upward faces.</figcaption></figure></div>
+        <div class="say">Say: “dust on the top faces.”</div>
+      </article>
+
+      <article data-terms="chipped paint enamel flake">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Chipped paint</h3>
+        <p>Paint is dielectric. Chips show metal, usually on edges and high-contact faces. The mask should be patchy, not a uniform fade.</p>
+        <div class="grid"><figure><img src="renders/chipped-paint.png" alt="Chipped paint"><figcaption>Our render: green paint chipped to metal.</figcaption></figure></div>
+        <div class="say">Say: “chipped paint, metal showing on the edges.”</div>
+      </article>
+
+      <article data-terms="lived-in weathered used factory">
+        <div class="meta"><span class="tag">art direction</span></div>
+        <h3>Lived-in / weathered</h3>
+        <p>The Factorio read: used, not ruined. Combine mill scale or paint, roughness variation, cavity dirt, and edge wear. Vanilla buildings look weathered. Many mods look showroom-clean. Satisfactory is a different target: clean retro-industrial paint, decals, and thin bevels.</p>
+        <div class="grid">
+          <figure><img src="renders/lived-in.png" alt="Lived-in finish"><figcaption>Our Cycles attempt: layered lived-in iron.</figcaption></figure>
+          <figure><img src="renders/eevee-lived-in.png" alt="EEVEE lived-in"><figcaption>Same idea in EEVEE: Pointiness wear drops out.</figcaption></figure>
+        </div>
+        <div class="say">Say: “lived-in, not wrecked” or “more cavity dirt, less overall rust.”</div>
+      </article>
+    </section>
+
+    <section id="library" data-terms="library current finishes fired-brick rough-stone bare-steel steel-plate pipe-metal rust soot forge-scale hammered-iron worn-iron scoured-iron burnished-iron scuffed-gunmetal satin-iron raised-copper">
+      <h2>Current Spritemill library</h2>
+      <p>These are the finishes already in <code>materials.py</code>, rendered on the same test piece in EEVEE, the engine the sprite rig uses. They are here so you can compare the current library with the unused Blender tools above.</p>
+      <div class="grid">
+        <figure><img src="renders/library-fired-brick.png" alt="Fired brick"><figcaption>fired-brick</figcaption></figure>
+        <figure><img src="renders/library-rough-stone.png" alt="Rough stone"><figcaption>rough-stone</figcaption></figure>
+        <figure><img src="renders/library-bare-steel.png" alt="Bare steel"><figcaption>bare-steel</figcaption></figure>
+        <figure><img src="renders/library-steel-plate.png" alt="Steel plate"><figcaption>steel-plate</figcaption></figure>
+        <figure><img src="renders/library-pipe-metal.png" alt="Pipe metal"><figcaption>pipe-metal</figcaption></figure>
+        <figure><img src="renders/library-rust.png" alt="Rust"><figcaption>rust</figcaption></figure>
+        <figure><img src="renders/library-soot.png" alt="Soot"><figcaption>soot</figcaption></figure>
+        <figure><img src="renders/library-forge-scale.png" alt="Forge scale"><figcaption>forge-scale</figcaption></figure>
+        <figure><img src="renders/library-hammered-iron.png" alt="Hammered iron"><figcaption>hammered-iron</figcaption></figure>
+        <figure><img src="renders/library-worn-iron.png" alt="Worn iron"><figcaption>worn-iron</figcaption></figure>
+        <figure><img src="renders/library-scoured-iron.png" alt="Scoured iron"><figcaption>scoured-iron</figcaption></figure>
+        <figure><img src="renders/library-burnished-iron.png" alt="Burnished iron"><figcaption>burnished-iron</figcaption></figure>
+        <figure><img src="renders/library-scuffed-gunmetal.png" alt="Scuffed gunmetal"><figcaption>scuffed-gunmetal</figcaption></figure>
+        <figure><img src="renders/library-satin-iron.png" alt="Satin iron"><figcaption>satin-iron</figcaption></figure>
+        <figure><img src="renders/library-raised-copper.png" alt="Raised copper"><figcaption>raised-copper</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://docs.blender.org/manual/en/4.4/render/shader_nodes/shader/principled.html">Blender 4.4 Principled BSDF</a></li>
+        <li><a href="https://docs.blender.org/manual/en/4.4/render/shader_nodes/textures/index.html">Blender 4.4 texture nodes</a></li>
+        <li><a href="https://docs.blender.org/manual/en/4.4/render/eevee/limitations/nodes_support.html">EEVEE supported nodes</a></li>
+        <li><a href="https://forums.factorio.com/viewtopic.php?t=89250">Factorio forum: matching the art style</a></li>
+        <li><a href="https://factorio.com/blog/post/fff-146">Friday Facts 146, GFX workflow</a></li>
+        <li><a href="https://docs.ficsit.app/satisfactory-modding/latest/Development/Modeling/style.html">Satisfactory style notes</a></li>
+        <li><a href="https://polyhaven.com/a/rusty_metal_sheet">Poly Haven rusty metal sheet, CC0</a></li>
+        <li><a href="https://polyhaven.com/a/metal_plate">Poly Haven metal plate, CC0</a></li>
+        <li><a href="https://jsabbott.artstation.com/blog/PQQ6j/making-a-procedural-rusted-metal-material-blender-4-0">Jen S. Abbott, procedural rusted metal</a></li>
+        <li><a href="http://www.neilblevins.com/art_lessons/material_distressed_metal/material_distressed_metal.htm">Neil Blevins, distressed metal</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Blender manual images are from the Blender 4.4 Manual, CC-BY-SA 4.0. Poly Haven maps are CC0. Tutorial pages are linked rather than copied, because those images are not ours to redistribute.</p>
+  </footer>
+  <div id="lightbox">
+    <canvas role="img" aria-label=""></canvas>
+    <img class="hidden" alt="">
+    <p></p>
+  </div>
+  <script>
+    const q = document.getElementById("q");
+    const articles = [...document.querySelectorAll("article, #library")];
+    q.addEventListener("input", () => {
+      const needle = q.value.trim().toLowerCase();
+      for (const article of articles) {
+        const hay = ((article.dataset.terms || "") + " " + article.innerText).toLowerCase();
+        article.classList.toggle("hidden", needle && !hay.includes(needle));
+      }
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxCanvas = lightbox.querySelector("canvas");
+    const lightboxImg = lightbox.querySelector("img");
+    const lightboxCap = lightbox.querySelector("p");
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+    function showExpanded(img) {
+      const caption = img.closest("figure")?.querySelector("figcaption");
+      lightboxCap.textContent = caption ? caption.textContent : img.alt;
+      lightboxCanvas.setAttribute("aria-label", img.alt);
+      lightboxImg.alt = img.alt;
+      const canPaint = img.naturalWidth > 0 && img.naturalHeight > 0;
+      if (canPaint) {
+        lightboxCanvas.width = img.naturalWidth;
+        lightboxCanvas.height = img.naturalHeight;
+        lightboxCanvas.getContext("2d").drawImage(img, 0, 0);
+        lightboxCanvas.classList.remove("hidden");
+        lightboxImg.classList.add("hidden");
+      } else {
+        lightboxCanvas.classList.add("hidden");
+        lightboxImg.classList.remove("hidden");
+        lightboxImg.src = img.currentSrc || img.getAttribute("src");
+      }
+      lightbox.classList.add("open");
+    }
+    document.querySelectorAll("main img").forEach((img) => {
+      img.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        showExpanded(img);
+      });
+    });
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>

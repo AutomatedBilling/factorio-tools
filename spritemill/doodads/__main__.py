@@ -1,11 +1,66 @@
 """Preview a mechanism without writing to output/ or installing a mod."""
 
 import argparse
+import os
 import subprocess
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .examples import EXAMPLES
+
+LOCK = Path(__file__).resolve().parents[1] / ".preview" / "blender.lock"
+
+
+def _pid_running(pid):
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+        if handle:
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        return False
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def acquire_blender_lock():
+    """Keep one Blender job on this machine, including across doodad agents."""
+    LOCK.parent.mkdir(parents=True, exist_ok=True)
+    while True:
+        try:
+            fd = os.open(str(LOCK), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                pid = int(LOCK.read_text(encoding="utf-8").strip() or "0")
+            except (OSError, ValueError):
+                pid = 0
+            if pid and not _pid_running(pid):
+                try:
+                    LOCK.unlink()
+                except OSError:
+                    pass
+                continue
+            time.sleep(2)
+            continue
+        try:
+            os.write(fd, f"{os.getpid()}\n".encode())
+        finally:
+            os.close(fd)
+        return
+
+
+def release_blender_lock():
+    try:
+        if LOCK.is_file() and LOCK.read_text(encoding="utf-8").strip() == str(os.getpid()):
+            LOCK.unlink()
+    except OSError:
+        pass
 
 
 def save_loop(images, path):
@@ -70,6 +125,7 @@ def main():
     parser.add_argument("name", choices=EXAMPLES, nargs="?")
     parser.add_argument("--list", action="store_true", help="list preview names without Blender")
     parser.add_argument("--animate", action="store_true", help="also render a looping animation")
+    parser.add_argument("--clay", action="store_true", help="render an untextured gray review model")
     args = parser.parse_args()
     if args.list:
         print(*EXAMPLES, sep="\n")
@@ -82,12 +138,20 @@ def main():
     if not BLENDER.is_file():
         parser.error(f"Blender not found: {BLENDER}. Set BLENDER_EXE to the executable.")
     count = preview_frames(EXAMPLES[args.name], args.animate)
-    with TemporaryDirectory(prefix="spritemill-doodad-") as temp:
-        subprocess.run([
-            str(BLENDER), "--background", "--factory-startup", "--python-exit-code", "1",
-            "--python", str(Path(__file__).with_name("render.py")), "--", args.name, temp, str(count),
-        ], check=True)
-        finish(Path(temp), count, PREVIEW / "doodads", args.name)
+    acquire_blender_lock()
+    try:
+        with TemporaryDirectory(prefix="spritemill-doodad-") as temp:
+            command = [
+                str(BLENDER), "--background", "--factory-startup", "--python-exit-code", "1",
+                "--python", str(Path(__file__).with_name("render.py")), "--",
+                args.name, temp, str(count),
+            ]
+            if args.clay:
+                command.append("--clay")
+            subprocess.run(command, check=True)
+            finish(Path(temp), count, PREVIEW / "doodads", args.name)
+    finally:
+        release_blender_lock()
 
 
 if __name__ == "__main__":

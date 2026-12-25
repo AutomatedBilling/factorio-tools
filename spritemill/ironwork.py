@@ -40,6 +40,26 @@ class Iron:
         return materials.satin_iron()
 
 
+class Clay:
+    """Untextured gray review palette. Every finish maps to one clay material."""
+
+    def __init__(self):
+        clay = bpy.data.materials.new("Clay")
+        clay.use_nodes = True
+        shader = clay.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Base Color"].default_value = (0.45, 0.45, 0.45, 1)
+        shader.inputs["Roughness"].default_value = 0.55
+        shader.inputs["Metallic"].default_value = 0.0
+        self.black = clay
+        self.iron = clay
+        self.wear = clay
+        self.soot = clay
+        self.fire = clay
+        self.burnished = clay
+        self.gunmetal = clay
+        self.satin = clay
+
+
 def mesh(name, verts, faces, mat, center, bevel=0, edge=None, axis=UP):
     data = bpy.data.meshes.new(name)
     data.from_pydata(verts, [], faces)

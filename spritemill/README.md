@@ -34,7 +34,7 @@ py -3 make.py swatches --draft
 
 ### Doodad Workshop
 
-Use [doodads/](doodads/README.md) to build and preview reusable 3D mechanisms before installing them in a model. From this folder, `py -3 -m doodads --list` lists examples. `py -3 -m doodads yoke --animate` renders an isolated crank and slider under `.preview/doodads/`. No publication step, game installation or preview mod is involved.
+Use [doodads/](doodads/README.md) to build and preview reusable 3D mechanisms before installing them in a model. From this folder, `py -3 -m doodads --list` lists examples. `py -3 -m doodads yoke --animate` renders an isolated crank and slider under `.preview/doodads/`. No publication step, game installation or preview mod is involved. A new doodad starts as an untextured grayscale model; review that standalone image before adding finishes.
 
 ### Forest Crawler exporter
 
@@ -100,10 +100,12 @@ Open `.preview/drafts/miner-game-size.png` (32 screen pixels per tile) and `mine
 
 ## Where to change things
 
-1. Record the brief and review surfaces before modeling. Add needed shaders to `materials.py` and its `BUILDERS` mapping.
+1. Record the brief before modeling. The first 3D models are untextured grayscale machines. After that construction is accepted, add needed shaders to `materials.py` and its `BUILDERS` mapping.
 2. Add a builder in `furnaces.py`, `steel.py` or a new model module. Register it in that module's `BUILDERS`; connect new modules in `rig.entity_builders()`. The calibration models live in `rig.py`.
 3. Register the CLI key, filename stem and profile in `subjects.py`. Profiles define reference tier, frame, lighting and bottom alignment. Review rows are separate selections. For a new reference tier, also supply stock shifts and layout in `preview.py`.
 4. `make.py` runs `rig.py` in Blender with fresh temporary passes. `sprites.py` crops and aligns layers, makes the thumbnail and generates Lua. `check.py` validates before publication. Historical `output/*-raw.png` and `rig-meta.txt` are archived inputs from earlier work, not live build state.
 5. Test a draft and compare it in the game when ready. Keep the four final files together. Update [the handoff](PROJECT_PLAN.md) when a decision changes and [the art notes](GROK.md) when feedback identifies a recurring issue.
+
+Texture lookup: [texture dictionary](docs/texture-dictionary/index.html). Strategy notes sit beside it in [TEXTURE_STRATEGY.md](docs/TEXTURE_STRATEGY.md).
 
 Background: [research sources](docs/RESEARCH.md) and [automation rationale](docs/AUTOMATION_PATH.md). These are historical context, not the current task list.

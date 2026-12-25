@@ -31,6 +31,7 @@ def ball(name, at, radii, mat):
     obj.data.materials.append(mat)
     for face in obj.data.polygons:
         face.use_smooth = True
+    return obj
 
 
 def link(p, a, b, width, cover):

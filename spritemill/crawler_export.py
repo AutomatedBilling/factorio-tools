@@ -38,19 +38,118 @@ def pack(frames, path, lift):
     return f"{{width={width}, height={height}, shift=util.by_pixel({x:.3f}, {y + lift:.3f})}}"
 
 
+def join_shadow(shadow, radius=3):
+    """Close the narrow gaps where a tool shadow misses the arm that casts it."""
+    alpha = shadow.getchannel("A")
+    closed = alpha.filter(ImageFilter.MaxFilter(radius * 2 + 1)).filter(
+        ImageFilter.MinFilter(radius * 2 + 1))
+    joined = shadow.copy()
+    joined.putalpha(closed)
+    return drop_specks(bridge_shadow(joined))
+
+
+def drop_specks(shadow, min_size=24):
+    """Remove tiny detached shadow flecks that the caster pass leaves behind."""
+    alpha = shadow.getchannel("A")
+    pixels = alpha.load()
+    width, height = alpha.size
+    seen = [[False] * width for _ in range(height)]
+    cleaned = shadow.copy()
+    ink = cleaned.load()
+    for y in range(height):
+        for x in range(width):
+            if pixels[x, y] < 20 or seen[y][x]:
+                continue
+            stack = [(x, y)]
+            seen[y][x] = True
+            island = []
+            while stack:
+                cx, cy = stack.pop()
+                island.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < width and 0 <= ny < height and not seen[ny][nx] and pixels[nx, ny] >= 20:
+                        seen[ny][nx] = True
+                        stack.append((nx, ny))
+            if len(island) < min_size:
+                for px, py in island:
+                    ink[px, py] = (0, 0, 0, 0)
+    return cleaned
+
+
+def bridge_shadow(shadow, max_gap=36, radius=5):
+    """Join a detached shadow piece when only a short gap separates it."""
+    alpha = shadow.getchannel("A")
+    pixels = alpha.load()
+    width, height = alpha.size
+    seen = [[False] * width for _ in range(height)]
+    islands = []
+    for y in range(height):
+        for x in range(width):
+            if pixels[x, y] < 20 or seen[y][x]:
+                continue
+            stack = [(x, y)]
+            seen[y][x] = True
+            island = []
+            while stack:
+                cx, cy = stack.pop()
+                island.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < width and 0 <= ny < height and not seen[ny][nx] and pixels[nx, ny] >= 20:
+                        seen[ny][nx] = True
+                        stack.append((nx, ny))
+            islands.append(island)
+    if len(islands) < 2:
+        return shadow
+    islands.sort(key=len, reverse=True)
+    joined = shadow.copy()
+    ink = joined.load()
+    main = islands[0]
+    for island in islands[1:]:
+        best = None
+        for x1, y1 in main:
+            for x2, y2 in island:
+                gap = (x1 - x2) ** 2 + (y1 - y2) ** 2
+                if best is None or gap < best[0]:
+                    best = (gap, x1, y1, x2, y2)
+                    if gap <= 1:
+                        break
+            if best is not None and best[0] <= 1:
+                break
+        if best is None or best[0] > max_gap ** 2:
+            continue
+        _, x1, y1, x2, y2 = best
+        steps = max(abs(x2 - x1), abs(y2 - y1), 1)
+        for step in range(steps + 1):
+            x = round(x1 + (x2 - x1) * step / steps)
+            y = round(y1 + (y2 - y1) * step / steps)
+            for oy in range(-radius, radius + 1):
+                for ox in range(-radius, radius + 1):
+                    if ox * ox + oy * oy > radius * radius:
+                        continue
+                    px, py = x + ox, y + oy
+                    if 0 <= px < width and 0 <= py < height:
+                        ink[px, py] = (0, 0, 0, 255)
+        main.extend(island)
+    return joined
+
+
 def leg_sprites(raw, art):
     # Blender's four-tile calibration plate places the three axes at x=-1,0,1.
     # Keep 128 px/tile for the leg parts so the middle can stretch cleanly.
     plate = read(raw / "legs.png").resize((512, 512), Image.Resampling.LANCZOS)
-    for part, x in (("thigh", 128), ("shin", 256), ("knee", 384)):
+    for part, x, half in (("thigh", 128, 36), ("shin", 256, 64), ("knee", 384, 40)):
         if part == "knee":
             cuts = [("knee", 224, 288)]
+        elif part == "thigh":
+            cuts = [("thigh-top", 168, 214), ("thigh-middle", 214, 300),
+                    ("thigh-tip", 300, 328)]
         else:
-            split = 272 if part == "shin" else 288
-            cuts = [(part + "-top", 192, 224), (part + "-middle", 224, split),
-                    (part + "-tip", split, 320)]
+            cuts = [("shin-top", 186, 216), ("shin-middle", 216, 258),
+                    ("shin-tip", 258, 350)]
         for name, y0, y1 in cuts:
-            piece = plate.crop((x - 32, y0, x + 32, y1))
+            piece = plate.crop((x - half, y0, x + half, y1))
             # Keep the shaft full-bleed along its length; the end caps overlap it.
             if part != "knee" and not name.endswith("-middle"):
                 piece = ImageOps.expand(piece, (0, 2, 0, 2))
@@ -61,6 +160,10 @@ def leg_sprites(raw, art):
             pair.paste(shadow, (0, piece.height))
             pair.save(art / f"{name}.png")
             yield f'  ["{name}"] = {{width={piece.width}, height={piece.height}}},'
+            # Left legs need the mirrored limb so the hook and the lit ridge stay on the outside.
+            if part in ("shin", "thigh"):
+                ImageOps.mirror(pair).save(art / f"{name}-left.png")
+                yield f'  ["{name}-left"] = {{width={piece.width}, height={piece.height}}},'
 
 
 def icons(raw, dest):
@@ -99,6 +202,7 @@ def build(raw, dest, count):
         for i in range(count):
             color = downsample(read(raw / f"{part}-{i:02d}.png"))
             shade = shadow_to_black(downsample(read(raw / f"{part}-{i:02d}-shadow.png")), color)
+            shade = join_shadow(shade)
             remove_specks(shade)
             colors.append(finish_color(color))
             shadows.append(shade)
@@ -147,7 +251,10 @@ def check(dest, count):
                        (ART / "wreck.png", 384)):
         if load_rgba(dest / path).size != (size, size):
             raise ValueError(f"Unexpected dimensions for {path}")
-    for key in ("knee", "thigh-top", "thigh-middle", "thigh-tip", "shin-top", "shin-middle", "shin-tip"):
+    for key in ("knee", "thigh-top", "thigh-middle", "thigh-tip",
+                "shin-top", "shin-middle", "shin-tip",
+                "thigh-top-left", "thigh-middle-left", "thigh-tip-left",
+                "shin-top-left", "shin-middle-left", "shin-tip-left"):
         pair = read(dest / ART / f"{key}.png")
         w, h = pair.width, pair.height // 2
         top = pair.crop((0, 0, w, h))

@@ -10,11 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rig
 from doodads.examples import EXAMPLES
 from doodads.mount import mount
-from ironwork import Iron
+from ironwork import Clay, Iron
 from subjects import MINER
 
 
-def render(part, folder, frames):
+def render(part, folder, frames, clay=False):
     rig.clear_scene()
     scene = bpy.context.scene
     rig.setup_render(scene, 4)
@@ -22,7 +22,7 @@ def render(part, folder, frames):
     rig.setup_world(scene)
     rig.setup_sun(scene, MINER)
     rig.setup_camera(scene, 4)
-    machine = mount(part, Iron())
+    machine = mount(part, Clay() if clay else Iron())
     machine.root.rotation_euler.z = radians(14)
     for i in range(frames):
         machine.pose(i / frames)
@@ -30,5 +30,7 @@ def render(part, folder, frames):
 
 
 if __name__ == "__main__":
-    name, destination, count = sys.argv[sys.argv.index("--") + 1:]
-    render(EXAMPLES[name], Path(destination), int(count))
+    args = sys.argv[sys.argv.index("--") + 1:]
+    clay = "--clay" in args
+    name, destination, count = [arg for arg in args if arg != "--clay"]
+    render(EXAMPLES[name], Path(destination), int(count), clay=clay)

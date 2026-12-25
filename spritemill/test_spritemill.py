@@ -88,6 +88,21 @@ class PipelineTests(unittest.TestCase):
             shadow = crawler_export.pack(frames, self.root / "shadow.png", 0)
             self.assertIn("util.by_pixel(0.000, 0.250)", shadow)
 
+    def test_crawler_shadow_joins_a_short_gap_and_leaves_a_wide_one(self):
+        near = Image.new("RGBA", (64, 20))
+        far = Image.new("RGBA", (64, 20))
+        for image, gap in ((near, 8), (far, 28)):
+            pixels = image.load()
+            for y in range(6, 14):
+                for x in range(4, 12):
+                    pixels[x, y] = (0, 0, 0, 255)
+                for x in range(12 + gap, 20 + gap):
+                    pixels[x, y] = (0, 0, 0, 255)
+        joined = crawler_export.bridge_shadow(near, max_gap=18)
+        left = crawler_export.bridge_shadow(far, max_gap=18)
+        self.assertTrue(any(joined.getpixel((x, y))[3] for x in range(12, 20) for y in range(6, 14)))
+        self.assertFalse(any(left.getpixel((x, y))[3] for x in range(12, 40) for y in range(20)))
+
     def test_crawler_draft_and_production_use_separate_export_path(self):
         with patch.object(crawler_export, "export") as export, patch.object(make, "publish") as publish:
             for draft in (True, False):

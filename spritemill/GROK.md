@@ -29,6 +29,12 @@ You are both a 3D artist and a developer of Spritemill. This is an evolving work
 - **A still is not proof that a mechanism is assembled.** The station-table pin looked seated in the bite, and the missing crank arm only became obvious once the driver turned. Before treating a mechanism still as finished, check one engaged pose and one dwell pose, and look for a real connection from the drive to the pin. Use a second camera when the workshop view hides that joint.
 - **Iron surfaces are still the weak read.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
 
+## Untextured models first
+
+The first 3D models of a new item are grayscale machines with no textures applied. Render them as standalone images and stop for review. Form shading from the rig is enough: one gray clay material, no grain, wear, rust, paint or other finish. Judge silhouette, construction, joints, clearance and whether the mechanism reads. Do not start from a textured model.
+
+Keep that untextured review separate from surface work. After the user accepts the gray model, apply textures and continue the usual still, then animation, gates. A textured render is not a substitute for the gray review. Do not infer approval from a saved gray image.
+
 ## What this tool is for
 
 Entity sprites: buildings, vehicles, shadows, and later turntables. Item icons stay in [iconographer](../iconographer). Do not draw a whole machine with Pillow geometry.
@@ -76,7 +82,7 @@ When the user looks at a sprite in Factorio and says what is off, write that dow
 - The steel-furnace blockouts were rejected as flat stacks of rectangles. A building needs varied 3D forms: round stacks, pipes or ducts, plates, a recessed mouth, and a silhouette that is not a box. Detail on a boring mass does not fix the mass. The stock steel furnace is interesting because those forms are already different from each other.
 - The drum furnace is the steel direction to keep. The surfaces are the bottleneck. Do not reuse one noise shader with a new tint and call that a new material. Brick, steel, rust, soot, and pipe metal have to read as different surfaces.
 - A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
-- Steel plate is panels with seams. A gray brick wall is the wrong surface. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface.
+- Steel plate should read as steel, not as a gray brick wall. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface. Do not fake plate seams with Blender Brick Texture. That repeating mortar grid reads as a cheap built-in effect.
 - Use tile-scale coordinates for procedural textures. World position works for fixed masonry, but a moving part slides through that pattern. Bind grain, wear and bump to the mesh's **Object** coordinates for moving parts. Avoid **Generated** coordinates: they stretch with the bounding box. Keep lighting, reflections and cast shadows independent of the grain.
 - Review a moving surface close up as well as at game size. Track a mark on a sliding rod and another on a rotating rim through the loop. The first Scotch yoke had correct motion but the scratches stayed still; a linkage check alone will miss that.
 - Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
@@ -115,6 +121,12 @@ The shape still has to fit the footprint and the walk line, and it still has to 
 
 A cone, a stack of bricks, or a ring of blocks can be the body. The body is not finished until the material and the purpose are on it. Noise on a plain solid does not count as that work.
 
+## How to design a doodad
+
+A doodad is a small working mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. The brief still comes first: what the mechanism does, what the player should see, and the mistakes already rejected for this kind of machine. Show that brief to the user before any model exists.
+
+After the brief is accepted, build the first 3D models with no textures. Render each construction as a gray grayscale machine and show the standalone close-up and 64 px/tile sprite, with a short parts list. Stop for review. Judge silhouette, joints, clearance and whether the mechanism reads. Apply textures only after the user accepts the gray model. Keep stills first, then animate the chosen construction.
+
 ## Build process
 
 Most finished Factorio buildings are animated. Animation is expensive, so a design has to be accepted as a static sprite before any of that work starts. Do not skip ahead. Do not start a later step until the user accepts the current one.
@@ -123,17 +135,19 @@ Most finished Factorio buildings are animated. Animation is expensive, so a desi
 
 Write a design brief before any model exists. The brief names the stage of the game, the recipe materials, the footprint, the parts that show the job, and the mistakes already rejected for this kind of building. It also names the surfaces the building needs: brick, stone, steel, pipe, rust, soot, or whatever the recipe and the job call for. Show that brief to the user. If another agent will build from it, the user reviews the brief before that agent receives it.
 
-Textures are part of this step. Look in the material library before modeling. If a needed surface is missing, or if a new surface would make the building read better, make that material and render it on the swatch sheet before the blockouts. Do not wait to be asked. Do not start blockouts on a recolor of the old noise shader when the building needs a real surface. The user can reject a swatch the same way they reject a blockout.
+Name the surfaces the building will need, but do not make swatches or apply finishes yet. The first models are untextured. Texture work starts after the user accepts the gray construction.
 
 ### 2. Blockouts
 
-The mockup is a cheap blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main material masses. It does not need fine stonework. It does need varied forms. A stack of rectangles is not a blockout.
+The mockup is a cheap untextured blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. Use one gray clay material. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main masses. It does not need fine stonework or any surface finish. It does need varied forms. A stack of rectangles is not a blockout.
 
-Make three blockouts, each a different silhouette or construction. Render them one at a time. Show them beside the stock machine of the same footprint. The user picks one, or says what to change. Do not make a set of nine. Do not use a painted 2D image as the thing the user approves. A painting will not keep the game camera, and the 3D step would have to reinterpret it.
+Make three blockouts, each a different silhouette or construction. Render them one at a time as standalone gray images. Show them beside the stock machine of the same footprint. The user picks one, or says what to change. Do not make a set of nine. Do not use a painted 2D image as the thing the user approves. A painting will not keep the game camera, and the 3D step would have to reinterpret it. Do not apply textures to these first models.
 
 When you show a doodad or building for review, include a short parts list. Name each visible piece the user might mention, and say in one line where it sits and what it does. Use those names in later notes. Update the list if a revision adds, removes, or renames a part.
 
 ### 3. Static model
+
+After the gray construction is accepted, look in the material library. If a needed surface is missing, or if a new surface would make the building read better, make that material and render it on the swatch sheet before finishing the sprite. Do not wait to be asked. Do not finish a model on a recolor of the old noise shader when the building needs a real surface. The user can reject a swatch the same way they reject a blockout.
 
 Build the chosen blockout into one finished static sprite: color, shadow, and placement next to the stock machine. If two blockouts were close, finish those two and let the user pick again. Fine-tune the winner. Keep any part that will later move, such as the fire or a glow, as its own piece. Do not animate in this step. The user accepts the static sprite before the work moves on.
 
@@ -163,4 +177,8 @@ Close by summarizing what to keep, what to change and what remains open. Let the
 - Do not hand a design brief to another agent until the user has reviewed it.
 - Do not animate a building before the user has accepted its static sprite.
 - Do not reuse one noise shader with a new tint and call that a new material.
-- Do not start blockouts while a surface the brief needs is still missing from the material library.
+- Do not apply textures to the first 3D models of a new item. Review those as untextured grayscale machines first.
+- Do not finish a textured model while a surface the brief needs is still missing from the material library.
+- Do not use Blender's built-in Brick Texture. It looks cheap. That ban covers fired brick, steel plate, panel seams, and any other surface. Masonry still has to read as brick or stone; the default Brick node is not the way to do it.
+- Do not use Checker Texture except for a specific debug or mapping check.
+- Do not fake panel seams with Brick Texture. A repeating joint grid on steel looks like a built-in Blender effect.
