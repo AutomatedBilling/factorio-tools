@@ -2,9 +2,23 @@
 
 ## Start here · 2026-12-26
 
-**Next project: a complete Factorio machine.** The user has left the machine choice open. Start with its job, footprint and silhouette. Test any moving detail in the machine at game size before investing in another standalone mechanism.
+**Completed sprite milestone · [Helve assembler](briefs/one-tile-assembler.md).** The user chose the 2×2 V2 after playtesting. [Gallery](examples/index.html#helve-assembler) · [Atlas loop](examples/machines/helve-assembler.gif) · [Original full render](examples/machines/helve-v2-original.gif). The earlier one-tile proposal survives as a comparison.
 
-The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. Neither has been evaluated inside a finished host machine. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass. For new work, check the [texture library README](textures/README.md) and [current catalog](textures/catalog.csv).
+### Helve retrospective
+
+**Keep.** This was the first successful use of the workshop library in a new finished machine. The helve, spring, spur pair and bevel pair worked together. The Durston mill references, three distinct clay directions and staged decisions helped us settle the construction before spending time on finishes. The skid bars gained a purpose and a finish together. They could serve another die-changing press if its handling path warrants them.
+
+**Change.** The plain foundation and broad forward supports took repeated corrections. Design both in the first silhouettes. We tested footprint after animation, when a chest comparison showed the base too high and the machine too short. Compare in clay next time. The user could see fine motion at close zoom even on the 1×1. Crowding and fit with Factorio drove the 2×2 choice. No minimum footprint follows from this case.
+
+**Motion and materials.** V1 had a stationary bevel output shaft and bolt and a world-space roller finish. V2 attaches honed wear to the rolls and turns the marked bolt with the shaft. The roller contrast worked but was near the user's upper limit. Start subtler next time. Preserve burnished working contacts and localized seam oxidation on stationary castings. Reuse the detail crops, loop seam check, transparent edge checks and the two-size placement test.
+
+**Playtest and open work.** In Factorio 2.1.28 both sizes crafted four gears during the 650-tick test. The preview defaults to 2×2. The comparison command aligns both mills with a vanilla chest. The user deferred ground shadows after reporting them missing. The internal drive is implied. Production recipe filtering, power, balance and mod integration are outside this sprite milestone.
+
+### Self-review trial · 0 of 3 subsequent buildings
+
+The user reported spending about 70% of a five-hour usage window on this project. Keep the trial within existing reviews. After each of the next three building projects, append a short result here covering defects caught, revisions avoided where known, added work and value for usage. Reassess after the third. See [trial guidance](AGENTS.md#short-self-review-trial-for-the-next-three-buildings).
+
+The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. The inline crank was tested in the low feed mill study before the helve was selected. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass. For new work, check the [texture library README](textures/README.md) and [current catalog](textures/catalog.csv).
 
 Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. All six [gear pairs](briefs/gear-pair.md) are approved and archived. Revisit the governor and bellows from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
 

@@ -19,6 +19,8 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Machines
 
+- [Helve assembler](machines/helve-assembler.gif) · Approved 2×2 V2 sprite at atlas resolution · 48 frames at 20 fps. [Original full render before projection adjustment](machines/helve-v2-original.gif) · [Brief and rebuild steps](../briefs/one-tile-assembler.md)
+
 - [Auger](machines/auger-working.gif) — Accepted proof of concept · south-facing loop. [Brief](../briefs/burner-mining-drill.md)
 - [Dome furnace](machines/dome-furnace.png) — Stone furnace · silhouette study. [Design notes](../PROJECT_PLAN.md)
 - [Drum furnace](machines/drum-furnace.png) — Steel furnace · selected blockout. [Brief](../briefs/steel-furnace.md)

@@ -14,22 +14,6 @@ For **every new doodad, building or vehicle**, save a Markdown brief in [briefs/
 
 Use Chrome for local reviews on this workstation. When a design reaches a useful milestone, preserve a representative original render and any lasting review page in the matching [examples category](examples/README.md). Keep drafts under `.preview/`. Check that gallery links work from a fresh checkout.
 
-## Lessons from the slider crank
-
-Trace power from the axle to the tool. Inspect the supports, fasteners and joints from another angle when a link hides them. Check both ends of travel, intermediate clearances and loop closure. A visually convincing pose can hide an unsupported pin.
-
-For a reusable mechanism, expose dimensions a machine builder would choose. Derive dependent dimensions and reject impossible combinations. Try several configurations through the public function, varying one parameter at a time. Record what required manual work, and wait for a host machine to justify more controls. Judge the result by how it serves a finished sprite.
-
-## Lessons from gear pairs
-
-Test a typical configuration and the extremes of a reusable builder in grayscale before texturing or animation. Compare the close-up and the game-size sprite. For the gear pairs, the 10:1 example exposed inconsistent face widths and oversized hubs that looked plausible near 1:1.
-
-Before choosing a gear ratio, check how many frames the host allocates per turn of the fastest shaft. Watch the teeth and spokes at game size and speed, including the wrap. A closed loop can still appear to jump or reverse. See [frame budgets](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget).
-
-## Lessons from material review
-
-Before assigning finishes, follow the [texture library README](textures/README.md) and check each finish in the [catalog](textures/catalog.csv). Current review decisions take precedence over older examples in the [finish guide](docs/TEXTURE_STRATEGY.md). Keep color contrast restrained and let relief and roughness describe the surface. Finer grain can suggest a larger casting. Avoid orange camouflage, uniform corrosion and periodic wavy streaks. Compare finishes on real assemblies in the same light, camera and motion, then check sprite size. Keep grain attached to rigid parts and use rest coordinates on deforming wire.
-
 ## Creative and technical autonomy
 
 You are both a 3D artist and a developer of Spritemill. This is an evolving workshop, not a fixed menu of shapes. The brief sets the job, era, materials, footprint and review milestones. You choose how to get there. Carry this freedom into every delegated brief.
@@ -37,21 +21,6 @@ You are both a 3D artist and a developer of Spritemill. This is an evolving work
 - Invent geometry generators, components, shaders, surface treatments and rendering techniques. If the tool limits the design, improve the tool rather than simplifying the design to fit it.
 - Study real machinery, manufacturing methods, Blender tutorials and rendering references. You can download lightweight, permissively licensed textures and resources. Prefer CC0; verify reuse and redistribution rights and record the author, URL, license and attribution with the asset. Reference images are not automatically reusable textures.
 - Experiment locally, preserve working designs and keep builds reproducible. Solve the art problem first; extract reusable tools when useful. Avoid unnecessary architecture. Ask before heavy dependencies, large downloads, accounts, paid services or changes outside the agreed scope.
-
-## Lessons from the Auger
-
-- **Give the agent a hard problem and room to solve it.** The user preferred the results from a more capable model for work that combined art direction, mechanical reasoning and Blender programming. When delegating, preserve the design constraints and review gates, but let the builder choose the construction. Ask for three different ways to do the job, not three cosmetic variations.
-- **Make the mechanism legible.** Trace power from its source through the drive to the working end. The Auger's exposed screw, crank and moving linkage were worth more than decorative detail. Give rotating parts real axes, support the shafts, and leave clearance through the entire stroke. Check the motion at game size.
-- **Build from parts, not pasted sprites.** Check [Doodad Workshop](doodads/README.md), `ironwork.py` and `materials.py` before reinventing something. A component is one reusable part; a doodad is a connected mechanism. Define parts in their own coordinates, expose named sockets and render the assembly in the host machine's light. Previews are for discovery, not for compositing onto the machine.
-- **Test the surface and the construction separately.** Try finishes on a broad plate, a vertical face and a curved part at sprite scale. If a wide surface still looks stretched, ask where a real builder would put a joint or a replaceable wear face before adding more noise.
-- **Protect the approved reference.** Keep the chosen blockout and idle sprite reproducible. Pose moving parts from an absolute cycle phase, use one crop per layer across the loop and check the wrap. Headless checks prove behavior, not visual quality. Review the sprite in game before declaring it finished.
-
-## Lessons from the Geneva drive
-
-- **Keep stills first, then animate the chosen construction.** Three different Geneva studies, a still review, and motion only on the station table let the user pick a silhouette before paying for a loop. Once the parts and the Geneva pose were real, animation was the same assembly moving through a cycle, so later notes stayed cheap to apply.
-- **Name the parts when you show the work.** The user had to invent labels such as driving gear, driven gear and hubcap, while the builder was using locking disc, index plate and station table. After a doodad or building preview, give a short parts list: the name you will use, and one line for what it is. The next review can tell this helped if the notes use those names, or if the user says the list was enough.
-- **A still is not proof that a mechanism is assembled.** The station-table pin looked seated in the bite, and the missing crank arm only became obvious once the driver turned. Before treating a mechanism still as finished, check one engaged pose and one dwell pose, and look for a real connection from the drive to the pin. Use a second camera when the workshop view hides that joint.
-- **Original Geneva review.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
 
 ## Untextured models first
 
@@ -87,31 +56,6 @@ Prefer scripted hard-surface models for machines. Do not use an AI mesh generato
 - Do not pack a mip strip on the right.
 - Do not copy a Wube PNG into this repo or into a mod to recolor it.
 - Judge the picture in-game at normal zoom. A gallery render is not the test.
-
-## What the game has already taught us
-
-When the user looks at a sprite in Factorio and says what is off, write that down here. Do not leave it as a one-time tweak.
-
-- Do not leave a fuzzy shadow. Stock shadows are a hard, nearly opaque shape. A soft gray blur reads as wrong next to a chest or a furnace.
-- Shadows fall straight to the right, the way stock chests and furnaces do.
-- Do not let the player walk onto the building. The solid body stops where the character stops. Match the walk line of the official entity with the same footprint. A thin lip may hang past that line. A full-width floor must not.
-- Early buildings look simple. Later buildings look more finished, and they show the materials they are made from. Do not give a stone furnace the finish of an electric one.
-- A plain shape with a speckle pattern is not a building. Put in the effort the design needs: the stage of the game, the materials in the recipe, and the parts that show what the machine does.
-- Do not build the next machine out of a few flat boxes with one flat color. The cobble furnace was rejected for that: it was the crate's shape again. A stone furnace needs its own silhouette, a taper or a curve, separate stones, a deep mouth, and color that changes across each stone.
-- Do not leave a filler body showing through the masonry. The kiln, cairn, and arch were rejected for a gray cone visible in the gaps. Bricks or rocks are the body. A gap shows another brick, or mortar, or shadow.
-- The top of a furnace is a chimney: a shaft with an opening. Do not cap it with a ring of spheres. That read as a flower on the kiln, the cairn, and the arch.
-- Cairn and arch are discarded. Do not keep iterating a pile of small random pebbles. The arch over the arch furnace's mouth was fine. The pebbles were too small, too random, and the gray body showed through.
-- Dome is the shape to keep: cone, stone texture, recessed mouth, chimney. Do not break that cone up with a scatter of small round pebbles. Added pieces are larger, and they are placed on purpose.
-- Hearth stays a taper with a chimney and color that changes up the body. Do not build it from stacked toroids. That read as coiled clay. Courses are separate bricks that follow the curve, closer to cut blocks than to a snake.
-- The steel-furnace blockouts were rejected as flat stacks of rectangles. A building needs varied 3D forms: round stacks, pipes or ducts, plates, a recessed mouth, and a silhouette that is not a box. Detail on a boring mass does not fix the mass. The stock steel furnace is interesting because those forms are already different from each other.
-- The drum furnace is the steel direction to keep. The surfaces are the bottleneck. Do not reuse one noise shader with a new tint and call that a new material. Brick, steel, rust, soot, and pipe metal have to read as different surfaces.
-- A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
-- Steel plate should read as steel, not as a gray brick wall. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface. Do not fake plate seams with Blender Brick Texture. That repeating mortar grid reads as a cheap built-in effect.
-- Use tile-scale coordinates for procedural textures. World position works for fixed masonry, but a moving part slides through that pattern. Bind grain, wear and bump to the mesh's **Object** coordinates for moving parts. Avoid **Generated** coordinates: they stretch with the bounding box. Keep lighting, reflections and cast shadows independent of the grain.
-- Review a moving surface close up as well as at game size. Track a mark on a sliding rod and another on a rotating rim through the loop. The first Scotch yoke had correct motion but the scratches stayed still; a linkage check alone will miss that.
-- Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
-- Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The isolated spring retains satin iron. The revised piston uses honed wire. Reserve the bright burnished finish for sliding shafts such as the inline ram. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
-- The Auger's shape and iron finishes worked in game, but the wide chute read as one stretched texture. On exposed working surfaces, break up the span with functional parts: a narrow channel, folded sides, a replaceable plate or a joint where the wear changes. Keep the ore path clear.
 
 ## How to design a building
 
@@ -185,23 +129,41 @@ Include this section in each new brief. Keep the findings in the brief itself an
 
 Name the surfaces the building will need, but do not make swatches or apply finishes yet. The first models are untextured. Texture work starts after the user accepts the gray construction.
 
-### 2. Blockouts
+### 2. Grayscale silhouettes
 
 The mockup is a cheap untextured blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. Use one gray clay material. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main masses. It does not need fine stonework or any surface finish. It does need varied forms. A stack of rectangles is not a blockout.
 
 Make three blockouts, each a different silhouette or construction. Render them one at a time as standalone gray images. Show them beside the stock machine of the same footprint. The user picks one, or says what to change. Do not make a set of nine. Do not use a painted 2D image as the thing the user approves. A painting will not keep the game camera, and the 3D step would have to reinterpret it. Do not apply textures to these first models.
 
+### 3. Refined grayscale construction
+
+Develop the selected direction. Check how the mechanism is supported, the tool meets the work and the foundation sits at the walk line. Show the selected construction in clay for review.
+
 When you show a doodad or building for review, include a short parts list. Name each visible piece the user might mention, and say in one line where it sits and what it does. Use those names in later notes. Update the list if a revision adds, removes, or renames a part.
 
-### 3. Static model
+### 4. In-game grayscale review for buildings
+
+After the construction direction is selected and before material or animation work, place the clay building next to representative vanilla entities in Factorio. Check footprint, front edge, walk line, neighboring tiles, scale and the details visible at normal zoom and close up. If size is uncertain, compare footprints using the same model where practical. Confirm placement and size with the user. Standalone doodads skip this game check.
+
+### 5. Materials and textured still
 
 After the gray construction is accepted, look in the material library. If a needed surface is missing, or if a new surface would make the building read better, make that material and render it on the swatch sheet before finishing the sprite. Do not wait to be asked. Do not finish a model on a recolor of the old noise shader when the building needs a real surface. The user can reject a swatch the same way they reject a blockout.
 
 Build the chosen blockout into one finished static sprite: color, shadow, and placement next to the stock machine. If two blockouts were close, finish those two and let the user pick again. Fine-tune the winner. Keep any part that will later move, such as the fire or a glow, as its own piece. Do not animate in this step. The user accepts the static sprite before the work moves on.
 
-### 4. Animation
+### 6. Animation
 
 Animate only after the static sprite is accepted. Animate the pieces that were kept separate. Do not rebuild the building in order to animate it.
+
+Follow the drive through connected gears, shafts, rollers and fasteners. Compare poses to verify attached hardware turns with its shaft and the housing stays fixed. Check surface coordinates as well as geometry. Use object space for rigid parts and rest coordinates for deforming ones where appropriate. Inspect both normal and close views. Report actual mechanical faults separately from judgments about visibility. Wear, subtle machining marks and reflected light can carry rotation without exaggerated stripes.
+
+### 7. Final in-game playtest for buildings
+
+Compare idle and working states in Factorio with the approved footprint. Check placement, shadows, neighboring entities and playback through the loop. Record unresolved issues and obtain the user's decision on the milestone.
+
+### 8. Archive and retrospective
+
+Follow the saving and handoff steps below.
 
 ## Saving a final doodad or building
 
@@ -238,3 +200,77 @@ Close by summarizing what to keep, what to change and what remains open. Let the
 - Do not use Blender's built-in Brick Texture. It looks cheap. That ban covers fired brick, steel plate, panel seams, and any other surface. Masonry still has to read as brick or stone; the default Brick node is not the way to do it.
 - Do not use Checker Texture except for a specific debug or mapping check.
 - Do not fake panel seams with Brick Texture. A repeating joint grid on steel looks like a built-in Blender effect.
+
+## Lessons learned
+
+### Lessons from the slider crank
+
+Trace power from the axle to the tool. Inspect the supports, fasteners and joints from another angle when a link hides them. Check both ends of travel, intermediate clearances and loop closure. A visually convincing pose can hide an unsupported pin.
+
+For a reusable mechanism, expose dimensions a machine builder would choose. Derive dependent dimensions and reject impossible combinations. Try several configurations through the public function, varying one parameter at a time. Record what required manual work, and wait for a host machine to justify more controls. Judge the result by how it serves a finished sprite.
+
+### Lessons from gear pairs
+
+Test a typical configuration and the extremes of a reusable builder in grayscale before texturing or animation. Compare the close-up and the game-size sprite. For the gear pairs, the 10:1 example exposed inconsistent face widths and oversized hubs that looked plausible near 1:1.
+
+Before choosing a gear ratio, check how many frames the host allocates per turn of the fastest shaft. Watch the teeth and spokes at game size and speed, including the wrap. A closed loop can still appear to jump or reverse. See [frame budgets](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget).
+
+### Lessons from material review
+
+Before assigning finishes, follow the [texture library README](textures/README.md) and check each finish in the [catalog](textures/catalog.csv). Current review decisions take precedence over older examples in the [finish guide](docs/TEXTURE_STRATEGY.md). Keep color contrast restrained and let relief and roughness describe the surface. Finer grain can suggest a larger casting. Avoid orange camouflage, uniform corrosion and periodic wavy streaks. Compare finishes on real assemblies in the same light, camera and motion, then check sprite size. Keep grain attached to rigid parts and use rest coordinates on deforming wire.
+
+### Lessons from the Auger
+
+- **Give the agent a hard problem and room to solve it.** The user preferred the results from a more capable model for work that combined art direction, mechanical reasoning and Blender programming. When delegating, preserve the design constraints and review gates, but let the builder choose the construction. Ask for three different ways to do the job, not three cosmetic variations.
+- **Make the mechanism legible.** Trace power from its source through the drive to the working end. The Auger's exposed screw, crank and moving linkage were worth more than decorative detail. Give rotating parts real axes, support the shafts, and leave clearance through the entire stroke. Check the motion at game size.
+- **Build from parts, not pasted sprites.** Check [Doodad Workshop](doodads/README.md), `ironwork.py` and `materials.py` before reinventing something. A component is one reusable part; a doodad is a connected mechanism. Define parts in their own coordinates, expose named sockets and render the assembly in the host machine's light. Previews are for discovery, not for compositing onto the machine.
+- **Test the surface and the construction separately.** Try finishes on a broad plate, a vertical face and a curved part at sprite scale. If a wide surface still looks stretched, ask where a real builder would put a joint or a replaceable wear face before adding more noise.
+- **Protect the approved reference.** Keep the chosen blockout and idle sprite reproducible. Pose moving parts from an absolute cycle phase, use one crop per layer across the loop and check the wrap. Headless checks prove behavior, not visual quality. Review the sprite in game before declaring it finished.
+
+### Lessons from the Geneva drive
+
+- **Keep stills first, then animate the chosen construction.** Three different Geneva studies, a still review, and motion only on the station table let the user pick a silhouette before paying for a loop. Once the parts and the Geneva pose were real, animation was the same assembly moving through a cycle, so later notes stayed cheap to apply.
+- **Name the parts when you show the work.** The user had to invent labels such as driving gear, driven gear and hubcap, while the builder was using locking disc, index plate and station table. After a doodad or building preview, give a short parts list: the name you will use, and one line for what it is. The next review can tell this helped if the notes use those names, or if the user says the list was enough.
+- **A still is not proof that a mechanism is assembled.** The station-table pin looked seated in the bite, and the missing crank arm only became obvious once the driver turned. Before treating a mechanism still as finished, check one engaged pose and one dwell pose, and look for a real connection from the drive to the pin. Use a second camera when the workshop view hides that joint.
+- **Original Geneva review.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
+
+### What the game has already taught us
+
+When the user looks at a sprite in Factorio and says what is off, write that down here. Do not leave it as a one-time tweak.
+
+- Do not leave a fuzzy shadow. Stock shadows are a hard, nearly opaque shape. A soft gray blur reads as wrong next to a chest or a furnace.
+- Shadows fall straight to the right, the way stock chests and furnaces do.
+- Do not let the player walk onto the building. The solid body stops where the character stops. Match the walk line of the official entity with the same footprint. A thin lip may hang past that line. A full-width floor must not.
+- Early buildings look simple. Later buildings look more finished, and they show the materials they are made from. Do not give a stone furnace the finish of an electric one.
+- A plain shape with a speckle pattern is not a building. Put in the effort the design needs: the stage of the game, the materials in the recipe, and the parts that show what the machine does.
+- Do not build the next machine out of a few flat boxes with one flat color. The cobble furnace was rejected for that: it was the crate's shape again. A stone furnace needs its own silhouette, a taper or a curve, separate stones, a deep mouth, and color that changes across each stone.
+- Do not leave a filler body showing through the masonry. The kiln, cairn, and arch were rejected for a gray cone visible in the gaps. Bricks or rocks are the body. A gap shows another brick, or mortar, or shadow.
+- The top of a furnace is a chimney: a shaft with an opening. Do not cap it with a ring of spheres. That read as a flower on the kiln, the cairn, and the arch.
+- Cairn and arch are discarded. Do not keep iterating a pile of small random pebbles. The arch over the arch furnace's mouth was fine. The pebbles were too small, too random, and the gray body showed through.
+- Dome is the shape to keep: cone, stone texture, recessed mouth, chimney. Do not break that cone up with a scatter of small round pebbles. Added pieces are larger, and they are placed on purpose.
+- Hearth stays a taper with a chimney and color that changes up the body. Do not build it from stacked toroids. That read as coiled clay. Courses are separate bricks that follow the curve, closer to cut blocks than to a snake.
+- The steel-furnace blockouts were rejected as flat stacks of rectangles. A building needs varied 3D forms: round stacks, pipes or ducts, plates, a recessed mouth, and a silhouette that is not a box. Detail on a boring mass does not fix the mass. The stock steel furnace is interesting because those forms are already different from each other.
+- The drum furnace is the steel direction to keep. The surfaces are the bottleneck. Do not reuse one noise shader with a new tint and call that a new material. Brick, steel, rust, soot, and pipe metal have to read as different surfaces.
+- A texture has to read on the vertical faces, not only on the top. The first brick and plate shaders were projected from above, so the tops looked patterned and the sides stretched into solid streaks. Map the pattern onto every face.
+- Steel plate should read as steel, not as a gray brick wall. Rust is blotchy corrosion. A brown grain that reads as wood is the wrong surface. Do not fake plate seams with Blender Brick Texture. That repeating mortar grid reads as a cheap built-in effect.
+- Use tile-scale coordinates for procedural textures. World position works for fixed masonry, but a moving part slides through that pattern. Bind grain, wear and bump to the mesh's **Object** coordinates for moving parts. Avoid **Generated** coordinates: they stretch with the bounding box. Keep lighting, reflections and cast shadows independent of the grain.
+- Review a moving surface close up as well as at game size. Track a mark on a sliding rod and another on a rotating rim through the loop. The first Scotch yoke had correct motion but the scratches stayed still; a linkage check alone will miss that.
+- Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
+- Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The isolated spring retains satin iron. The revised piston uses honed wire. Reserve the bright burnished finish for sliding shafts such as the inline ram. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
+- The Auger's shape and iron finishes worked in game, but the wide chute read as one stretched texture. On exposed working surfaces, break up the span with functional parts: a narrow channel, folded sides, a replaceable plate or a joint where the wear changes. Keep the ore path clear.
+
+### Building art direction
+
+Design machinery that belongs in Factorio and rewards closer inspection. Make the job apparent at normal zoom and let the player discover smaller details up close.
+
+**Foundation.** Design the support and footprint with the first silhouette. A plain slab with decoration added later makes the machine look mounted on a plaque. Show how the loads reach the ground through cast steps, clipped edges, mounting feet, ribs, bearing seats or recessed mechanisms. Choose features that serve this machine. A rectangular outline can still have an interesting structure.
+
+**Player-facing surfaces.** Check the calibrated game view during grayscale construction. Resolve broad, unfinished faces with changes in depth or purposeful features such as inspection covers, bolt patterns or bearing housings. Preserve quiet areas and smooth working faces where they explain the function. A roller or die can be smooth. Avoid filling every gap.
+
+**Restraint.** Favor believable wear, fine machining and subtle motion. An agent missing a detail in a render is weak evidence about what a player can see. Before enlarging, brightening or increasing contrast, compare normal zoom with close inspection. If readability remains uncertain, show both views and defer to the user's judgment.
+
+#### Short self-review trial for the next three buildings
+
+Before a major review, use the current renders and existing checks for a brief pass over the foundation, player-facing faces, working connections, materials appropriate to this phase and fit to the brief. Fix clear defects in scope. Leave subjective choices for the user. Reuse accepted work and limit changes and verification to the affected parts where practical.
+
+Do not add renders, variants, research or delegation solely for this checklist. At each retrospective, note a defect caught, any corrective revision avoided, unnecessary work and whether the benefit justified the usage. Record uncertainty if the savings are unclear. Track the three results in PROJECT_PLAN.md and then decide with the user whether to retain, revise or drop the trial.

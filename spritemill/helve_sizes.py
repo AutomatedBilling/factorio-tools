@@ -1,0 +1,28 @@
+"""Build the in-game size comparison directly from the V2 Blender passes."""
+from pathlib import Path
+from shutil import copy2
+from PIL import Image
+root=Path(__file__).resolve().parent
+source=root/'.preview'/'one-tile'/'v2'
+dest=root.parents[1]/'mods'/'spritemill-preview'/'graphics'/'entity'/'helve'
+def frame(filename,crop):
+    img=Image.open(source/filename).convert('RGBA').crop(crop)
+    out=img.resize((192,272),Image.Resampling.LANCZOS)
+    x,y,r,b=out.getchannel('A').point(lambda v:255 if v>=128 else 0).getbbox()
+    assert r-x<=128 and 230<=b<=235 and y>0,(x,y,r,b)
+    return out
+still=frame('idle.png',(6,84,486,564))
+sheet=Image.new('RGBA',(1536,1632))
+for i in range(48):
+    im=frame(f'frame-{i:02}.png',(5,67,389,451))
+    sheet.paste(im,(i%8*192,i//8*272))
+# The external preview mod is outside this repository. Keep its adapter here.
+mod=root.parents[1]/'mods'/'spritemill-preview'
+if not (mod/'info.json').is_file():
+    raise FileNotFoundError(f'Expected the installed preview mod at {mod}')
+dest.mkdir(parents=True,exist_ok=True)
+copy2(root/'preview_mod'/'helve-preview.lua',mod/'helve-preview.lua')
+copy2(source/'shadow-64.png',dest/'shadow-64.png')
+still.save(dest/'idle-tall.png')
+sheet.save(dest/'working-tall.png')
+print('48 frames and idle checked',sheet.size)
