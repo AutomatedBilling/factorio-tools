@@ -28,6 +28,29 @@ class Iron:
         shader.inputs["Emission Strength"].default_value = 3.0
 
     @cached_property
+    def honed_wire(self):
+        return materials.honed_wire()
+
+    @cached_property
+    def seam_finishes(self):
+        # Fresh materials keep the clean palette intact for moving parts.
+        cast, rain = materials.sand_cast_iron(), materials.rain_streaked_steel()
+        controls = [materials.seam_layer(mat) for mat in (cast, rain)]
+        return cast, rain, controls
+
+    @cached_property
+    def rain_streaked(self):
+        return materials.rain_streaked_steel()
+
+    @cached_property
+    def honed(self):
+        return materials.honed_steel()
+
+    @cached_property
+    def sand_cast(self):
+        return materials.sand_cast_iron()
+
+    @cached_property
     def burnished(self):
         return materials.burnished_iron()
 
@@ -52,6 +75,11 @@ class Clay:
         shader.inputs["Metallic"].default_value = 0.0
         self.black = clay
         self.iron = clay
+        self.sand_cast = clay
+        self.honed = clay
+        self.honed_wire = clay
+        self.seam_finishes = (clay, clay, ())
+        self.rain_streaked = clay
         self.wear = clay
         self.soot = clay
         self.fire = clay

@@ -1,84 +1,114 @@
-"""Slider-crank pose, refusal and clearance checks. No Blender."""
+"""Linkage checks in tile coordinates, without requiring Blender."""
+from math import cos, hypot, pi, sin, tau
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import Mock, patch
 
-import math
-import unittest
-
-from .examples import EXAMPLES
-from .slider_crank import (
-    LAYOUTS, STUDIES, STILL, check_pose, dead_centers, layout_for, slider_crank,
-    solve_pose, stroke_span,
-)
+from .slider_crank import DESIGNS, STUDIES, Design, GUIDE, RAM, ROD_Y, slider_crank
 
 
-def _walk(part):
-    yield part
-    for joint in part.joints:
-        yield from _walk(joint.child)
+class SliderCrankTests(TestCase):
+    def test_inputs(self):
+        slider_crank(.47, 1.29, stroke=.94, phase=.682)
+        for args in ((.70, 1.29), (.12, 1), (.4, .8), (0, 1), (.4, -1),
+                     (.4, 1.2, .8), (.4, 1.2, -.81), (float("inf"), 2)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                slider_crank(*args, layout="upright")
+        for options in (dict(stroke=.88), dict(form="oval"), dict(layout="tilted")):
+            with self.assertRaises(ValueError):
+                slider_crank(.4, 1.2, **options)
+        for form in ("arm", "disc", "wheel"):
+            slider_crank(.4, 1.2, -.3, layout="bed", form=form)
 
+    def test_exact_dead_centers(self):
+        for d in DESIGNS.values():
+            a, b = d.dead_centers
+            self.assertAlmostEqual(d.wrist(a), d.low)
+            self.assertAlmostEqual(d.wrist(b), d.high)
+            self.assertEqual(abs(a-b-pi) < 1e-10, d.offset == 0)
+            for t in (a, b):
+                self.assertAlmostEqual(sin(d.tilt(t)-t), 0)
+        self.assertGreater(Design(.4, 1.3, .52, layout="bed").travel, .8)
 
-class PoseTests(unittest.TestCase):
-    def test_rod_length_stays_constant_and_slider_stays_on_the_guide(self):
-        for crank, rod, offset in ((0.20, 0.68, 0.0), (0.20, 0.72, 0.28), (0.19, 0.66, 0.0)):
-            for i in range(36):
-                pose = solve_pose(math.tau * i / 36, crank, rod, offset)
-                self.assertAlmostEqual(pose.rod_length, rod)
-                self.assertAlmostEqual(pose.slider[1], offset)
-                dx = pose.slider[0] - pose.pin[0]
-                dy = pose.slider[1] - pose.pin[1]
-                self.assertAlmostEqual(math.hypot(dx, dy), rod)
+    def test_mounted_definitions(self):
+        # Seek in phase, include both endpoints and analytical extrema.
+        # 0.5 degree samples supplement the swept radius and axial bounds.
+        for key, d in DESIGNS.items():
+            fixture = STUDIES[key]
+            base = fixture.joints[0].child
+            axle, track = base.joints
+            throw, = axle.child.joints
+            wrist = track.child.sockets["wrist"]
+            self.assertEqual(wrist.axis, throw.child.sockets["small"].axis)
+            self.assertEqual(wrist.at, (0, ROD_Y, 0))
+            self.assertEqual(axle.child.sockets["throw"].at, (d.r, ROD_Y, 0))
+            self.assertEqual(throw.child.sockets["small"].at, (d.length, 0, 0))
+            phases = [i/720 for i in range(721)]
+            phases.extend(t/tau - d.phase for t in d.dead_centers)
+            for phase in phases:
+                t = axle.motion.angle(phase)
+                u = t + throw.motion.angle(phase)
+                x, z = d.r*cos(t), d.r*sin(t)
+                w = track.motion.displacement(phase)
+                self.assertAlmostEqual(x+d.length*cos(u), w)
+                self.assertAlmostEqual(z+d.length*sin(u), base.sockets["track"].at[2])
+                self.assertGreaterEqual(hypot(w, d.offset), d.r + .32)
+                self.assertGreater(d.guide-GUIDE/2, w+.16)
+                self.assertGreater(w+d.ram, d.guide+GUIDE/2+.50)
+                self.assertGreaterEqual(w, d.low-1e-10)
+                self.assertLessEqual(w, d.high+1e-10)
 
-    def test_inline_stroke_is_twice_the_crank(self):
-        lo, hi = stroke_span(0.20, 0.68, 0.0)
-        self.assertAlmostEqual(hi - lo, 0.40, places=3)
-        inner, outer = dead_centers(0.20, 0.68, 0.0)
-        self.assertAlmostEqual(solve_pose(inner, 0.20, 0.68).slider[0], lo, places=3)
-        self.assertAlmostEqual(solve_pose(outer, 0.20, 0.68).slider[0], hi, places=3)
-
-    def test_offset_stroke_is_uneven(self):
-        inner, outer = dead_centers(0.20, 0.72, 0.28)
-        self.assertGreater(abs(inner - math.pi), 0.05)
-        lo, hi = stroke_span(0.20, 0.72, 0.28)
-        self.assertGreater(hi - lo, 0.40)
-
-
-class RefusalTests(unittest.TestCase):
-    def test_rejects_nonpositive_lengths(self):
-        with self.assertRaisesRegex(ValueError, "positive"):
-            slider_crank(0.0, 0.68)
-        with self.assertRaisesRegex(ValueError, "positive"):
-            slider_crank(0.20, -0.1)
-
-    def test_rejects_crank_longer_than_half_the_rod(self):
-        with self.assertRaisesRegex(ValueError, "half the connecting rod"):
-            slider_crank(0.40, 0.70)
-
-    def test_rejects_unreachable_offset(self):
-        with self.assertRaisesRegex(ValueError, "full crank turn"):
-            layout_for(0.20, 0.68, 0.50, "offset-drive")
-
-    def test_caller_lengths_build(self):
-        part = slider_crank(0.18, 0.64, 0.16, construction="offset-drive")
-        self.assertEqual(part.name, "Offset drive")
-        self.assertEqual({joint.child.name for joint in part.joints}, {"Round crank", "Square slider"})
-
-
-class StudyTests(unittest.TestCase):
-    def test_three_named_constructions(self):
-        self.assertEqual(set(STUDIES), {"inline-drive", "offset-drive", "low-bed"})
-        for name, assembly in STUDIES.items():
-            self.assertIs(EXAMPLES[name], assembly)
-            names = {joint.child.name for joint in assembly.joints}
-            self.assertEqual(names, {"Round crank", "Square slider"})
-            crank = next(joint.child for joint in assembly.joints if joint.child.name == "Round crank")
-            self.assertEqual(crank.joints[0].child.name, "Connecting rod")
-            self.assertIn("foot", assembly.sockets)
-
-    def test_clearance_at_dead_centers_and_two_more_angles(self):
-        for name, layout in LAYOUTS.items():
-            inner, outer = dead_centers(layout.crank, layout.rod, layout.offset)
-            angles = (inner, outer, STILL.angle(0), math.pi / 2, 3 * math.pi / 2)
-            self.assertGreaterEqual(len(angles), 4)
-            for theta in angles:
-                pose = check_pose(layout, theta)
-                self.assertAlmostEqual(pose.rod_length, layout.rod)
-                self.assertAlmostEqual(pose.slider[1], layout.offset)
+    def test_built_eyes_and_bore(self):
+        # Inspect actual primitive arguments. Overlap at both ends joins
+        # shank to eyes without plugging a journal bore.
+        for name, d in DESIGNS.items():
+            work = Mock()
+            base = STUDIES[name].joints[0].child
+            crank, slide = base.joints
+            with patch.dict("sys.modules", ironwork=work):
+                for part in (base, crank.child, slide.child, crank.child.joints[0].child):
+                    part.build(SimpleNamespace(iron=object(), sand_cast=object(), honed=object(),
+                                               wear=object(), black=object(), burnished=object(),
+                                               seam_finishes=(object(), object(), ())))
+            def shapes(kind, label):
+                return [c.args[1:] for c in getattr(work, kind).call_args_list
+                        if c.args[0] == label]
+            (mid, size, *_), = shapes("box", "Square shank")
+            self.assertEqual(size[1], size[2])
+            eyes = shapes("ring", "Rod eye")
+            pins = shapes("cylinder", "Journal")
+            self.assertEqual(len(eyes), 2)
+            self.assertEqual({a[0][0] for a in pins}, {0, d.r})
+            for center, outer, bore, depth, *_ in eyes:
+                end = abs(mid[0] - center[0]) - size[0]/2
+                self.assertLess(end, outer)
+                self.assertGreater(end, bore)
+                for pos, radius, span, *_ in pins:
+                    self.assertLess(radius, bore*.99)
+                    self.assertLess(abs(pos[1]-ROD_Y)+depth/2, span/2)
+            if d.layout == "inline":
+                shoes = shapes("box", "Mounting shoe")
+                anchors = shapes("cylinder", "Anchor")
+                self.assertEqual(len(shoes), 2)
+                self.assertEqual(len(anchors), 8)
+                for (x, y, _), (w, h, _), *_ in shoes:
+                    corners = {(ax > x, ay > y) for (ax, ay, _), r, *_ in anchors
+                               if abs(ax-x)+r < w/2 and abs(ay-y)+r < h/2}
+                    self.assertEqual(len(corners), 4)
+                (mid, radius, depth, _, axis, *_), = shapes("cylinder", "Round ram")
+                self.assertEqual(axis, (1, 0, 0))
+                self.assertLess(mid[0]-depth/2, shapes("cylinder", "Wrist boss")[0][1])
+                self.assertEqual(len(shapes("ring", "Bushing flange")), 2)
+                for label in ("Guide sleeve", "Bushing flange"):
+                    for pos, outer, bore, length, _, guide_axis, *_ in shapes("ring", label):
+                        self.assertEqual(guide_axis, axis)
+                        self.assertEqual(pos[1:], mid[1:])
+                        self.assertAlmostEqual(bore-radius, .01)
+                continue
+            (mid, size, *_), = shapes("box", "Square ram")
+            self.assertEqual(size[1:], (RAM, RAM))
+            self.assertLess(mid[0]-size[0]/2, shapes("cylinder", "Wrist boss")[0][1])
+            for axis, label in ((1, "Keeper"), (2, "Guide cheek")):
+                for pos, dims, *_ in shapes("box", label):
+                    gap = abs(pos[axis] - (0 if axis == 1 else d.offset)) - dims[axis]/2
+                    self.assertAlmostEqual(gap - RAM/2, .01)

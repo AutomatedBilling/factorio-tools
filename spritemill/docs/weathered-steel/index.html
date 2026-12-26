@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weathered steel | Spritemill</title>
+<style>
+*{box-sizing:border-box}body{margin:2vh auto;width:94%;max-width:1550px;background:#17191b;color:#eeeee9;font:15px 'Segoe UI',sans-serif}header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,b{font:600 13px Consolas,monospace;color:#f9b572;letter-spacing:1px}h1{font-size:32px;margin:4px 0 10px}button{font:inherit;background:#272a2c;border:1px solid #494d50;color:inherit;border-radius:6px;padding:9px 15px;cursor:pointer}button[aria-pressed=true],button:hover{background:#efb16d;color:#17191b}main{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;background:#25282a;border-radius:8px;overflow:hidden}figcaption{padding:10px 16px}span,footer{color:#c2c5c5;font-size:14px}img{display:block;width:100%;height:clamp(175px,calc(39vh - 42px),410px);object-fit:cover;object-position:50% 52%;cursor:zoom-in}main.single{grid-template-columns:1fr;max-width:1080px;margin:auto}.single img{height:auto;cursor:zoom-out}footer{margin:12px 0} @media(max-width:850px){main{grid-template-columns:1fr}img{height:auto}header{margin-bottom:10px}}
+</style>
+<header><div><small>SPRITEMILL / MATERIAL STUDY 05</small><h1>Weathered steel</h1></div><div><button id="mixed" aria-pressed="true">Honed fittings</button> <button id="full" aria-pressed="false">Full surface</button></div><nav></nav></header>
+<main></main><footer>Click a render to enlarge it. Use ← and → to compare finishes in place. Press Esc for all four. Switch to Full surface to inspect weathering across all parts.</footer>
+<script>
+const ids=['REF','W1','W2','W3'],labels=['Honed steel','Mill scale','Seam oxidation','Rain streaks'],notes=['Approved S3','Cool, dark rolled steel','Brown patina around joints','Runoff on vertical faces']
+const main=document.querySelector('main'),nav=document.querySelector('nav')
+let active=-1
+function show(i){
+active=i
+main.className=i<0?'':'single'
+Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i+1))
+Array.from(main.children).forEach((f,j)=>f.hidden=i!==-1&&i!==j)
+}
+for(let j=-1;j<4;j++){
+const b=document.createElement('button');b.textContent=j<0?'All four':ids[j];b.onclick=()=>show(j);nav.append(b)
+if(j<0)continue
+const f=document.createElement('figure')
+f.innerHTML='<figcaption><strong><b>'+ids[j]+'</b> &nbsp; '+labels[j]+'</strong><span>'+notes[j]+'</span></figcaption><img alt="'+labels[j]+' finish" src="'+ids[j].toLowerCase()+'.png">'
+f.onclick=()=>show(active===j?-1:j);main.append(f)
+}
+document.onkeydown=e=>{if(e.key==='Escape')show(-1);if(e.key==='ArrowRight')show((active+1)%4);if(e.key==='ArrowLeft')show(active<=0?3:active-1)}
+function mode(m){
+ document.getElementById('mixed').setAttribute('aria-pressed',m)
+ document.getElementById('full').setAttribute('aria-pressed',!m)
+ main.querySelectorAll('img').forEach((img,i)=>img.src=ids[i].toLowerCase()+(i&&m?'-mixed':'')+'.png')
+}
+document.getElementById('mixed').onclick=()=>mode(true)
+document.getElementById('full').onclick=()=>mode(false)
+show(-1);mode(true)
+</script></html>
+
+
+
+
+
+

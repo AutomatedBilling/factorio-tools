@@ -711,6 +711,28 @@ def scoured_iron():
     return mat
 
 
+def rain_streaked_steel():
+    """Approved W3 for upright, stationary steel exposed to weather."""
+    from weathered_steel import weathered
+    return weathered("w3")
+
+
+def honed_steel():
+    """Approved S3 crosshatched steel, sampled in each part's local space."""
+    from machined_steel import steel
+    return steel("s3")
+
+
+def sand_cast_iron(*, grain_scale=115.9000015258789):
+    """Approved warm grey casting. Higher grain scales give finer mould texture."""
+    return cast_iron(
+        sand_contrast=0.13899081945419312, grain_scale=grain_scale,
+        sand_color=(0.09033675491809845, 0.07999999821186066, 0.07999999821186066),
+        sand_metallic=0.6356102228164673, sand_roughness=0.5772174000740051,
+        sand_bump=0.2117275446653366,
+    )
+
+
 BUILDERS = {
     "fired-brick": fired_brick,
     "rough-stone": rough_stone,
@@ -728,6 +750,9 @@ BUILDERS = {
     "scuffed-gunmetal": scuffed_gunmetal,
     "satin-iron": satin_iron,
     "raised-copper": raised_copper,
+    "sand-cast-iron": sand_cast_iron,
+    "honed-steel": honed_steel,
+    "rain-streaked-steel": rain_streaked_steel,
 }
 
 
@@ -753,3 +778,198 @@ def build_swatches():
         bevel = rod.modifiers.new("Turned rim", "BEVEL")
         bevel.width = 0.025
         bevel.segments = 2
+
+
+def cast_iron(finish="sand", *, sand_contrast=1.0, fine_grain=False,
+              sand_response="original", grain_scale=None, sand_color=None,
+              sand_metallic=.46, sand_roughness=.605, sand_bump=.45):
+    """Aged castings in tile units. Use moving_surface for rigid moving parts."""
+    if finish not in ("sand", "oxide", "oil"):
+        raise ValueError(f"Unknown cast iron finish: {finish}")
+    mat, nodes, links, bsdf = _nodes("Cast iron / " + finish)
+    pos = _world_position(nodes)
+
+    def noise(scale, detail):
+        n = nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = 0.66
+        links.new(pos, n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    def op(kind, a, b):
+        return _math(nodes, links, kind, a, b)
+
+    def ramp(source, stops):
+        n = nodes.new("ShaderNodeValToRGB")
+        links.new(source, n.inputs[0])
+        r = n.color_ramp
+        r.elements.remove(r.elements[1])
+        for i, (at, rgb) in enumerate(stops):
+            e = r.elements.new(at) if i else r.elements[0]
+            e.position = at
+            e.color = (*rgb, 1)
+        return n.outputs[0]
+
+    ao = nodes.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = 0.105
+    ao.samples = 8
+    open_face = ao.outputs["AO"]
+    if sand_response not in ("original", "matte", "soft", "rubbed"):
+        raise ValueError(f"Unknown sand response: {sand_response}")
+    scale = grain_scale if grain_scale is not None else (128 if fine_grain else 86)
+    grain = noise(scale if finish == "sand" else 86, 2)
+    bloom = noise(4.8, 4)
+    islands = noise(17, 3)
+    field = op("ADD", op("MULTIPLY", bloom, .68), op("MULTIPLY", islands, .32))
+    if finish == "sand":
+        # Sand mould impressions and sparse pinholes in a grey casting.
+        pits = nodes.new("ShaderNodeTexVoronoi")
+        links.new(pos, pits.inputs["Vector"])
+        pits.inputs["Scale"].default_value = 39
+        holes = op("MAXIMUM", 0, op("SUBTRACT", .23, pits.outputs["Distance"]))
+        height = op("SUBTRACT", grain, op("MULTIPLY", holes, 3))
+        field = op("SUBTRACT", field, op("MULTIPLY", holes, .85))
+        stops = [(.32, (.039,.034,.031)), (.46, (.107,.102,.094)),
+                 (.55, (.19,.20,.207)), (.68, (.28,.294,.31))]
+        rough = op("ADD", sand_roughness - .195, op("MULTIPLY", grain, .39))
+        rough.node.use_clamp = True
+        # Compress the linear RGB ramp around the typical casting colour.
+        # Leave the pit geometry and roughness independent of colour contrast.
+        if sand_contrast != 1 or sand_color is not None:
+            center = (.141, .143, .142)
+            stops = [(at, tuple(c + sand_contrast * (v - m)
+                                for v, m, c in zip(rgb, center, sand_color or center)))
+                     for at, rgb in stops]
+        metal, distance = sand_metallic, (.007 if fine_grain else .006)
+        if sand_response != "original":
+            # Brighter conductor reflectance with less diffuse scattering.
+            metal = .85
+            stops = [(at, tuple(v * 2.15 for v in rgb)) for at, rgb in stops]
+            rough = op("ADD", .30, op("MULTIPLY", grain, .32))
+            if sand_response == "rubbed":
+                # Smooth the peaks while retaining roughness in the pits.
+                rough = op("SUBTRACT", .54, op("MULTIPLY", height, .38))
+    elif finish == "oxide":
+        # Fractured dark skin with ochre undercut edges and recessed oxide.
+        mask = ramp(field, [(.415,(1,)*3), (.47,(0,)*3)])
+        height = op("SUBTRACT", op("MULTIPLY", grain, .54), mask)
+        stops = [(.32,(.065,.026,.013)), (.419,(.29,.114,.038)),
+                 (.45,(.145,.068,.033)), (.47,(.045,.042,.043)),
+                 (.53,(.128,.139,.149)), (.64,(.24,.25,.25))]
+        rough = op("ADD", .45, op("MULTIPLY", mask, .41))
+        metal = op("SUBTRACT", .58, op("MULTIPLY", mask, .54))
+        distance = .005
+    else:
+        # Oil collects at contacts, leaving uneven islands of rubbed metal.
+        field = op("MULTIPLY", field, open_face)
+        film = ramp(field, [(.4,(1,)*3), (.535,(0,)*3)])
+        stops = [(.22,(.012,.009,.007)), (.415,(.048,.038,.026)),
+                 (.475,(.075,.083,.094)), (.56,(.19,.214,.232)), (.65,(.34,.35,.35))]
+        links.new(film, bsdf.inputs["Coat Weight"])
+        bsdf.inputs["Coat Roughness"].default_value = .21
+        rough = op("SUBTRACT", .54, op("MULTIPLY", field, .43))
+        metal, distance = .62, .0025
+        height = op("ADD", islands, op("MULTIPLY", grain, .45))
+
+    color = _multiply_ao(nodes, links, ramp(field, stops), open_face, .75)
+    links.new(color, bsdf.inputs["Base Color"])
+    links.new(rough, bsdf.inputs["Roughness"])
+    if isinstance(metal, float):
+        bsdf.inputs["Metallic"].default_value = metal
+    else:
+        links.new(metal, bsdf.inputs["Metallic"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = sand_bump if finish == "sand" else .45
+    bump.inputs["Distance"].default_value = distance
+    links.new(height, bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    if finish != "sand" or sand_response in ("original", "matte"):
+        _sky_metal(nodes, links, bsdf, .047)
+    else:
+        # Approximate a broad window in the sprite rig without an external HDRI.
+        # Reflect the view about the perturbed surface so grain breaks up the light.
+        geo = nodes.new("ShaderNodeNewGeometry")
+        reflect = nodes.new("ShaderNodeVectorMath")
+        reflect.operation = "REFLECT"
+        links.new(geo.outputs["Incoming"], reflect.inputs[0])
+        links.new(bump.outputs["Normal"], reflect.inputs[1])
+
+        def window(direction, power):
+            dot = nodes.new("ShaderNodeVectorMath")
+            dot.operation = "DOT_PRODUCT"
+            links.new(reflect.outputs[0], dot.inputs[0])
+            # Blender Incoming points from the surface toward the camera.
+            dot.inputs[1].default_value = tuple(-v for v in direction)
+            return op("POWER", op("MAXIMUM", dot.outputs["Value"], 0), power)
+
+        rubbed = sand_response == "rubbed"
+        key = window((-.63, -.54, -.557), 20 if rubbed else 7)
+        fill = window((.495, .715, .49), 12 if rubbed else 5)
+        light = op("ADD", op("MULTIPLY", key, .24 if rubbed else .105),
+                   op("MULTIPLY", fill, .15 if rubbed else .075))
+        strength = op("MULTIPLY", open_face, op("ADD", .013, light))
+        bsdf.inputs["Emission Color"].default_value = (.88, .94, 1, 1)
+        links.new(strength, bsdf.inputs["Emission Strength"])
+    return mat
+
+
+def seam_layer(mat):
+    """W2 contact mask over an existing stationary finish, after its base shading inputs."""
+    n, l = mat.node_tree.nodes, mat.node_tree.links
+    for group in list(n):
+        if group.type == "GROUP":
+            n, l = group.node_tree.nodes, group.node_tree.links
+            break
+    bs = next(x for x in n if x.type == "BSDF_PRINCIPLED")
+    def op(code, a, b):
+        return _math(n, l, code, a, b)
+    def noise(scale):
+        tex = n.new("ShaderNodeTexNoise")
+        tex.inputs["Scale"].default_value = scale
+        tex.inputs["Detail"].default_value = 4
+        l.new(_world_position(n), tex.inputs[0])
+        return tex.outputs[0]
+    ao = n.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 16
+    ao.inputs["Distance"].default_value = .135
+    recess = op("SUBTRACT", 1, ao.outputs["AO"])
+    contact = op("ADD", op("MULTIPLY", recess, 1.55), op("MULTIPLY", noise(6), .49))
+    field = op("ADD", contact, op("MULTIPLY", noise(65), .28))
+    ramp = n.new("ShaderNodeMapRange")
+    ramp.interpolation_type = "SMOOTHSTEP"
+    l.new(field, ramp.inputs[0])
+    ramp.inputs[1].default_value = .28
+    ramp.inputs[2].default_value = .86
+    strength = n.new("ShaderNodeValue")
+    strength.outputs[0].default_value = 1.0
+    strength.label = "Seam oxidation"
+    mask = op("MULTIPLY", ramp.outputs[0], strength.outputs[0])
+    color = bs.inputs["Base Color"]
+    mix = n.new("ShaderNodeMixRGB")
+    l.new(mask, mix.inputs[0])
+    l.new(color.links[0].from_socket, mix.inputs[1])
+    mix.inputs[2].default_value = (.094,.042,.021,1)
+    l.new(mix.outputs[0], color)
+    for name, code, amount in (("Metallic","SUBTRACT",.44), ("Roughness","ADD",.22)):
+        socket = bs.inputs[name]
+        base = socket.links[0].from_socket if socket.is_linked else socket.default_value
+        l.new(op(code,base,op("MULTIPLY",mask,amount)),socket)
+    return strength.outputs[0], ramp.inputs[1], ramp.inputs[2]
+
+
+def honed_wire():
+    """Feed deforming spring coordinates into S3 without changing the rigid shader."""
+    mat = honed_steel()
+    mat.name = "Honed spring wire"
+    group = next(n for n in mat.node_tree.nodes if n.type == "GROUP")
+    tree = group.node_tree
+    tree.interface.new_socket(name="Wire rest", in_out="INPUT", socket_type="NodeSocketVector")
+    inputs = next(n for n in tree.nodes if n.type == "GROUP_INPUT")
+    coords = next(n for n in tree.nodes if n.type == "TEX_COORD")
+    for wire in list(coords.outputs["Object"].links):
+        tree.links.new(inputs.outputs["Wire rest"], wire.to_socket)
+    attr = mat.node_tree.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "wire_rest"
+    mat.node_tree.links.new(attr.outputs["Vector"], group.inputs["Wire rest"])
+    return mat

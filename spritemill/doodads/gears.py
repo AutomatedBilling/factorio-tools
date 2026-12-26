@@ -102,7 +102,7 @@ def rotate_from_z(axis, point):
     sine = (1.0 - cosine * cosine) ** 0.5
     kx, ky, kz = hinge
     px, py, pz = point
-    # Rodrigues, angle = acos(cosine), with k ⨯ p and k·p.
+    # Rodrigues, angle = acos(cosine), with k â¨¯ p and kÂ·p.
     cx, cy, cz = _cross(hinge, point)
     kd = _dot(hinge, point)
     return (
@@ -335,17 +335,36 @@ def corner_pair(drive=CORNER_STILL):
     return _corner_assembly(pair, drive)
 
 
+def _hone_flanks(obj, finish, *, rack=False):
+    """Select tooth sides by local orientation, preserving the cast faces and bevels."""
+    slot = len(obj.data.materials)
+    obj.data.materials.append(finish)
+    for face in obj.data.polygons:
+        nx, ny, nz = face.normal
+        if abs(nz) > .8:
+            continue
+        x, y, _ = face.center
+        if rack:
+            flank = y > -.08 and abs(nx) > .8
+        else:
+            # The flank normal runs across the radius. Lands face radially out.
+            flank = abs(x * ny - y * nx) > .65 * hypot(x, y)
+        if flank:
+            face.material_index = slot
+
+
 def _spur_wheel(name, radius, teeth, module, axis=FRONT):
     def build(p):
         from ironwork import cylinder, extrude, pin, ring
 
         axle = axis
-        extrude("Gear rim", (0, 0, 0), spur_outline(teeth, radius, module),
-                0.092, p.iron, 0.007, p.wear, axle)
+        rim = extrude("Gear rim", (0, 0, 0), spur_outline(teeth, radius, module),
+                0.092, p.sand_cast, 0.007, p.wear, axle)
+        _hone_flanks(rim, p.honed)
         ring("Web", (0, 0, 0), root_radius(radius, module) - 0.006,
-             hub_radius(radius, module) + 0.01, 0.058, p.black, axle, 0.004, p.iron)
-        cylinder("Hub", (0, 0, 0), hub_radius(radius, module), 0.14, p.black, axle, edge=p.iron)
-        cylinder("Shaft", (0, 0, 0), shaft_radius(radius), 0.46, p.wear, axle, 16, 0.004)
+             hub_radius(radius, module) + 0.01, 0.058, p.black, axle, 0.004, p.sand_cast)
+        cylinder("Hub", (0, 0, 0), hub_radius(radius, module), 0.14, p.black, axle, edge=p.sand_cast)
+        cylinder("Shaft", (0, 0, 0), shaft_radius(radius), 0.46, p.honed, axle, 16, 0.004)
         pin(p, (0, -0.10, 0) if axle == FRONT else (0, 0, 0.10), 0.062, axle)
 
     return Part(name, build, {
@@ -356,24 +375,25 @@ def _spur_wheel(name, radius, teeth, module, axis=FRONT):
 
 def _coplanar_stand(pair):
     def build(p):
+        cast, rain, _ = p.seam_finishes
         from ironwork import FRONT as AXLE, UP as VERT, bar, box, cylinder, extrude, pin, ring
 
         span = pair.centers + pair.outer_a + pair.outer_b + 0.42
         bed = FLAT_Z - max(pair.outer_a, pair.outer_b) - 0.16
-        box("Bed", (0.0, 0.08, bed), (span, 0.78, 0.11), p.black, 0.028, p.iron)
-        box("Front lip", (0.0, -0.30, bed + 0.025), (span - 0.06, 0.055, 0.05), p.iron)
+        box("Bed", (0.0, 0.08, bed), (span, 0.78, 0.11), rain, 0.028, p.sand_cast)
+        box("Front lip", (0.0, -0.30, bed + 0.025), (span - 0.06, 0.055, 0.05), p.sand_cast)
         for x, radius in ((-pair.centers / 2, pair.radius_a), (pair.centers / 2, pair.radius_b)):
             extrude("Pedestal", (x, 0.24, FLAT_Z),
                     [(-0.20, bed - FLAT_Z + 0.04), (0.20, bed - FLAT_Z + 0.04),
                      (0.11, 0.04), (0, 0.13), (-0.11, 0.04)],
-                    0.18, p.black, 0.018, p.iron)
-            cylinder("Journal", (x, 0.16, FLAT_Z), 0.11, 0.22, p.iron, AXLE, edge=p.wear)
-            box("Foot", (x, 0.16, bed + 0.08), (0.38, 0.40, 0.09), p.iron, 0.014, p.black)
+                    0.18, rain, 0.018, p.sand_cast)
+            cylinder("Journal", (x, 0.16, FLAT_Z), 0.11, 0.22, cast, AXLE, edge=p.wear)
+            box("Foot", (x, 0.16, bed + 0.08), (0.38, 0.40, 0.09), cast, 0.014, p.black)
             for dx in (-0.12, 0.12):
                 pin(p, (x + dx, 0.02, bed + 0.14), 0.044, VERT)
-            ring("Collar", (x, -0.08, FLAT_Z), 0.095, 0.048, 0.045, p.black, AXLE, edge=p.wear)
+            ring("Collar", (x, -0.08, FLAT_Z), 0.095, 0.048, 0.045, cast, AXLE, edge=p.wear)
         bar("Stay", (-pair.centers / 2, 0.26, bed + 0.12), (pair.centers / 2, 0.26, bed + 0.12),
-            0.07, 0.07, p.iron)
+            0.07, 0.07, rain)
 
     return build
 
@@ -397,6 +417,7 @@ def _coplanar_assembly(pair, drive):
 
 def _corner_stand(pair):
     def build(p):
+        cast, rain, _ = p.seam_finishes
         from ironwork import UP as VERT, box, cylinder, pin, ring
 
         apex = _corner_apex(pair)
@@ -404,28 +425,28 @@ def _corner_stand(pair):
         b_at = _corner_driven_at(pair)
         bed = apex[2] - pair.outer_b - 0.46
         box("Bed", (0.06, -0.04, bed),
-            (pair.outer_a * 2 + 0.95, pair.outer_b * 2 + 1.15, 0.11), p.black, 0.028, p.iron)
+            (pair.outer_a * 2 + 0.95, pair.outer_b * 2 + 1.15, 0.11), rain, 0.028, p.sand_cast)
         box("Front lip", (0.06, -pair.outer_a - 0.42, bed + 0.025),
-            (pair.outer_a * 2 + 0.88, 0.055, 0.048), p.iron)
+            (pair.outer_a * 2 + 0.88, 0.055, 0.048), p.sand_cast)
         # Upright shaft: bearing above the horizontal bevel, clear of the rim.
         rise = a_at[2] + 0.5 * bevel_face(pair.radius_a, pair.radius_b, pair.module) + 0.16
-        cylinder("Upright journal", (a_at[0], a_at[1], rise), 0.10, 0.16, p.iron, VERT, edge=p.wear)
-        ring("Upright collar", (a_at[0], a_at[1], rise - 0.10), 0.09, 0.046, 0.04, p.black, VERT, edge=p.wear)
+        cylinder("Upright journal", (a_at[0], a_at[1], rise), 0.10, 0.16, cast, VERT, edge=p.wear)
+        ring("Upright collar", (a_at[0], a_at[1], rise - 0.10), 0.09, 0.046, 0.04, cast, VERT, edge=p.wear)
         post = (a_at[0] - pair.outer_a - 0.18, a_at[1] + 0.10, (rise + bed + 0.10) / 2)
-        box("Rear post", post, (0.14, 0.14, rise - bed - 0.10), p.iron, 0.012, p.black)
-        box("Post foot", (post[0], post[1], bed + 0.10), (0.32, 0.32, 0.08), p.black, 0.012, p.iron)
+        box("Rear post", post, (0.14, 0.14, rise - bed - 0.10), rain, 0.012, p.black)
+        box("Post foot", (post[0], post[1], bed + 0.10), (0.32, 0.32, 0.08), cast, 0.012, p.sand_cast)
         pin(p, (post[0], post[1], bed + 0.16), 0.042, VERT)
         box("Yoke", ((a_at[0] + post[0]) / 2, a_at[1] + 0.04, rise),
-            (abs(a_at[0] - post[0]) + 0.08, 0.12, 0.08), p.black, 0.01, p.iron)
+            (abs(a_at[0] - post[0]) + 0.08, 0.12, 0.08), rain, 0.01, p.sand_cast)
         # Cross shaft: bearing past the heel, along the driven axis, outside the rim.
         heel = 0.5 * bevel_face(pair.radius_b, pair.radius_a, pair.module) + 0.16
         journal = _add(b_at, _mul(CORNER_DRIVEN_AXIS, heel))
-        cylinder("Cross journal", journal, 0.10, 0.16, p.iron, CORNER_DRIVEN_AXIS, edge=p.wear)
+        cylinder("Cross journal", journal, 0.10, 0.16, cast, CORNER_DRIVEN_AXIS, edge=p.wear)
         collar = _add(b_at, _mul(CORNER_DRIVEN_AXIS, heel - 0.10))
-        ring("Cross collar", collar, 0.09, 0.046, 0.04, p.black, CORNER_DRIVEN_AXIS, edge=p.wear)
+        ring("Cross collar", collar, 0.09, 0.046, 0.04, cast, CORNER_DRIVEN_AXIS, edge=p.wear)
         post_b = (journal[0], journal[1], (journal[2] + bed + 0.10) / 2)
-        box("Cross post", post_b, (0.14, 0.14, max(0.18, journal[2] - bed - 0.10)), p.iron, 0.012, p.black)
-        box("Cross foot", (journal[0], journal[1], bed + 0.10), (0.32, 0.32, 0.08), p.black, 0.012, p.iron)
+        box("Cross post", post_b, (0.14, 0.14, max(0.18, journal[2] - bed - 0.10)), rain, 0.012, p.black)
+        box("Cross foot", (journal[0], journal[1], bed + 0.10), (0.32, 0.32, 0.08), cast, 0.012, p.sand_cast)
         pin(p, (journal[0] + 0.10, journal[1], bed + 0.16), 0.042, VERT)
 
     return build
@@ -486,8 +507,8 @@ def _phased_bevel(name, radius, other, teeth, module, axis, phase):
         hub_at = _mul(axis, heel + 0.04)
         shaft_at = _mul(axis, 0.10)
         pin_at = _mul(axis, heel + 0.12)
-        cylinder("Hub", hub_at, hub_radius(radius, module), 0.12, p.black, axis, edge=p.iron)
-        cylinder("Shaft", shaft_at, shaft_radius(radius), 0.52, p.wear, axis, 16, 0.004)
+        cylinder("Hub", hub_at, hub_radius(radius, module), 0.12, p.black, axis, edge=p.sand_cast)
+        cylinder("Shaft", shaft_at, shaft_radius(radius), 0.52, p.honed, axis, 16, 0.004)
         pin(p, pin_at, 0.058, axis)
 
     apex_local = _mul(axis, -other)
@@ -544,17 +565,18 @@ def bevel_blank_phased(p, teeth, radius, other, module, face, gamma, axis, phase
     heel = (len(rings) - 1) * n
     faces.append(tuple(range(heel, heel + n)))
     faces.append(tuple(reversed(range(n))))
-    # Axis UP keeps local Z; FRONT rotates local Z onto −Y.
-    mesh("Bevel rim", verts, faces, p.iron, (0, 0, 0), 0.005, p.wear, axis)
+    # Axis UP keeps local Z; FRONT rotates local Z onto âˆ’Y.
+    rim = mesh("Bevel rim", verts, faces, p.sand_cast, (0, 0, 0), 0.005, p.wear, axis)
+    _hone_flanks(rim, p.honed)
 
     from ironwork import cylinder, ring as iron_ring
     heel_r = pitch_at(z_heel)
     web_at = _mul(axis, z_heel - 0.012)
     collar_at = _mul(axis, z_heel + 0.01)
     cylinder("Bevel web", web_at, max(root_radius(heel_r, module) - 0.01, 0.08),
-             0.028, p.black, axis, 28, 0.004, p.iron)
+             0.028, p.black, axis, 28, 0.004, p.sand_cast)
     iron_ring("Heel collar", collar_at, hub_radius(radius, module) + 0.03,
-              hub_radius(radius, module) - 0.01, 0.03, p.iron, axis, edge=p.wear)
+              hub_radius(radius, module) - 0.01, 0.03, p.sand_cast, axis, edge=p.wear)
     # Back cone makes the pitch cone read even when the teeth are foreshortened.
     toe_r = max(pitch_at(z_toe) - 0.4 * module, 0.06)
     cone_bevel(p, axis, z_toe, z_heel, toe_r, max(root_radius(heel_r, module) - 0.02, toe_r + 0.02))
@@ -576,32 +598,33 @@ def cone_bevel(p, axis, z_toe, z_heel, toe_r, heel_r):
         faces.append((i, j, sides + j, sides + i))
     faces.append(tuple(reversed(range(sides))))
     faces.append(tuple(range(sides, sides * 2)))
-    mesh("Pitch cone", verts, faces, p.black, (0, 0, 0), 0.004, p.iron, axis)
+    mesh("Pitch cone", verts, faces, p.black, (0, 0, 0), 0.004, p.sand_cast, axis)
 
 
 def _rack_stand(radius, module, count):
     def build(p):
+        cast, rain, _ = p.seam_finishes
         from ironwork import FRONT as AXLE, RIGHT as SLIDE, UP as VERT, box, cylinder, pin, ring
 
         pitch = pi * module
         length = count * pitch + 0.28
         pinion_z = 0.28
-        box("Bed", (0.0, 0.06, pinion_z - radius - 0.38), (length + 0.55, 0.72, 0.11), p.black, 0.028, p.iron)
-        box("Front lip", (0.0, -0.28, pinion_z - radius - 0.355), (length + 0.48, 0.055, 0.048), p.iron)
+        box("Bed", (0.0, 0.06, pinion_z - radius - 0.38), (length + 0.55, 0.72, 0.11), rain, 0.028, p.sand_cast)
+        box("Front lip", (0.0, -0.28, pinion_z - radius - 0.355), (length + 0.48, 0.055, 0.048), p.sand_cast)
         from ironwork import extrude
         extrude("Pedestal", (0.0, 0.24, pinion_z),
                 [(-0.20, -0.56), (0.20, -0.56), (0.11, 0.04), (0, 0.13), (-0.11, 0.04)],
-                0.18, p.black, 0.018, p.iron)
-        cylinder("Journal", (0.0, 0.18, pinion_z), 0.11, 0.22, p.iron, AXLE, edge=p.wear)
-        ring("Collar", (0.0, -0.02, pinion_z), 0.095, 0.048, 0.045, p.black, AXLE, edge=p.wear)
-        box("Foot", (0.0, 0.16, pinion_z - radius - 0.30), (0.38, 0.40, 0.09), p.iron, 0.014, p.black)
+                0.18, rain, 0.018, p.sand_cast)
+        cylinder("Journal", (0.0, 0.18, pinion_z), 0.11, 0.22, cast, AXLE, edge=p.wear)
+        ring("Collar", (0.0, -0.02, pinion_z), 0.095, 0.048, 0.045, cast, AXLE, edge=p.wear)
+        box("Foot", (0.0, 0.16, pinion_z - radius - 0.30), (0.38, 0.40, 0.09), cast, 0.014, p.black)
         for dx in (-0.12, 0.12):
             pin(p, (dx, 0.02, pinion_z - radius - 0.24), 0.044, VERT)
         rail_z = pinion_z - radius - DEDENDUM * module - 0.09
-        box("Rack bed", (0.0, 0.02, rail_z), (length + 0.10, 0.22, 0.06), p.iron, 0.01, p.black)
+        box("Rack bed", (0.0, 0.02, rail_z), (length + 0.10, 0.22, 0.06), p.honed, 0.01, p.black)
         for x in (-length / 2 + 0.06, length / 2 - 0.06):
-            box("Rack guide", (x, 0.02, rail_z + 0.07), (0.08, 0.26, 0.12), p.black, 0.008, p.iron)
-            ring("Guide bush", (x, 0.02, rail_z + 0.07), 0.055, 0.028, 0.10, p.iron, SLIDE, edge=p.wear)
+            box("Rack guide", (x, 0.02, rail_z + 0.07), (0.08, 0.26, 0.12), cast, 0.008, p.sand_cast)
+            ring("Guide bush", (x, 0.02, rail_z + 0.07), 0.055, 0.028, 0.10, p.honed, SLIDE, edge=p.wear)
         del AXLE
 
     return build
@@ -611,13 +634,14 @@ def _rack_pinion(radius, teeth, module):
     def build(p):
         from ironwork import FRONT as AXLE, cylinder, extrude, pin, ring
 
-        # Tooth 0 centered on local −Y so it points down after the FRONT alignment.
-        extrude("Pinion rim", (0, 0, 0), spur_outline(teeth, radius, module, phase=-pi / 2),
-                0.092, p.iron, 0.007, p.wear, AXLE)
+        # Tooth 0 centered on local âˆ’Y so it points down after the FRONT alignment.
+        rim = extrude("Pinion rim", (0, 0, 0), spur_outline(teeth, radius, module, phase=-pi / 2),
+                0.092, p.sand_cast, 0.007, p.wear, AXLE)
+        _hone_flanks(rim, p.honed)
         ring("Web", (0, 0, 0), root_radius(radius, module) - 0.006,
-             hub_radius(radius, module) + 0.01, 0.058, p.black, AXLE, 0.004, p.iron)
-        cylinder("Hub", (0, 0, 0), hub_radius(radius, module), 0.14, p.black, AXLE, edge=p.iron)
-        cylinder("Shaft", (0, 0, 0), shaft_radius(radius), 0.46, p.wear, AXLE, 16, 0.004)
+             hub_radius(radius, module) + 0.01, 0.058, p.black, AXLE, 0.004, p.sand_cast)
+        cylinder("Hub", (0, 0, 0), hub_radius(radius, module), 0.14, p.black, AXLE, edge=p.sand_cast)
+        cylinder("Shaft", (0, 0, 0), shaft_radius(radius), 0.46, p.honed, AXLE, 16, 0.004)
         pin(p, (0, -0.10, 0), 0.062)
 
     return Part("Pinion", build, {
@@ -631,10 +655,11 @@ def _rack_bar(module, count):
         from ironwork import FRONT as AXLE, box, extrude
 
         # FRONT maps outline +Y onto world +Z, so the teeth stand up into the pinion.
-        extrude("Rack", (0, 0, 0), rack_outline(count, module),
-                0.10, p.iron, 0.006, p.wear, AXLE)
+        rim = extrude("Rack", (0, 0, 0), rack_outline(count, module),
+                0.10, p.sand_cast, 0.006, p.wear, AXLE)
+        _hone_flanks(rim, p.honed, rack=True)
         box("Rack sole", (0, 0, -DEDENDUM * module - 0.055),
-            (count * pi * module + 0.16, 0.12, 0.04), p.black, 0.006, p.iron)
+            (count * pi * module + 0.16, 0.12, 0.04), p.black, 0.006, p.sand_cast)
 
     return Part("Rack", build, {
         "slide": Socket("slide", axis=RIGHT),
@@ -696,8 +721,26 @@ def box_clears_rim(center, size, gear_at, outer, axis, slab=0.12):
     return min(radials) >= outer + 0.02
 
 
+@dataclass(frozen=True)
+class _GearCycle:
+    """Unwrapped angle keeps the driven wheel texture continuous across turns."""
+    turns: int
+
+    def angle(self, phase):
+        return tau * self.turns * phase
+
+
+@dataclass(frozen=True)
+class _RackCycle:
+    """Reverse the preview pinion before the short rack runs out of travel."""
+    turns: int = 1  # One out-and-back cycle for the preview renderer.
+
+    def angle(self, phase):
+        return .16 * sin(tau * phase) / RACK_RADIUS
+
+
 STUDIES = {
-    "gear-flat": flat_pair(),
+    "gear-flat": flat_pair(_GearCycle(4)),
     "gear-corner": corner_pair(),
-    "gear-rack": rack_drive(),
+    "gear-rack": rack_drive(drive=_RackCycle()),
 }

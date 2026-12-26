@@ -20,6 +20,8 @@ Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-spr
 
 The [Scotch yoke](examples.py) turns rotation into straight-line travel. A roller rides on the crank's `throw`. The slot lets the roller move vertically while forcing the slider to follow its horizontal position. Both motions reference the same `Spin`; the slider travels twice the crank radius. The standalone previews reuse those exact parts and joints.
 
+The assembled piston uses medium seam oxidation on fixed sand-cast supports and rain-streaked steelwork. Its coil uses honed steel sampled along the wire at rest. The guide and moving linkage stay free of seam oxidation. Run `blender -b --factory-startup -P spring_study.py` from Spritemill to compare strengths.
+
 The [spring piston](piston.py) has a short rotating crank and a longer connecting rod pinned to the plunger. `RodSwing` tips the rod toward the guide while `Lift` places the wrist pin at the rod's upper eye. The upper spring seat stays fixed; the lower pan moves 0.49 tiles. `spring` isolates the approved satin iron coil and motion. These are prescribed poses, not a force simulation.
 
 The accepted [Geneva drive](geneva.py) is the six-slot station table. A pin on the driver enters a slot, indexes the star one station, then the lock holds the table still. The loop uses six driver turns so the table returns to the same station. `geneva-star` and `geneva-ring` are unused studies from the same brief.

@@ -9,6 +9,12 @@ from .piston import AXLE, COIL, CROWN, ROD, SEAT, THROW, Lift, RodSwing
 
 
 class SpringTests(unittest.TestCase):
+    def test_honed_wire_is_scoped_to_the_complete_piston(self):
+        from .piston import piston
+        self.assertEqual(piston().springs[0].finish, "honed_wire")
+        self.assertEqual(piston(spring_only=True).springs[0].finish, "satin")
+
+
     def test_round_wire_and_seated_ends(self):
         for length in (COIL.relaxed, 0.9, COIL.compressed):
             sections = list(COIL.sections(length))

@@ -1,531 +1,278 @@
-"""Round crank, square rod and square slider. Pose is written from the crank angle."""
-
+"""Slider-cranks. The in-line ram is round and the bed ram is square. Local +X is travel, +Z is transverse, -Y faces out.
+Lengths are tiles between axes, angles radians, phase in turns. A mounting
+fixture turns this same mechanism upright or face up. No force simulation.
+"""
 from dataclasses import dataclass
-from math import atan2, cos, hypot, isfinite, sin, sqrt, tau
+from functools import partial
+from math import asin, cos, isfinite, pi, sin, sqrt, tau
 
 from . import Joint, Part, Socket, Spin
 
 FRONT = (0, -1, 0)
-UP = (0, 0, 1)
 RIGHT = (1, 0, 0)
-
-# Mid-stroke still so the three arms and both pins stay obvious.
-STILL = Spin(offset=58 / 360)
-GAP = 0.018
-SAMPLES = 48
-
-
-def _finite(*values):
-    return all(isfinite(value) for value in values)
+ROD_Y = -.195
+EYE = .139
+RAM = .18
+GUIDE = .40
 
 
 @dataclass(frozen=True)
-class Pose:
-    """One crank angle solved as a closed slider-crank, in the mechanism plane."""
+class Design:
+    r: float
+    length: float
+    offset: float = 0
+    form: str = "arm"
+    layout: str = "inline"
+    phase: float = .20
 
-    theta: float
-    pin: tuple[float, float]
-    slider: tuple[float, float]
-    rod_angle: float
+    def __post_init__(self):
+        if not all(map(isfinite, (self.r, self.length, self.offset, self.phase))):
+            raise ValueError("use finite dimensions and phase")
+        if self.r <= 0 or self.length <= 0 or self.r > self.length / 2:
+            raise ValueError("positive crank required, at most half the rod length")
+        if self.form not in ("arm", "disc", "wheel") or self.layout not in (
+                "inline", "upright", "bed"):
+            raise ValueError("unknown crank form or mounting")
+        if abs(self.offset) >= self.length - self.r:
+            raise ValueError("guide offset binds at maximum transverse reach")
+        # Continuous swept bounds, independent of phase. The closest wrist
+        # center to the axle is L-r (internal tangency). Keep the entire
+        # wrist boss outside even the rim. The ram extends only towards +X.
+        if self.r < .35 or self.length - self.r < self.r + .32:
+            raise ValueError("insufficient room for pin bosses and wrist")
+        if self.high + .19 <= self.r + .14:
+            raise ValueError("guide enters crank envelope")
+        if self.layout == "inline" and self.offset:
+            raise ValueError("choose bed or upright for a transverse offset")
 
     @property
-    def rod_length(self):
-        return hypot(self.slider[0] - self.pin[0], self.slider[1] - self.pin[1])
+    def dead_centers(self):
+        return (pi + asin(self.offset / (self.length - self.r)),
+                asin(self.offset / (self.length + self.r)))
+
+    @property
+    def low(self):
+        return sqrt((self.length - self.r)**2 - self.offset**2)
+
+    @property
+    def high(self):
+        return sqrt((self.length + self.r)**2 - self.offset**2)
+
+    @property
+    def travel(self):
+        return self.high - self.low
+
+    @property
+    def guide(self):
+        # Nearest lip always .21 ahead of wrist at full extension.
+        return self.high + .21 + GUIDE / 2
+
+    @property
+    def ram(self):
+        return self.guide + GUIDE / 2 + .51 - self.low
+
+    def tilt(self, angle):
+        return asin((self.offset - self.r * sin(angle)) / self.length)
+
+    def wrist(self, angle):
+        return self.r * cos(angle) + self.length * cos(self.tilt(angle))
 
 
 @dataclass(frozen=True)
-class Box:
-    """Axis-aligned block in stand coordinates: center and full size."""
-
-    name: str
-    center: tuple[float, float, float]
-    size: tuple[float, float, float]
-
-    def inflated(self, gap=GAP):
-        return Box(self.name, self.center, tuple(side + 2 * gap for side in self.size))
-
-
-@dataclass(frozen=True)
-class Layout:
-    """Working sizes for one slider-crank. Plane `xz` faces the camera; `xy` lies on a bed."""
-
-    crank: float
-    rod: float
-    offset: float
-    plane: str
-    construction: str
-    disc_r: float
-    hub_r: float
-    pin_r: float
-    rod_half: float
-    slider_along: float
-    slider_across: float
-    slider_thick: float
-    disc_along: float
-    rod_along: float
-    slider_along_pos: float
-    hub_along: float
-    guide0: float
-    guide1: float
-    rail_inner: float
-    supports: tuple[Box, ...]
-
-    def point(self, along, across, depth):
-        if self.plane == "xz":
-            return (along, depth, across)
-        return (along, across, depth)
-
-
-def solve_pose(theta, crank, rod, offset=0.0):
-    """Crank pin, slider pin and rod angle. Slider stays on the line `across = offset`."""
-    pin = (crank * cos(theta), crank * sin(theta))
-    rise = offset - pin[1]
-    reach = rod * rod - rise * rise
-    if reach <= 1e-12:
-        raise ValueError("connecting rod cannot reach the slider at this crank angle")
-    slider = (pin[0] + sqrt(reach), offset)
-    rod_angle = atan2(slider[1] - pin[1], slider[0] - pin[0])
-    return Pose(theta, pin, slider, rod_angle)
-
-
-def stroke_span(crank, rod, offset=0.0, samples=SAMPLES):
-    xs = [solve_pose(tau * i / samples, crank, rod, offset).slider[0] for i in range(samples)]
-    return min(xs), max(xs)
-
-
-def dead_centers(crank, rod, offset=0.0, samples=360):
-    """Crank angles at the two slider extremes."""
-    poses = [solve_pose(tau * i / samples, crank, rod, offset) for i in range(samples)]
-    inner = min(poses, key=lambda pose: pose.slider[0])
-    outer = max(poses, key=lambda pose: pose.slider[0])
-    return inner.theta, outer.theta
-
-
-def _require_lengths(crank, rod, offset, travel, guide):
-    if not _finite(crank, rod, offset) or crank <= 0 or rod <= 0:
-        raise ValueError("crank length and connecting-rod length must be positive")
-    if crank > 0.5 * rod:
-        raise ValueError("crank is longer than half the connecting rod")
-    if abs(offset) + crank >= rod:
-        raise ValueError("chosen lengths and offset cannot complete a full crank turn")
-    if travel is not None:
-        if not isfinite(travel) or travel <= 0:
-            raise ValueError("slider travel must be positive")
-        lo, hi = stroke_span(crank, rod, offset)
-        if abs((hi - lo) - travel) > 0.02:
-            raise ValueError("slider travel does not match the crank and connecting rod")
-    if guide is not None:
-        if not _finite(*guide) or len(guide) != 2:
-            raise ValueError("guide placement must be an (along, across) pair")
-
-
-def _disc_hits_box(layout, box):
-    """True when the crank disc, swept in its plane, meets a support."""
-    cx, cy, cz = box.center
-    sx, sy, sz = box.size
-    if layout.plane == "xz":
-        # Disc occupies Y around disc_along, circle in XZ about the pivot.
-        if cy + sy / 2 < layout.disc_along - 0.045 or cy - sy / 2 > layout.disc_along + 0.045:
-            return False
-        nearest_x = min(max(0.0, cx - sx / 2), cx + sx / 2)
-        nearest_z = min(max(0.0, cz - sz / 2), cz + sz / 2)
-        return hypot(nearest_x, nearest_z) < layout.disc_r + GAP
-    if cz + sz / 2 < layout.disc_along - 0.045 or cz - sz / 2 > layout.disc_along + 0.045:
-        return False
-    nearest_x = min(max(0.0, cx - sx / 2), cx + sx / 2)
-    nearest_y = min(max(0.0, cy - sy / 2), cy + sy / 2)
-    return hypot(nearest_x, nearest_y) < layout.disc_r + GAP
-
-
-def _segment_hits_box(start, end, box, radius):
-    """Capsule vs AABB in 3D, sampled along the rod."""
-    steps = 14
-    inflated = box.inflated(radius)
-    ix, iy, iz = inflated.center
-    hx, hy, hz = (side / 2 for side in inflated.size)
-    for i in range(steps + 1):
-        t = i / steps
-        x = start[0] + (end[0] - start[0]) * t
-        y = start[1] + (end[1] - start[1]) * t
-        z = start[2] + (end[2] - start[2]) * t
-        if abs(x - ix) <= hx and abs(y - iy) <= hy and abs(z - iz) <= hz:
-            return True
-    return False
-
-
-def _point_in_box(point, box, pad=0.0):
-    return all(abs(point[i] - box.center[i]) <= box.size[i] / 2 + pad for i in range(3))
-
-
-def check_pose(layout, theta):
-    """Raise if this crank angle binds or intersects."""
-    pose = solve_pose(theta, layout.crank, layout.rod, layout.offset)
-    if abs(pose.rod_length - layout.rod) > 1e-9:
-        raise ValueError("connecting rod length drifted")
-    pin = layout.point(pose.pin[0], pose.pin[1], layout.rod_along)
-    slider = layout.point(pose.slider[0], pose.slider[1], layout.rod_along)
-    hub = layout.point(0.0, 0.0, layout.hub_along)
-    # Rod vs hub: 3D distance from hub center to the rod segment, minus radii.
-    vx, vy, vz = (slider[i] - pin[i] for i in range(3))
-    wx, wy, wz = (hub[i] - pin[i] for i in range(3))
-    span = vx * vx + vy * vy + vz * vz
-    t = 0.0 if span == 0 else max(0.0, min(1.0, (wx * vx + wy * vy + wz * vz) / span))
-    closest = (pin[0] + t * vx, pin[1] + t * vy, pin[2] + t * vz)
-    if hypot(closest[0] - hub[0], closest[1] - hub[1], closest[2] - hub[2]) < layout.hub_r + layout.rod_half + GAP:
-        raise ValueError("connecting rod hits the crank hub")
-    slider_center = layout.point(pose.slider[0], pose.slider[1], layout.slider_along_pos)
-    if layout.plane == "xz":
-        slider_box = Box("slider", slider_center, (2 * layout.slider_along, 2 * layout.slider_thick, 2 * layout.slider_across))
-        if hypot(pose.slider[0], pose.slider[1]) < layout.disc_r + layout.slider_along + GAP:
-            # Disc is behind the slider in Y; still keep the square clear of the disc circle in plane
-            # only when their Y ranges meet.
-            disc_y0, disc_y1 = layout.disc_along - 0.04, layout.disc_along + 0.04
-            sl_y0 = slider_center[1] - layout.slider_thick
-            sl_y1 = slider_center[1] + layout.slider_thick
-            if sl_y0 < disc_y1 and sl_y1 > disc_y0:
-                raise ValueError("slider hits the crank")
-        if pose.slider[0] - layout.slider_along < layout.guide0 - 0.04:
-            raise ValueError("slider left the guide")
-        if pose.slider[0] + layout.slider_along > layout.guide1 + 0.04:
-            raise ValueError("slider left the guide")
-        if abs(pose.slider[1] - layout.offset) > 1e-9:
-            raise ValueError("slider left the guide line")
-    else:
-        slider_box = Box("slider", slider_center, (2 * layout.slider_along, 2 * layout.slider_across, 2 * layout.slider_thick))
-        disc_z0, disc_z1 = layout.disc_along - 0.04, layout.disc_along + 0.04
-        sl_z0 = slider_center[2] - layout.slider_thick
-        sl_z1 = slider_center[2] + layout.slider_thick
-        if hypot(pose.slider[0], pose.slider[1]) < layout.disc_r + layout.slider_along + GAP:
-            if sl_z0 < disc_z1 and sl_z1 > disc_z0:
-                raise ValueError("slider hits the crank")
-        if pose.slider[0] - layout.slider_along < layout.guide0 - 0.04:
-            raise ValueError("slider left the guide")
-        if pose.slider[0] + layout.slider_along > layout.guide1 + 0.04:
-            raise ValueError("slider left the guide")
-        if abs(pose.slider[1] - layout.offset) > 1e-9:
-            raise ValueError("slider left the guide line")
-    for box in layout.supports:
-        if _segment_hits_box(pin, slider, box, layout.rod_half):
-            raise ValueError(f"connecting rod hits the {box.name}")
-        if _disc_hits_box(layout, box):
-            raise ValueError(f"crank hits the {box.name}")
-        # Slider may ride on the guide; other supports must stay clear.
-        if box.name not in {"guide rail", "guide bed", "guide cheek", "keeper"}:
-            if _boxes_overlap(slider_box, box):
-                raise ValueError(f"slider hits the {box.name}")
-    return pose
-
-
-def _boxes_overlap(a, b, gap=GAP):
-    return all(abs(a.center[i] - b.center[i]) < (a.size[i] + b.size[i]) / 2 + gap for i in range(3))
-
-
-def check_turn(layout, samples=SAMPLES):
-    """Clear a full turn, including both dead centers and the still pose."""
-    inner, outer = dead_centers(layout.crank, layout.rod, layout.offset)
-    angles = [tau * i / samples for i in range(samples)]
-    angles.extend((inner, outer, STILL.angle(0), 0.0, tau / 4, tau / 2, 3 * tau / 4))
-    checked = []
-    for theta in angles:
-        check_pose(layout, theta)
-        checked.append(theta)
-    if len(checked) < 4:
-        raise ValueError("clearance needs at least four crank angles")
-    return checked
-
-
-def _supports(plane, construction, offset, disc_r, guide0, guide1, rail_inner, slider_across):
-    """Fixed iron the moving arms must miss. Guide pieces are named so the slider may ride them."""
-    boxes = []
-    if plane == "xz":
-        foot_z = -0.52 if construction != "offset-drive" else -0.58
-        boxes.append(Box("foot plate", (0.42, 0.08, foot_z), (1.78, 0.78, 0.10)))
-        boxes.append(Box("pedestal", (0.0, 0.38, -0.18), (0.34, 0.22, 0.62)))
-        boxes.append(Box("journal", (0.0, 0.28, 0.0), (0.22, 0.14, 0.22)))
-        rail_z = offset - slider_across - 0.032
-        # Rail sits behind the connecting rod so the swinging bar can pass in front.
-        boxes.append(Box("guide rail", ((guide0 + guide1) / 2, 0.02, rail_z), (guide1 - guide0, 0.22, 0.08)))
-        post_x = guide0 + 0.06
-        post_z = (foot_z + rail_z) / 2
-        boxes.append(Box("guide post", (post_x, 0.18, post_z), (0.12, 0.14, abs(rail_z - foot_z))))
-        boxes.append(Box("guide post", (guide1 - 0.10, 0.18, post_z), (0.12, 0.14, abs(rail_z - foot_z))))
-        if construction == "offset-drive":
-            # Open step so the raised guide line stays visible beside the pivot.
-            boxes.append(Box("offset step", (0.62, 0.20, offset - 0.28), (0.18, 0.16, 0.22)))
-    else:
-        # Bed starts past the crank so the round path stays open above the iron.
-        bed_x0 = disc_r + 0.06
-        bed_x1 = guide1 + 0.22
-        boxes.append(Box("bed", ((bed_x0 + bed_x1) / 2, 0.0, -0.08), (bed_x1 - bed_x0, 0.92, 0.10)))
-        boxes.append(Box("crank pier", (0.0, 0.0, -0.04), (0.34, 0.34, 0.08)))
-        boxes.append(Box("guide bed", ((guide0 + guide1) / 2, offset, 0.02), (guide1 - guide0, 0.28, 0.06)))
-        cheek = slider_across + 0.048
-        boxes.append(Box("guide rail", ((guide0 + guide1) / 2, offset + cheek, 0.09),
-                         (guide1 - guide0, 0.055, 0.10)))
-        boxes.append(Box("guide rail", ((guide0 + guide1) / 2, offset - cheek, 0.09),
-                         (guide1 - guide0, 0.055, 0.10)))
-        boxes.append(Box("work pad", (guide1 + 0.10, offset, 0.04), (0.16, 0.28, 0.12)))
-    return tuple(boxes)
-
-
-def layout_for(crank, rod, offset=0.0, construction="inline-drive", travel=None, guide=None):
-    _require_lengths(crank, rod, offset, travel, guide)
-    if construction not in {"inline-drive", "offset-drive", "low-bed"}:
-        raise ValueError("unknown slider-crank construction")
-    if construction == "inline-drive" and abs(offset) > 1e-9:
-        raise ValueError("in-line drive needs the slider line through the crank pivot")
-    if construction == "offset-drive" and abs(offset) < 0.12:
-        raise ValueError("offset drive needs a readable miss beside the crank pivot")
-    plane = "xy" if construction == "low-bed" else "xz"
-    if guide is not None:
-        offset = guide[1]
-        _require_lengths(crank, rod, offset, travel, None)
-    disc_r = crank + 0.058
-    lo, hi = stroke_span(crank, rod, offset)
-    slider_along = 0.118
-    slider_across = 0.112
-    guide0 = max(disc_r + 0.08, lo - slider_along - 0.04)
-    if guide is not None:
-        guide0 = guide[0]
-        if guide0 < disc_r + 0.04:
-            raise ValueError("guide placement intersects the crank path")
-    guide1 = hi + slider_along + 0.10
-    layout = Layout(
-        crank=crank, rod=rod, offset=offset, plane=plane, construction=construction,
-        disc_r=disc_r, hub_r=0.078, pin_r=0.034, rod_half=0.072,
-        slider_along=slider_along, slider_across=slider_across,
-        slider_thick=0.078 if plane == "xz" else 0.130,
-        disc_along=0.12 if plane == "xz" else 0.09,
-        rod_along=-0.17 if plane == "xz" else 0.325,
-        slider_along_pos=-0.02 if plane == "xz" else 0.175,
-        hub_along=0.12 if plane == "xz" else 0.09,
-        guide0=guide0, guide1=guide1, rail_inner=slider_across + 0.05,
-        supports=(),
-    )
-    supports = _supports(plane, construction, offset, disc_r, guide0, guide1,
-                         layout.rail_inner, slider_across)
-    layout = Layout(**{**layout.__dict__, "supports": supports})
-    check_turn(layout)
-    return layout
-
-
-def _axis(layout):
-    return FRONT if layout.plane == "xz" else UP
-
-
-def _stand_builder(layout):
-    def build(p):
-        from ironwork import box, cylinder, pin, ring
-
-        axis = _axis(layout)
-        if layout.plane == "xz":
-            foot = next(item for item in layout.supports if item.name == "foot plate")
-            box("Foot plate", foot.center, foot.size, p.black, 0.028, p.iron)
-            box("Front lip", (foot.center[0], foot.center[1] - 0.36, foot.center[2] + 0.02),
-                (foot.size[0] - 0.08, 0.06, 0.05), p.iron)
-            box("Pedestal", (0.0, 0.38, -0.18), (0.34, 0.22, 0.62), p.black, 0.02, p.iron)
-            cylinder("Rear journal", (0.0, 0.28, 0.0), 0.11, 0.16, p.iron, FRONT, edge=p.wear)
-            ring("Hub collar", (0.0, 0.19, 0.0), 0.10, 0.055, 0.04, p.black, FRONT, edge=p.wear)
-            box("Pedestal foot", (0.0, 0.28, foot.center[2] + 0.08), (0.40, 0.40, 0.10), p.iron, 0.016, p.black)
-            for dx in (-0.13, 0.13):
-                pin(p, (dx, 0.12, foot.center[2] + 0.12), 0.042, UP)
-            rail = next(item for item in layout.supports if item.name == "guide rail")
-            box("Guide rail", rail.center, rail.size, p.iron, 0.012, p.wear)
-            box("Guide bed", (rail.center[0], rail.center[1], rail.center[2] + 0.042),
-                (rail.size[0] - 0.04, 0.14, 0.028), p.black, 0.006, p.iron)
-            for item in layout.supports:
-                if item.name == "guide post":
-                    box("Guide post", item.center, item.size, p.black, 0.014, p.iron)
-                    pin(p, (item.center[0], item.center[1] - 0.10, item.center[2] - item.size[2] / 2 + 0.04),
-                        0.038, UP)
-            if layout.construction == "offset-drive":
-                step = next(item for item in layout.supports if item.name == "offset step")
-                box("Offset step", step.center, step.size, p.iron, 0.012, p.black)
-        else:
-            bed = next(item for item in layout.supports if item.name == "bed")
-            box("Bed", bed.center, bed.size, p.black, 0.028, p.iron)
-            box("Front lip", (bed.center[0], bed.center[1] - 0.44, bed.center[2] + 0.02),
-                (bed.size[0] - 0.08, 0.06, 0.05), p.iron)
-            cylinder("Crank pier", (0.0, 0.0, -0.04), 0.17, 0.08, p.iron, UP, edge=p.wear)
-            cylinder("Thrust collar", (0.0, 0.0, 0.02), 0.12, 0.035, p.black, UP, edge=p.wear)
-            rail = next(item for item in layout.supports if item.name == "guide bed")
-            box("Guide bed", rail.center, rail.size, p.iron, 0.01, p.wear)
-            for item in layout.supports:
-                if item.name == "guide rail":
-                    box("Guide rail", item.center, item.size, p.black, 0.01, p.iron)
-            pad = next(item for item in layout.supports if item.name == "work pad")
-            box("Work pad", pad.center, pad.size, p.iron, 0.014, p.black)
-            bed = next(item for item in layout.supports if item.name == "bed")
-            x0 = bed.center[0] - bed.size[0] / 2 + 0.10
-            x1 = bed.center[0] + bed.size[0] / 2 - 0.10
-            for x, y in ((x0, -0.32), (x0, 0.36), (x1, -0.32), (x1, 0.36)):
-                pin(p, (x, y, 0.0), 0.04, UP)
-        del axis
-    return build
-
-
-def _crank_builder(layout):
-    def build(p):
-        from ironwork import cylinder, pin, ring
-
-        axis = _axis(layout)
-        depth = layout.disc_along
-        cylinder("Round crank", layout.point(0.0, 0.0, depth), layout.disc_r, 0.07, p.iron, axis, 40, 0.01, p.wear)
-        ring("Crank rim", layout.point(0.0, 0.0, depth), layout.disc_r, layout.disc_r - 0.045, 0.078,
-             p.black, axis, edge=p.iron)
-        cylinder("Crank hub", layout.point(0.0, 0.0, depth), layout.hub_r, 0.12, p.black, axis, edge=p.iron)
-        pin_at = layout.point(layout.crank, 0.0, layout.rod_along)
-        cylinder("Crank pin", pin_at, layout.pin_r, 0.34 if layout.plane == "xz" else 0.30,
-                 p.burnished, axis, 18, 0.004)
-        cylinder("Pin boss", layout.point(layout.crank, 0.0, depth), 0.055, 0.05, p.iron, axis, 18, 0.006, p.wear)
-        head = layout.rod_along - 0.10 if layout.plane == "xz" else layout.rod_along + 0.09
-        pin(p, layout.point(0.0, 0.0, head if layout.plane == "xz" else depth + 0.08), 0.062, axis)
-        pin(p, layout.point(layout.crank, 0.0, head), 0.05, axis)
-    return build
-
-
-def _rod_builder(layout):
-    def build(p):
-        from ironwork import box, cylinder, ring
-
-        axis = _axis(layout)
-        start = (0.0, 0.0, 0.0)
-        end = (layout.rod, 0.0, 0.0)
-        # Square shank, wider than the eyes, so the arm reads as a bar at sprite size.
-        shank = layout.rod - 0.16
-        box("Square connecting rod", (layout.rod / 2, 0.0, 0.0),
-            (shank, 2 * layout.rod_half, 2 * layout.rod_half), p.iron, 0.006, p.wear)
-        for at, radius in ((start, 0.060), (end, 0.056)):
-            ring("Rod eye", at, radius, layout.pin_r + 0.003, 0.08, p.iron, axis, edge=p.wear)
-            cylinder("Eye bushing", at, layout.pin_r + 0.003, 0.09, p.black, axis, 16, 0.003)
-    return build
-
-
-def _slider_builder(layout):
-    def build(p):
-        from ironwork import box, cylinder, pin
-
-        axis = _axis(layout)
-        if layout.plane == "xz":
-            box("Square slider", (0.0, 0.0, 0.0),
-                (2 * layout.slider_along, 2 * layout.slider_thick, 2 * layout.slider_across),
-                p.iron, 0.012, p.wear)
-            box("Slider shoe", (0.0, 0.0, -layout.slider_across + 0.012),
-                (2 * layout.slider_along - 0.03, 2 * layout.slider_thick - 0.02, 0.024),
-                p.black, 0.004, p.wear)
-            wrist = (0.0, layout.rod_along - layout.slider_along_pos, 0.0)
-            cylinder("Slider pin", wrist, layout.pin_r, 0.22, p.burnished, FRONT, 18, 0.004)
-            pin(p, (0.0, wrist[1] - 0.09, 0.0), 0.05, FRONT)
-        else:
-            box("Square slider", (0.0, 0.0, 0.0),
-                (2 * layout.slider_along, 2 * layout.slider_across, 2 * layout.slider_thick),
-                p.iron, 0.012, p.wear)
-            box("Slider shoe", (0.0, 0.0, -layout.slider_thick + 0.012),
-                (2 * layout.slider_along - 0.03, 2 * layout.slider_across - 0.02, 0.024),
-                p.black, 0.004, p.wear)
-            wrist = (0.0, 0.0, layout.rod_along - layout.slider_along_pos)
-            cylinder("Slider pin", wrist, layout.pin_r, 0.26, p.burnished, UP, 18, 0.004)
-            pin(p, (0.0, 0.0, wrist[2] + 0.08), 0.05, UP)
-        del axis
-    return build
-
-
-@dataclass(frozen=True)
-class RodSwing:
-    """Aim the square rod from the turning crank pin to the slider pin."""
-
+class Swing:
+    d: Design
     drive: Spin
-    crank: float
-    rod: float
-    offset: float = 0.0
 
-    def angle(self, phase: float) -> float:
-        theta = self.drive.angle(phase)
-        pose = solve_pose(theta, self.crank, self.rod, self.offset)
-        return pose.rod_angle - theta
+    def angle(self, phase):
+        t = self.drive.angle(phase)
+        return self.d.tilt(t) - t
 
 
 @dataclass(frozen=True)
-class SliderTravel:
-    """Keep the square slider on its guide. Displacement is along the guide axis."""
-
+class Slide:
+    d: Design
     drive: Spin
-    crank: float
-    rod: float
-    offset: float = 0.0
-    rest: float = 0.0
 
-    def displacement(self, phase: float) -> float:
-        pose = solve_pose(self.drive.angle(phase), self.crank, self.rod, self.offset)
-        return pose.slider[0] - self.rest
+    def displacement(self, phase):
+        return self.d.wrist(self.drive.angle(phase))
 
 
-def slider_crank(crank, rod, offset=0.0, *, travel=None, guide=None,
-                 construction="inline-drive", drive=STILL) -> Part:
-    """Build one slider-crank from caller lengths and guide placement.
+def stud(p, d, x):
+    steel, washer, nut = (p.honed, p.black, p.wear) if d.layout in ("bed", "inline") else (p.iron,)*3
+    from ironwork import cylinder
+    # Pressed into a driving cheek. Rod eyes run on .049 journals inside
+    # .055 bores, with .010 axial float per side to the retaining washer.
+    cylinder("Journal", (x, -.173, 0), .049, .254, steel, FRONT, bevel=.003)
+    cylinder("Thrust washer", (x, -.293, 0), .097, .026, washer, FRONT)
+    cylinder("Locknut", (x, -.321, 0), .064, .048, nut, FRONT, 6)
 
-    `offset` is the guide-line miss from the crank pivot, in the mechanism plane.
-    `guide` is an optional `(along, across)` placement of the guide start.
-    `travel` may be passed as a check against the kinematic stroke.
+
+def crank(d, p):
+    from ironwork import cylinder, ring, rod
+    m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
+    steel, edge, dark = (p.honed, p.wear, p.black) if d.layout in ("bed", "inline") else (m, None, m)
+    cylinder("Input shaft", (0, .295, 0), .077, .54, steel, FRONT)
+    cylinder("Shaft shoulder", (0, .133, 0), .119, .082, dark, FRONT)
+    cylinder("Drive boss", (0, 0, 0), .158, .205, m, FRONT, 36, .015, edge)
+    cylinder("Keyed end", (0, -.11, 0), .093, .031, steel, FRONT, 8, edge=edge)
+    r = d.r
+    if d.form == "arm":
+        rod("Round throw", (.09, 0, 0), (r - .08, 0, 0), .085, m)
+        for x in (.147, r - .129):
+            cylinder("Forged neck", (x, 0, 0), .098, .056, m, RIGHT)
+    else:
+        if d.form == "disc":
+            cylinder("Crank plate", (0, .02, 0), r + .09, .085, m, FRONT, 64)
+        else:
+            for i in range(6):
+                t = i * tau / 6
+                rod("Wheel spoke", (.115*cos(t), 0, .115*sin(t)),
+                    (r*cos(t), 0, r*sin(t)), .048, m)
+        ring("Fly rim", (0, 0, 0), r + .123, r - .033, .147, m, FRONT, .014, edge)
+        ring("Rim lip", (0, -.076, 0), r + .119, r + .079, .025, steel, FRONT)
+    cylinder("Throw boss", (r, 0, 0), .136, .206, dark, FRONT, 32, .013, edge)
+    stud(p, d, r)
+
+
+def connecting_rod(d, p):
+    from ironwork import box, ring
+    m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
+    shank, edge = (p.honed, p.wear) if d.layout in ("bed", "inline") else (m, None)
+    box("Square shank", (d.length/2, 0, 0), (d.length - .18, .122, .122), shank, edge=edge)
+    for x, direction in ((0, 1), (d.length, -1)):
+        ring("Rod eye", (x, 0, 0), EYE, .055, .15, m, FRONT, .01, edge)
+        box("Upset shoulder", (x + direction*.141, 0, 0), (.085, .14, .158), m)
+
+
+def ram(d, p):
+    from ironwork import box, cylinder
+    m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
+    cylinder("Wrist boss", (0, 0, 0), .152, .21, m, FRONT, 32, .014)
+    stud(p, d, 0)
+    if d.layout == "inline":
+        cylinder("Round ram", ((d.ram + .08)/2, 0, 0), RAM/2, d.ram - .08, p.burnished, RIGHT, 48, .005, p.wear)
+        cylinder("Anvil collar", (d.ram - .08, 0, 0), .116, .106, p.black, RIGHT, 40, .012)
+        cylinder("Striking face", (d.ram - .012, 0, 0), .13, .045, p.honed, RIGHT, 40, .006, p.wear)
+        return
+    steel, edge, dark = (p.honed, p.wear, p.black) if d.layout in ("bed", "inline") else (m, None, m)
+    box("Square ram", ((d.ram + .08)/2, 0, 0), (d.ram - .08, RAM, RAM), steel, edge=edge)
+    box("Anvil collar", (d.ram - .08, 0, 0), (.106, .231, .231), dark, .015)
+    box("Striking face", (d.ram - .012, 0, 0), (.045, .259, .259), steel, edge=edge)
+
+
+def guide(d, m, bolt):
+    from ironwork import box, cylinder, ring
+    x, z = d.guide, d.offset
+    if d.layout == "inline":
+        # The through-bore and the end flanges share the ram's X axis.
+        ring("Guide sleeve", (x, 0, z), .177, RAM/2+.01, GUIDE, m, RIGHT, .009)
+        for end in (-1, 1):
+            ring("Bushing flange", (x+end*(GUIDE/2-.026), 0, z),
+                 .202, RAM/2+.01, .052, m, RIGHT, .007, bolt)
+        box("Sleeve saddle", (x, .055, z-.175), (.275, .32, .114), m, .019)
+        return
+    # Open .20 square passage, .010 gap all round. Guide bolts stop
+    # inside the cheeks, clear of the through bore.
+    for s in (-1, 1):
+        box("Guide cheek", (x, 0, z + s*.153), (GUIDE, .30, .106), m)
+        box("Keeper", (x, s*.146, z), (GUIDE, .092, .437), m, .016)
+        for end in (-1, 1):
+            cylinder("Keeper screw", (x + end*.126, -.20, z + s*.15),
+                     .042, .045, bolt, FRONT, 6, .004)
+    box("Saddle", (x, .268, z), (.355, .186, .41), m, .018)
+
+
+def stand(d, p):
+    from ironwork import box, cylinder, extrude, ring, rod
+    m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
+    g, h = d.guide, d.offset
+    if d.layout in ("bed", "inline"):
+        m, rail, _ = p.seam_finishes
+        bolt = p.wear
+    else:
+        bolt = rail = m
+    guide(d, m, bolt)
+    ring("Main bearing", (0, .355, 0), .184, .084, .32, m, FRONT, .012)
+    for y in (.22, .49):
+        ring("Bearing flange", (0, y, 0), .222, .086, .054, m, FRONT)
+    if d.layout == "inline":
+        floor = -d.r - .26
+        for x, y, top in ((0, .353, -.12), (g, .155, -.14)):
+            # Bearing web starts below the shaft bore.
+            extrude("Pedestal", (x, y, 0),
+                    [(-.30, floor), (.30, floor), (.125, top), (-.125, top)],
+                    .205, m, .021)
+            box("Mounting shoe", (x, y, floor), (.79, .63, .115), m, .024)
+            for s in (-1, 1):
+                for t in (-1, 1):
+                    cylinder("Anchor", (x+s*.302, y+t*.19, floor+.07),
+                             .063, .076, bolt, sides=6)
+            extrude("Toe rib", (x, y-.144, 0),
+                    [(-.105, floor), (.105, floor), (.034, top-.105), (-.034, top-.105)],
+                    .102, m)
+    elif d.layout == "upright":
+        # Open elbow bracket on a vertical host plate. All ribs behind wheel.
+        for z in (-.171, .171):
+            rod("Raking stay", (.092, .374, z), (g, .374, h+z), .066, m)
+        for x, z in ((0, 0), (g, h)):
+            for s in (-1, 1):
+                box("Mounting ear", (x, .418, z+s*.236), (.22, .136, .235), m, .036)
+                cylinder("Bracket bolt", (x, .334, z+s*.288), .055, .055, m, FRONT, 6)
+    else:
+        for s in (-1, 1):
+            z = s*.237
+            box("Bed rail", (g/2, .437, z), (g+.72, .145, .098), rail, .016)
+            box("Rail flange", (g/2, .505, z), (g+.74, .046, .156), rail)
+            for x in (0, g):
+                box("Cross sill", (x, .398, z), (.32, .175, .24), m, .018)
+                cylinder("Bed bolt", (x, .29, s*.309), .049, .066, bolt, FRONT, 6)
+        if h:
+            box("Offset bolster", (g, .418, h/2), (.32, .158, abs(h)+.315), m)
+
+
+def slider_crank(r, length, offset=0, *, form="arm", layout="inline",
+                 phase=.20, stroke=None):
+    """Build a fixture around the three links. Offset is signed transverse
+    guide placement. Optional peak-to-peak stroke must agree within 1e-8 tile.
+    The axial guide location and ram length follow from exact dead centers.
     """
-    layout = layout_for(crank, rod, offset, construction, travel, guide)
-    axis = _axis(layout)
-    pin_axis = axis
-    still = solve_pose(drive.angle(0), layout.crank, layout.rod, layout.offset)
-    rest = 0.0
-    rod_part = Part("Connecting rod", _rod_builder(layout), {
-        "big_end": Socket("pin", axis=pin_axis),
-        "wrist": Socket("pin", (layout.rod, 0, 0), pin_axis),
+    d = Design(r, length, offset, form, layout, phase)
+    if stroke is not None and (not isfinite(stroke) or abs(d.travel - stroke) > 1e-8):
+        raise ValueError("requested stroke disagrees with linkage")
+    drive = Spin(offset=phase)
+    rod = Part("Connecting rod", partial(connecting_rod, d), {
+        "big": Socket("pin", axis=FRONT),
+        "small": Socket("pin", (length, 0, 0), FRONT),
     })
-    crank_part = Part("Round crank", _crank_builder(layout), {
-        "hub": Socket("shaft", axis=axis),
-        "throw": Socket("pin", layout.point(layout.crank, 0.0, layout.rod_along), pin_axis),
-    }, (Joint("throw", rod_part, "big_end", RodSwing(drive, layout.crank, layout.rod, layout.offset)),))
-    slider = Part("Square slider", _slider_builder(layout), {
-        "guide": Socket("slide", axis=RIGHT),
-        "wrist": Socket("pin", (0.0, layout.rod_along - layout.slider_along_pos, 0.0)
-                        if layout.plane == "xz"
-                        else (0.0, 0.0, layout.rod_along - layout.slider_along_pos), pin_axis),
-        "output": Socket("ram", (layout.slider_along + 0.04, 0, 0), RIGHT),
+    driver = Part("Crank", partial(crank, d), {
+        "hub": Socket("shaft", axis=FRONT),
+        "throw": Socket("pin", (r, ROD_Y, 0), FRONT),
+    }, (Joint("throw", rod, "big", Swing(d, drive)),))
+    slider = Part("Ram", partial(ram, d), {
+        "slide": Socket("slide", axis=RIGHT),
+        "wrist": Socket("pin", (0, ROD_Y, 0), FRONT),
+        "output": Socket("tool", (d.ram + .0105, 0, 0), RIGHT),
     })
-    names = {
-        "inline-drive": "In-line drive",
-        "offset-drive": "Offset drive",
-        "low-bed": "Low bed",
-    }
-    foot_z = -0.57 if layout.plane == "xz" else -0.13
-    return Part(names[construction], _stand_builder(layout), {
-        "foot": Socket("base", (0.42, 0.06, foot_z)),
-        "axle": Socket("shaft", (0, 0, 0) if layout.plane == "xz" else (0.0, 0.0, 0.02), axis),
-        "track": Socket("slide", layout.point(rest, layout.offset, layout.slider_along_pos), RIGHT),
-        "throw": Socket("pin", layout.point(still.pin[0], still.pin[1], layout.rod_along), pin_axis),
-        "wrist": Socket("pin", layout.point(still.slider[0], still.slider[1], layout.rod_along), pin_axis),
-    }, (
-        Joint("axle", crank_part, "hub", drive),
-        Joint("track", slider, "guide", SliderTravel(drive, layout.crank, layout.rod, layout.offset, rest)),
-    ))
+    machine = Part("Guide and bearing", partial(stand, d), {
+        "base": Socket("mount", axis=FRONT),
+        "axle": Socket("shaft", axis=FRONT),
+        "track": Socket("slide", (0, 0, offset), RIGHT),
+    }, (Joint("axle", driver, "hub", drive),
+        Joint("track", slider, "slide", Slide(d, drive))))
+    center = (d.wrist(drive.angle(0)) + d.ram - r - .14)/2
+    if layout == "upright":
+        seat = Socket("mount", (offset/2, 0, -center), FRONT, pi/2)
+    elif layout == "bed":
+        seat = Socket("mount", (-center, 0, 0))
+    else:
+        seat = Socket("mount", (-center, 0, .08), FRONT)
+    return Part("Slider crank", None, {
+        "mount": seat, "foot": Socket("base"),
+    }, (Joint("mount", machine, "base"),))
 
 
-def inline_drive():
-    return slider_crank(0.20, 0.68, 0.0, construction="inline-drive")
-
-
-def offset_drive():
-    return slider_crank(0.20, 0.72, 0.28, construction="offset-drive")
-
-
-def low_bed():
-    return slider_crank(0.19, 0.66, 0.0, construction="low-bed")
-
-
-STUDIES = {
-    "inline-drive": inline_drive(),
-    "offset-drive": offset_drive(),
-    "low-bed": low_bed(),
+DESIGNS = {
+    "slider-inline": Design(.47, 1.29, phase=.682),
+    "slider-bed": Design(.41, 1.19, 0, "wheel", "bed", .306),
 }
-
-LAYOUTS = {
-    "inline-drive": layout_for(0.20, 0.68, 0.0, "inline-drive"),
-    "offset-drive": layout_for(0.20, 0.72, 0.28, "offset-drive"),
-    "low-bed": layout_for(0.19, 0.66, 0.0, "low-bed"),
-}
+STUDIES = {name: slider_crank(**vars(d)) for name, d in DESIGNS.items()}

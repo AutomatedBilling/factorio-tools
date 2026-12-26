@@ -17,11 +17,13 @@ from subjects import MINER
 def render(part, folder, frames, clay=False):
     rig.clear_scene()
     scene = bpy.context.scene
-    rig.setup_render(scene, 4)
+    # A fully extended ram can leave the four-tile still frame. Preserve pixels per tile.
+    tiles = 6 if part.name == 'Slider crank' and frames > 1 else 4
+    rig.setup_render(scene, tiles)
     scene.eevee.taa_render_samples = 16
     rig.setup_world(scene)
     rig.setup_sun(scene, MINER)
-    rig.setup_camera(scene, 4)
+    rig.setup_camera(scene, tiles)
     machine = mount(part, Clay() if clay else Iron())
     machine.root.rotation_euler.z = radians(14)
     for i in range(frames):

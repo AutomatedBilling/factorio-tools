@@ -144,6 +144,26 @@ class StudyRegistryTests(unittest.TestCase):
             self.assertTrue(box_clears_rim(box[0], box[1], drive_at, corner.outer_a, (0, 0, 1)))
             self.assertTrue(box_clears_rim(box[0], box[1], driven_at, corner.outer_b, driven_axis))
 
+    def test_study_gears_close_without_resetting_the_driven_finish(self):
+        flat = STUDIES["gear-flat"]
+        for socket, turns in (("drive", 4), ("driven", -3)):
+            motion = _joint(flat, socket).motion
+            steps = [motion.angle(i / 128) for i in range(129)]
+            for a, b in zip(steps, steps[1:]):
+                self.assertAlmostEqual(b - a, math.tau * turns / 128)
+
+    def test_rack_study_reverses_in_the_guides(self):
+        rack = STUDIES["gear-rack"]
+        drive = _joint(rack, "drive").motion
+        travel = _joint(rack, "track").motion
+        for i in range(33):
+            phase = i / 32
+            self.assertAlmostEqual(travel.displacement(phase), drive.angle(phase) * RACK_RADIUS)
+            self.assertLessEqual(abs(travel.displacement(phase)), .16)
+        self.assertAlmostEqual(travel.displacement(0), travel.displacement(1))
+        self.assertGreater(travel.displacement(.25), 0)
+        self.assertLess(travel.displacement(.75), 0)
+
     def test_rack_is_not_a_second_wheel(self):
         rack = STUDIES["gear-rack"]
         self.assertEqual(_joint(rack, "drive").child.name, "Pinion")
