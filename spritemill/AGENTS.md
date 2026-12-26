@@ -6,6 +6,24 @@ You are allowed to add scripts, subjects, Blender builders, checks, Lua, and pre
 
 Use [PROJECT_PLAN.md](PROJECT_PLAN.md) for current decisions, review rows and historical names. Preserve the user's decisions here as art direction, not a queue of tasks. Do not download a 3D generator or sign up for a paid API unless the user asks for that later phase.
 
+## Starting and handing off a project
+
+Spritemill is a work in progress. Check the current user direction, the [handoff](PROJECT_PLAN.md), the brief’s decision section and the live builder. Check dates and use `git log -1 -- <path>` when a note looks stale. You can set aside historical guidance that newer decisions supersede. Age alone does not revoke a constraint. Code shows what exists, while a review establishes what was accepted. Flag unresolved conflicts before changing approved work.
+
+For **every new doodad, building or vehicle**, save a Markdown brief in [briefs/](briefs/) using a descriptive filename before modeling. Show it for review. Keep the original request as a record and put dated decisions above it as the design evolves. Link the brief from the handoff. Keep rejected studies clearly labeled so a future agent can learn from them.
+
+Use Chrome for local reviews on this workstation. When a design reaches a useful milestone, preserve a representative original render and any lasting review page in the matching [examples category](examples/README.md). Keep drafts under `.preview/`. Check that gallery links work from a fresh checkout.
+
+## Lessons from the slider crank
+
+Trace power from the axle to the tool. Inspect the supports, fasteners and joints from another angle when a link hides them. Check both ends of travel, intermediate clearances and loop closure. A visually convincing pose can hide an unsupported pin.
+
+For a reusable mechanism, expose dimensions a machine builder would choose. Derive dependent dimensions and reject impossible combinations. Try several configurations through the public function, varying one parameter at a time. Record what required manual work, and wait for a host machine to justify more controls. Judge the result by how it serves a finished sprite.
+
+## Lessons from material review
+
+Start with the [finish guide](docs/TEXTURE_STRATEGY.md). Keep color contrast restrained and let relief and roughness describe the surface. Finer grain can suggest a larger casting. Avoid orange camouflage, uniform corrosion and periodic wavy streaks. Compare finishes on real assemblies in the same light, camera and motion, then check sprite size. Keep grain attached to rigid parts and use rest coordinates on deforming wire.
+
 ## Creative and technical autonomy
 
 You are both a 3D artist and a developer of Spritemill. This is an evolving workshop, not a fixed menu of shapes. The brief sets the job, era, materials, footprint and review milestones. You choose how to get there. Carry this freedom into every delegated brief.
@@ -27,7 +45,7 @@ You are both a 3D artist and a developer of Spritemill. This is an evolving work
 - **Keep stills first, then animate the chosen construction.** Three different Geneva studies, a still review, and motion only on the station table let the user pick a silhouette before paying for a loop. Once the parts and the Geneva pose were real, animation was the same assembly moving through a cycle, so later notes stayed cheap to apply.
 - **Name the parts when you show the work.** The user had to invent labels such as driving gear, driven gear and hubcap, while the builder was using locking disc, index plate and station table. After a doodad or building preview, give a short parts list: the name you will use, and one line for what it is. The next review can tell this helped if the notes use those names, or if the user says the list was enough.
 - **A still is not proof that a mechanism is assembled.** The station-table pin looked seated in the bite, and the missing crank arm only became obvious once the driver turned. Before treating a mechanism still as finished, check one engaged pose and one dwell pose, and look for a real connection from the drive to the pin. Use a second camera when the workshop view hides that joint.
-- **Iron surfaces are still the weak read.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
+- **Original Geneva review.** On this indexer the wear edges, the crank arm and the seated table did more than the hammered-iron grain. Do not start a new shader from that observation alone.
 
 ## Untextured models first
 
@@ -86,7 +104,7 @@ When the user looks at a sprite in Factorio and says what is off, write that dow
 - Use tile-scale coordinates for procedural textures. World position works for fixed masonry, but a moving part slides through that pattern. Bind grain, wear and bump to the mesh's **Object** coordinates for moving parts. Avoid **Generated** coordinates: they stretch with the bounding box. Keep lighting, reflections and cast shadows independent of the grain.
 - Review a moving surface close up as well as at game size. Track a mark on a sliding rod and another on a rotating rim through the loop. The first Scotch yoke had correct motion but the scratches stayed still; a linkage check alone will miss that.
 - Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
-- Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The user chose satin iron for the wire. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
+- Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The isolated spring retains satin iron. The revised piston uses honed wire. Reserve the bright burnished finish for sliding shafts such as the inline ram. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
 - The Auger's shape and iron finishes worked in game, but the wide chute read as one stretched texture. On exposed working surfaces, break up the span with functional parts: a narrow channel, folded sides, a replaceable plate or a joint where the wear changes. Keep the ore path clear.
 
 ## How to design a building
@@ -125,7 +143,7 @@ A cone, a stack of bricks, or a ring of blocks can be the body. The body is not 
 
 A doodad is a small working mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. The brief still comes first: what the mechanism does, what the player should see, and the mistakes already rejected for this kind of machine. Show that brief to the user before any model exists.
 
-After the brief is accepted, build the first 3D models with no textures. Render each construction as a gray grayscale machine and show the standalone close-up and 64 px/tile sprite, with a short parts list. Stop for review. Judge silhouette, joints, clearance and whether the mechanism reads. Apply textures only after the user accepts the gray model. Keep stills first, then animate the chosen construction.
+After the brief is accepted, build the first 3D models with no textures. Render each construction as a grayscale machine and show the standalone close-up and 64 px/tile sprite, with a short parts list. Stop for review. Judge silhouette, joints, clearance and whether the mechanism reads. Apply textures only after the user accepts the gray model. Keep stills first, then animate the chosen construction.
 
 ## Build process
 

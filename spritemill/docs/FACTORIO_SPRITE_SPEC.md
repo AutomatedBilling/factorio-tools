@@ -93,4 +93,4 @@ Source: [Factorio Terms of Service](https://www.factorio.com/terms-of-service), 
 
 [check.py](../check.py) verifies the actual PNG format and RGBA mode, transparent edges, solid pixels, near-black shadow, 64×64 icon, generated single-frame Lua against the PNG sizes, and color bottom against the profile. It checks saved files without rendering.
 
-Inspect shadow direction, softness, layer registration, baked floors, apparent footprint and silhouette in the game. The checker cannot judge these or validate future animation sheets.
+Inspect shadow direction, softness, layer registration, baked floors, apparent footprint and silhouette in the game. The checker also calls `auger_animation.check` for the working Auger cycle. Other animation formats need their own checks. Visual review remains separate.

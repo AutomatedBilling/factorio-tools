@@ -14,7 +14,7 @@ This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, 
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study external and internal Geneva wheels, film-advance mechanisms, rotary assembly tables and early machine-tool indexers. Look at how the pin enters, how the lock takes over, and how a real builder would keep the driven wheel from rattling during the dwell.
 
-Invent the tools you need: slotted plates, locking discs, pin rollers, bearing pedestals, indexed tables or a new motion type for intermittent rotation. Research techniques under the [workshop rules](../GROK.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: slotted plates, locking discs, pin rollers, bearing pedestals, indexed tables or a new motion type for intermittent rotation. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the Geneva readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions or closed linkages. If a still needs a correct Geneva pose, write that pose. Do not fake a slot that the pin could not enter.
 

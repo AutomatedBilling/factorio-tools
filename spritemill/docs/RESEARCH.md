@@ -1,5 +1,7 @@
 # Research notes
 
+Historical background. See the [current handoff](../PROJECT_PLAN.md) for decisions and [README](../README.md) for working commands.
+
 Gathered December 2026 for Spritemill. Each section says what the source actually proves.
 
 ## Wube published the official process

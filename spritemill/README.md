@@ -2,7 +2,11 @@
 
 Spritemill turns scripted Blender models into original Factorio entity sprites. It supports static bundles, the south-facing Auger cycle and the Forest Crawler vehicle exporter. Change the builder, not the PNG. Standalone item icons belong in [Iconographer](../iconographer).
 
-**Start here:** [current designs and open decisions](PROJECT_PLAN.md) · [art direction and approval steps](GROK.md) · [sprite contract](docs/FACTORIO_SPRITE_SPEC.md). A saved image is not evidence of approval.
+**Start here:** [current designs and open decisions](PROJECT_PLAN.md) · [art direction and approval steps](AGENTS.md) · [sprite contract](docs/FACTORIO_SPRITE_SPEC.md). A saved image is not evidence of approval.
+
+## Browse the work
+
+Open [the local gallery](examples/index.html) in Chrome or browse [the example folders](examples/README.md) directly. The [Workshop](doodads/README.md) covers reusable linkages and mounting. The [finish guide](docs/TEXTURE_STRATEGY.md) pairs material names with approved uses. For each new doodad, building or vehicle, save the design in [briefs/](briefs/) before modeling.
 
 ## First run
 
@@ -34,7 +38,7 @@ py -3 make.py swatches --draft
 
 ### Doodad Workshop
 
-Use [doodads/](doodads/README.md) to build and preview reusable 3D mechanisms before installing them in a model. From this folder, `py -3 -m doodads --list` lists examples. `py -3 -m doodads yoke --animate` renders an isolated crank and slider under `.preview/doodads/`. No publication step, game installation or preview mod is involved. A new doodad starts as an untextured grayscale model; review that standalone image before adding finishes.
+Use [doodads/](doodads/README.md) to build and preview reusable 3D mechanisms before installing them in a model. From this folder, `py -3 -m doodads --list` lists examples. `py -3 -m doodads yoke --animate` renders the assembled Scotch yoke under `.preview/doodads/`. No publication step, game installation or preview mod is involved. A new doodad starts as an untextured grayscale model; review that standalone image before adding finishes.
 
 ### Forest Crawler exporter
 
@@ -104,7 +108,7 @@ Open `.preview/drafts/miner-game-size.png` (32 screen pixels per tile) and `mine
 2. Add a builder in `furnaces.py`, `steel.py` or a new model module. Register it in that module's `BUILDERS`; connect new modules in `rig.entity_builders()`. The calibration models live in `rig.py`.
 3. Register the CLI key, filename stem and profile in `subjects.py`. Profiles define reference tier, frame, lighting and bottom alignment. Review rows are separate selections. For a new reference tier, also supply stock shifts and layout in `preview.py`.
 4. `make.py` runs `rig.py` in Blender with fresh temporary passes. `sprites.py` crops and aligns layers, makes the thumbnail and generates Lua. `check.py` validates before publication. Historical `output/*-raw.png` and `rig-meta.txt` are archived inputs from earlier work, not live build state.
-5. Test a draft and compare it in the game when ready. Keep the four final files together. Update [the handoff](PROJECT_PLAN.md) when a decision changes and [the art notes](GROK.md) when feedback identifies a recurring issue.
+5. Test a draft and compare it in the game when ready. Keep the four final files together. Update [the handoff](PROJECT_PLAN.md) when a decision changes and [the art notes](AGENTS.md) when feedback identifies a recurring issue.
 
 Texture lookup: [texture dictionary](docs/texture-dictionary/index.html). Strategy notes sit beside it in [TEXTURE_STRATEGY.md](docs/TEXTURE_STRATEGY.md).
 

@@ -1,10 +1,14 @@
 # Slider-crank — three arms driving a guided ram
 
-## Review decision
+## Review decision · 2026-12-25
 
-Keep the in-line drive as the general-purpose linkage. The ram and its flanged guide now have a round section. The connecting rod stays square. Keep the low bed with its square ram and six-spoke wheel as the texture and animation reference. Retire the upright offset study. The original gray review requirements below describe the first pass.
+Both finished loops are accepted. Keep the inline drive as the general-purpose linkage. Its burnished cylindrical ram slides through a round flanged guide. The rod stays square and each foot has four corner anchors. Keep the low bed with its square ram and six-spoke wheel for texture studies. Retire the upright offset study.
 
-Rebuild the in-line clay still with `py -3 -m doodads slider-inline --clay` and the finished low-bed preview with `py -3 -m doodads slider-bed --animate`. Run `blender -b --factory-startup --python-exit-code 1 -P doodads/verify_slider_crank.py` for the sampled interference checks.
+Run `py -3 -m doodads slider-inline --animate` or `py -3 -m doodads slider-bed --animate` from Spritemill. The [three parameter trials](../doodads/README.md#reuse-a-slider-crank) required no geometry edits. See [verification](../doodads/README.md#verify) for clearance checks.
+
+## Original clay brief
+
+The square-ram requirement below was superseded for the inline version.
 
 **Fresh design review · gray stills only.** All previous slider-crank constructions are retired. Start from the mechanical purpose and silhouette. The owner wants both interpretations of a round crank explored across this set.
 

@@ -1,8 +1,14 @@
 # Spritemill design handoff
 
+## Start here · 2026-12-25
+
+The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. Neither has been evaluated inside a finished host machine. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass.
+
+Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. No next build has been selected. Revisit the gear pair, governor, bellows and hammer from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
+
 ## Current state
 
-Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [GROK.md](GROK.md) for art feedback and approval steps.
+Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [AGENTS.md](AGENTS.md) for art feedback and approval steps.
 
 **Approved design, in-game review:** [Forest Crawler](briefs/forest-crawler.md) `crawler-v3` has a faceted roof, flush hatch and two stalk-mounted headlights. The [vehicle exporter](README.md#forest-crawler-exporter) installs the 64-direction version in the sibling mod. The claw and saw stay rigid by design. Leg art uses straight shafts and pointed caps. Keep both startup stances available, fixed by default. The original south-facing studies remain draft-only.
 
@@ -18,21 +24,28 @@ Scripted Blender models produce separate color and shadow sprites, a thumbnail a
 
 **Accepted reference:** The [Workshop](doodads/README.md) Scotch yoke (`yoke`) demonstrates rigid parts, named attachments and synchronized motion. Keep its mesh-local finishes and burnished slider.
 
-**Accepted reference:** `piston` uses a rotating crank and pinned connecting rod in place of the cam wheel. The user chose **B, satin iron** for the spring after comparing finishes in motion. Preserve the coil's wire thickness, 0.49-tile stroke and attached wear pattern. `py -3 -m doodads piston --animate` renders the assembly; `py -3 -m doodads spring --animate` isolates the coil.
+**Accepted reference:** `piston` uses a rotating crank and pinned connecting rod in place of the cam wheel. The assembled piston uses honed wire and medium oxidation on fixed supports. The isolated spring preserves the earlier satin iron selection. Preserve the coil's wire thickness, 0.49-tile stroke and attached wear pattern. `py -3 -m doodads piston --animate` renders the assembly; `py -3 -m doodads spring --animate` isolates the coil.
 
 **Accepted reference:** [Geneva drive](briefs/geneva-drive.md) `geneva-table` is the chosen six-slot station table. The driver turns under a locking disc, a crank arm carries the pin, and the star indexes a flush station table. Keep the worn outer rim on the driver, the short pin head just above the star, and the six-turn loop. `py -3 -m doodads geneva-table` renders the still; `py -3 -m doodads geneva-table --animate` renders the cycle. `geneva-star` and `geneva-ring` remain unused studies. The drive is not mounted on a host machine.
 
-**Next doodads:** briefs for review are [centrifugal governor](briefs/centrifugal-governor.md), [industrial bellows](briefs/industrial-bellows.md) and [pneumatic impact hammer](briefs/pneumatic-impact-hammer.md). Chain and sprocket drive stays on the ideas list and is not in this pass. The user reviews those briefs before any model exists. The first 3D models are untextured grayscale machines, reviewed as standalone images before any finish is applied. Keep the accepted yoke, piston and Geneva as textured references; do not restyle them for this process change.
+**Accepted reference:** [Slider cranks](briefs/slider-crank.md). Use `slider-inline` for general work and `slider-bed` for the low, wheel-driven alternative and material trials. See [reuse and verification](doodads/README.md#reuse-a-slider-crank).
 
-**Process:** After a brief is accepted, the first 3D models have no textures. Review those gray standalones for construction, then add textures. This applies to new doodads and new buildings. See [GROK.md](GROK.md#untextured-models-first).
+### Slider-crank retrospective
+
+- **Keep** the clay comparison, named parts and full-cycle interference checks. The round burnished ram distinguishes the sliding surface from the square connecting rod. Four anchors per foot complete the mounting.
+- **Change** the review angle when a support or joint is obscured. Check all corners before signing off.
+- **Reuse** took one function call per variant. The [three trials](doodads/README.md#reuse-a-slider-crank) passed 363 sampled poses each, with no interference and exact loop closure. The long stroke needed a wider preview camera only. Leave automatic framing out of scope.
+- **Defer** thickness controls and optional pedestals until a host needs them. The [ideas list](doodads/IDEAS.md) records how to test each.
+
+For new designs follow the [gray review process](AGENTS.md#untextured-models-first).
 
 ### Geneva retrospective
 
 - **Keep:** Brief, three constructions, stills, then animate the chosen one. Separate moving parts. The user's visual notes as the review. Animation was easy to revise because the still was already the real assembly.
 - **Change:** Publish the part names with the preview. Check engaged and dwell poses, and the pin's connection to the driver, before calling a mechanism still done.
-- **Open:** Iron textures are still the weakest surface. The parts list is now a review step in [GROK.md](GROK.md); it is not a built catalog. The under-disc crank arm may later serve the star plate or ring drive, and it should earn that second use before it becomes a general part.
+- **Open:** Iron was the weakest surface at the original review. New finishes are available for future projects. Preserve the accepted table. The parts list is now a review step in [AGENTS.md](AGENTS.md); it is not a built catalog. The under-disc crank arm may later serve the star plate or ring drive, and it should earn that second use before it becomes a general part.
 
-Possible later phases, not authorized by Phase 1: extract the Auger's assemblies, add a visual catalog in Atlas, expand the material library, then demonstrate reuse on a second machine.
+Possible later work includes extracting Auger assemblies and demonstrating reuse on a second machine. The local examples gallery covers browsing for now.
 
 ## What the names mean
 

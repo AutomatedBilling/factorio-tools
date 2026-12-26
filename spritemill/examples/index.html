@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spritemill | Example gallery</title>
+<style>
+*{box-sizing:border-box}body{background:#191d20;color:#f5f0e7;font:16px/1.5 system-ui;margin:0 auto;padding:32px 5vw 80px;max-width:1540px}
+nav,header,footer{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #495055;padding-bottom:18px}
+a{color:#f6bd72;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1px}small{letter-spacing:3px;color:#f6bd72;font-weight:700}
+h2{margin:32px 0 12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+article{background:#272d31;border-radius:10px;overflow:hidden;max-width:680px}img{display:block;width:100%;height:226px;object-fit:contain;background:#5c574a}
+div{padding:16px}p{color:#c2c7c9;font-size:14px;margin:5px 0 14px}footer{font-size:14px}a:focus-visible{outline:3px solid white}a:hover{color:white}
+@media(min-width:900px){#doodads+section{grid-template-columns:repeat(6,1fr)}#doodads+section article{grid-column:span 2}#doodads+section article:nth-child(-n+2){grid-column:span 3}}
+</style>
+<header><div><small>SPRITEMILL</small><h1>Mechanisms &amp; machines</h1></div>
+<nav><a href="#doodads">Doodads</a><a href="#machines">Machines</a><a href="#vehicles">Vehicles</a></nav></header>
+<h2 id="doodads">Doodads</h2><section>
+<article><a href="doodads/slider-inline.gif"><img src="doodads/slider-inline.gif" alt="Inline drive"></a><div><h3>Inline drive</h3><p>Burnished round ram · square connecting rod</p><footer><a href="doodads/slider-inline.gif">Open GIF</a><a href="../briefs/slider-crank.md">Brief</a></footer></div></article>
+<article><a href="doodads/slider-bed.gif"><img src="doodads/slider-bed.gif" alt="Low-bed drive"></a><div><h3>Low-bed drive</h3><p>Spoked wheel · square ram · weathered rails</p><footer><a href="doodads/slider-bed.gif">Open GIF</a><a href="../briefs/slider-crank.md">Brief</a></footer></div></article>
+<article><a href="doodads/piston.gif"><img src="doodads/piston.gif" alt="Spring piston"></a><div><h3>Spring piston</h3><p>Honed wire · medium seam oxidation</p><footer><a href="doodads/piston.gif">Open GIF</a><a href="../doodads/README.md">Workshop</a></footer></div></article>
+<article><a href="doodads/geneva-table.gif"><img src="doodads/geneva-table.gif" alt="Geneva station table"></a><div><h3>Geneva station table</h3><p>Six stations · intermittent motion</p><footer><a href="doodads/geneva-table.gif">Open GIF</a><a href="../briefs/geneva-drive.md">Brief</a></footer></div></article>
+<article><a href="doodads/yoke.gif"><img src="doodads/yoke.gif" alt="Scotch yoke"></a><div><h3>Scotch yoke</h3><p>Roller and slot · straight-line travel</p><footer><a href="doodads/yoke.gif">Open GIF</a><a href="../doodads/README.md">Workshop</a></footer></div></article>
+</section>
+<h2 id="machines">Machines</h2><section>
+<article><a href="machines/auger-working.gif"><img src="machines/auger-working.gif" alt="Auger"></a><div><h3>Auger</h3><p>Accepted proof of concept · south-facing loop</p><footer><a href="machines/auger-working.gif">Open GIF</a><a href="../briefs/burner-mining-drill.md">Brief</a></footer></div></article>
+<article><a href="machines/dome-furnace.png"><img src="machines/dome-furnace.png" alt="Dome furnace"></a><div><h3>Dome furnace</h3><p>Stone furnace · silhouette study</p><footer><a href="machines/dome-furnace.png">Open PNG</a><a href="../PROJECT_PLAN.md">Design notes</a></footer></div></article>
+<article><a href="machines/drum-furnace.png"><img src="machines/drum-furnace.png" alt="Drum furnace"></a><div><h3>Drum furnace</h3><p>Steel furnace · selected blockout</p><footer><a href="machines/drum-furnace.png">Open PNG</a><a href="../briefs/steel-furnace.md">Brief</a></footer></div></article>
+</section>
+<h2 id="vehicles">Vehicles</h2><section>
+<article><a href="vehicles/forest-crawler-v3.png"><img src="vehicles/forest-crawler-v3.png" alt="Forest Crawler"></a><div><h3>Forest Crawler</h3><p>Approved cab design · south-facing design study</p><footer><a href="vehicles/forest-crawler-v3.png">Open PNG</a><a href="../briefs/forest-crawler.md">Brief</a></footer></div></article>
+</section>
+</html>

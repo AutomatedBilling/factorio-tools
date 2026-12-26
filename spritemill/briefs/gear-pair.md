@@ -1,6 +1,8 @@
 # Gear pair — two wheels that mesh, then turn a corner
 
-**Accepted for gray stills.** The user accepted the brief. The original brief follows.
+**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
+
+**Original brief approved for gray stills.** The user accepted the brief. The original brief follows.
 
 ## The picture
 
@@ -16,7 +18,7 @@ This brief also asks for a reusable builder, not only three pictures. A caller m
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study spur gears, bevel gears, mill drives, and early machine-tool gearboxes. Look at how the teeth meet, how a real builder faces a bevel pair so the cones point at the crossing, and how the stands stay outside the turning rims.
 
-Invent the tools you need: tooth generators, pitch circles, bearing pedestals, or a mesh check. Research techniques under the [workshop rules](../GROK.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: tooth generators, pitch circles, bearing pedestals, or a mesh check. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the mesh readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions. If a still needs a correct mesh pose, write that pose. Do not fake teeth that could not enter each other.
 

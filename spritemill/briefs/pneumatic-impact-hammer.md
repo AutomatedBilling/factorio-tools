@@ -1,6 +1,8 @@
 # Pneumatic impact hammer — a slow lift and a heavy strike
 
-**Accepted for gray stills.** Four original still studies of an impact hammer. No textures and no animation until one gray construction is chosen.
+**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
+
+**Original brief approved for gray stills.** Four original still studies of an impact hammer. No textures and no animation until one gray construction is chosen.
 
 ## The picture
 
@@ -16,7 +18,7 @@ This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, 
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study pneumatic shop hammers, steam stamps, drop hammers, helve hammers, spring hammers and the accepted spring piston. Look at how a real hammer is guided or hinged, how the head meets the work, and how a spring lets the head recoil instead of stopping dead.
 
-Invent the tools you need: a heavier head, a longer guide, an anvil, a work shoe, a cylinder housing, a hinged helve, a lifting wheel or cam, or a new motion type for a slow lift and a fast strike. Research techniques under the [workshop rules](../GROK.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing. On the guided studies, reuse the piston guide and the compression spring; do not copy the piston assembly unchanged and call it a hammer. On the mallet study, reuse the compression spring; the head travels on a hinge, not on that linear guide.
+Invent the tools you need: a heavier head, a longer guide, an anvil, a work shoe, a cylinder housing, a hinged helve, a lifting wheel or cam, or a new motion type for a slow lift and a fast strike. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing. On the guided studies, reuse the piston guide and the compression spring; do not copy the piston assembly unchanged and call it a hammer. On the mallet study, reuse the compression spring; the head travels on a hinge, not on that linear guide.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the hammer readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages. If a still needs a correct hammer pose, write that pose. Do not fake a strike the head could not reach.
 

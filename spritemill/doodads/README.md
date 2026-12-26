@@ -14,6 +14,8 @@ py -3 -m doodads yoke --animate
 py -3 -m doodads piston --animate
 py -3 -m doodads spring --animate
 py -3 -m doodads geneva-table --animate
+py -3 -m doodads slider-inline --animate
+py -3 -m doodads slider-bed --animate
 ```
 
 Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-sprite.png` (64 px/tile) and, with `--animate`, `<name>.gif` (32 poses per driver turn, 20 fps, one crop and palette). These are color-only studies in the Spritemill rig. No ground pass, Lua, `output/` writes or mod installation. A still-only run does not replace an earlier GIF.
@@ -25,6 +27,22 @@ The assembled piston uses medium seam oxidation on fixed sand-cast supports and 
 The [spring piston](piston.py) has a short rotating crank and a longer connecting rod pinned to the plunger. `RodSwing` tips the rod toward the guide while `Lift` places the wrist pin at the rod's upper eye. The upper spring seat stays fixed; the lower pan moves 0.49 tiles. `spring` isolates the approved satin iron coil and motion. These are prescribed poses, not a force simulation.
 
 The accepted [Geneva drive](geneva.py) is the six-slot station table. A pin on the driver enters a slot, indexes the star one station, then the lock holds the table still. The loop uses six driver turns so the table returns to the same station. `geneva-star` and `geneva-ring` are unused studies from the same brief.
+
+### Reuse a slider crank
+
+[Browse the finished examples](../examples/README.md) or read the [design decision](../briefs/slider-crank.md). These trials use the default arm, inline mount and phase.
+
+```python
+from doodads.slider_crank import slider_crank
+
+compact = slider_crank(0.35, 1.06)
+long_reach = slider_crank(0.35, 2.00)
+long_stroke = slider_crank(0.60, 2.00)
+```
+
+The first two arguments are crank radius and pin-to-pin rod length in tiles. Inline stroke is twice the radius (0.70, 0.70 and 1.20 tiles above). Increasing rod length moves the guide farther out. Radius must be at least 0.35 and length at least twice the radius plus 0.32. The builder checks additional clearances. The optional `stroke` checks agreement with the geometry. It does not set travel independently. Inline requires zero transverse offset. Phase is measured in turns.
+
+Use the returned part in place of the yoke in the mounting example below, e.g. `Joint("pad", compact, "foot")`. The ram travels along local +X. Its `output` socket (kind `tool`) is on the ram child reached through `mount` then `track`. The fixture includes its own supports. To reproduce the approved designs exactly, use `STUDIES["slider-inline"]` or `STUDIES["slider-bed"]` from the same module. Their starting phases differ from the trials.
 
 ### Reuse a compression spring
 
@@ -70,14 +88,14 @@ The yoke's foot lands on the pad, rotated 30° about the pad's axis. `None` make
 
 ## Review a new doodad
 
-Write a brief and show it to the user before any model exists. After that brief is accepted, the first 3D models have no textures. Render each construction as a gray grayscale machine and review the standalone close-up and 64 px/tile sprite. Use one clay material: form shading only, no grain, wear or other finish. Stop there so the user can judge silhouette, joints, clearance and whether the mechanism reads. Apply textures only after that gray model is accepted. Then follow the usual still, then animation, gates. Do not start from a textured doodad.
+Write a brief and show it to the user before any model exists. After that brief is accepted, the first 3D models have no textures. Render each construction as a grayscale machine and review the standalone close-up and 64 px/tile sprite. Use one clay material: form shading only, no grain, wear or other finish. Stop there so the user can judge silhouette, joints, clearance and whether the mechanism reads. Apply textures only after that gray model is accepted. Then follow the usual still, then animation, gates. Do not start from a textured doodad.
 
 ## Make another part
 
 1. Build geometry in **local tile coordinates** with [ironwork](../ironwork.py) or a new builder. Use +Z up, −Y toward the camera. The adapter collects new unparented objects; don't move existing scene objects in a builder. Keep moving pieces in separate parts. The first review models stay untextured.
 2. Define a `Part` with named `Socket`s. Each socket has a kind, position, axis and roll in radians. Frames align **in the same direction**: local +Z follows the axis by the shortest rotation, using +X for an exact reversal. Use roll to set the orientation around that axis.
 3. `Joint(parent_socket, child, child_socket, motion, roll)` matches two free sockets of the same kind. Omit motion for a rigid mount. Use `Spin` for signed whole turns per loop, or `Stroke(travel, drive)` for centered, peak-to-peak motion along the parent socket axis. One turn vs. two turns sets a 1:2 ratio. Offsets are fractions of a turn, not radians.
-4. Add a definition to `EXAMPLES` in `examples.py` to preview it. Use `isolated(joint)` for a moving part without the rest of the machine. Inspect clearance through a full cycle. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages.
+4. Register the study in the module’s `STUDIES` and check that `examples.py` loads it, or add it directly to `EXAMPLES` to preview it. Use `isolated(joint)` for a moving part without the rest of the machine. Inspect clearance through a full cycle. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages.
 
 ## Verify
 
@@ -86,5 +104,7 @@ Write a brief and show it to the user before any model exists. After that brief 
 ```powershell
 & 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background --factory-startup --python-exit-code 1 --python doodads/verify.py
 ```
+
+For the two registered slider cranks, run `blender -b --factory-startup --python-exit-code 1 -P doodads/verify_slider_crank.py` with Blender on PATH. This samples 360 crank angles, the initial pose and both dead centers for mesh interference, then checks loop closure. Custom variants need their own checks.
 
 The approved Auger is still a separate reference. This foundation does not migrate its builders or register a new Factorio entity.

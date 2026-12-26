@@ -1,6 +1,8 @@
 # Centrifugal governor — balls that rise with speed
 
-**Accepted for gray stills.** Three original still studies of a two-ball centrifugal governor. No textures and no animation until one gray construction is chosen.
+**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
+
+**Original brief approved for gray stills.** Three original still studies of a two-ball centrifugal governor. No textures and no animation until one gray construction is chosen.
 
 ## The picture
 
@@ -14,7 +16,7 @@ This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, 
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study Watt flyball governors, Porter loaded governors, and the governors on early steam engines and mill engines. Look at how the arms hinge, how the links reach the collar, and how a real builder would keep the balls from striking the shaft or the stand.
 
-Invent the tools you need: ball arms, collar links, a sliding sleeve, a thrust bearing, a belt pulley or a bevel drive into the vertical shaft. Research techniques under the [workshop rules](../GROK.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: ball arms, collar links, a sliding sleeve, a thrust bearing, a belt pulley or a bevel drive into the vertical shaft. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the governor readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages. If a still needs a correct governor pose, write that pose. Do not fake a collar that the links could not lift.
 
