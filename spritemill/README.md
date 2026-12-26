@@ -6,7 +6,7 @@ Spritemill turns scripted Blender models into original Factorio entity sprites. 
 
 ## Browse the work
 
-Open [the local gallery](examples/index.html) in Chrome or browse [the example folders](examples/README.md) directly. The [Workshop](doodads/README.md) covers reusable linkages and mounting. The [finish guide](docs/TEXTURE_STRATEGY.md) pairs material names with approved uses. For each new doodad, building or vehicle, save the design in [briefs/](briefs/) before modeling.
+Open [the local gallery](examples/index.html) in Chrome or browse [the example folders](examples/README.md) directly. The [Workshop](doodads/README.md) covers reusable linkages and mounting. See the [texture library README](textures/README.md) for selection rules and the [review gallery](textures/index.html) for current statuses. The [finish guide](docs/TEXTURE_STRATEGY.md) explains how to apply finishes. For each new doodad, building or vehicle, save the design in [briefs/](briefs/) before modeling.
 
 ## First run
 
@@ -104,7 +104,7 @@ Open `.preview/drafts/miner-game-size.png` (32 screen pixels per tile) and `mine
 
 ## Where to change things
 
-1. Record the brief before modeling. The first 3D models are untextured grayscale machines. After that construction is accepted, add needed shaders to `materials.py` and its `BUILDERS` mapping.
+1. Record the brief before modeling. The first 3D models are untextured grayscale machines. After that construction is accepted, consult the [finish library](textures/index.html) and [review policy](textures/README.md). Add needed shaders to `textures/materials.py` and its `BUILDERS` mapping.
 2. Add a builder in `furnaces.py`, `steel.py` or a new model module. Register it in that module's `BUILDERS`; connect new modules in `rig.entity_builders()`. The calibration models live in `rig.py`.
 3. Register the CLI key, filename stem and profile in `subjects.py`. Profiles define reference tier, frame, lighting and bottom alignment. Review rows are separate selections. For a new reference tier, also supply stock shifts and layout in `preview.py`.
 4. `make.py` runs `rig.py` in Blender with fresh temporary passes. `sprites.py` crops and aligns layers, makes the thumbnail and generates Lua. `check.py` validates before publication. Historical `output/*-raw.png` and `rig-meta.txt` are archived inputs from earlier work, not live build state.

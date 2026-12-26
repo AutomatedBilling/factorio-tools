@@ -45,7 +45,7 @@ def stand(p):
     fasteners = SimpleNamespace(black=cast, wear=p.wear)
 
     box("Sole plate", (0, 0.12, -1.79), (2.03, 0.94, 0.13), rain, 0.032, p.sand_cast)
-    box("Machined lip", (0, -0.334, -1.765), (1.98, 0.062, 0.06), p.sand_cast)
+    box("Machined lip", (0, -0.334, -1.765), (1.98, 0.062, 0.06), p.honed)
     extrude("Bearing pedestal", (0, 0.4, AXLE),
             [(-0.32, -0.53), (0.32, -0.53), (0.14, 0.04), (0, 0.15), (-0.14, 0.04)],
             0.243, cast, 0.021, p.black)
@@ -57,7 +57,7 @@ def stand(p):
          cast, bevel=0.022, edge=p.black)
     ring("Spring abutment", (0, 0, CROWN + 0.02), 0.36, 0.104, 0.04, cast, edge=p.wear)
     ring("Guide bush", (0, 0, CROWN + 0.218), 0.204, 0.099, 0.11, cast, edge=p.sand_cast)
-    ring("Wiper", (0, 0, CROWN + 0.278), 0.155, 0.097, 0.036, p.sand_cast, edge=p.wear)
+    ring("Wiper", (0, 0, CROWN + 0.278), 0.155, 0.097, 0.036, p.honed, edge=p.wear)
     for x in (-0.206, 0.206):
         for y in (-0.206, 0.206):
             pin(fasteners, (x, y, CROWN + 0.195), 0.047, UP)
@@ -99,7 +99,7 @@ def crank(p):
     for x in (-0.061, 0.061):
         cylinder("Heel rivet", (x, 0.10, -0.232), 0.027, 0.026, p.sand_cast, FRONT, 8, 0.004, p.wear)
     cylinder("Shaft boss", (0, 0.17, 0), 0.102, 0.124, p.black, FRONT, edge=p.sand_cast)
-    ring("Key washer", (0, 0.104, 0), 0.083, 0.047, 0.025, p.sand_cast, FRONT, edge=p.wear)
+    ring("Key washer", (0, 0.104, 0), 0.083, 0.047, 0.025, p.honed, FRONT, edge=p.wear)
     cylinder("Recessed shaft nut", (0, 0.089, 0), 0.052, 0.043, p.wear, FRONT, 6)
     cylinder("Crank cheek", (0, 0.166, THROW), 0.085, 0.12, p.sand_cast, FRONT, edge=p.black)
     cylinder("Crank pin", (0, 0.055, THROW), 0.048, 0.284, p.honed, FRONT)
@@ -112,7 +112,7 @@ def connecting_rod(p):
     # A narrow forged web with flared shoulders leaves both pivots readable.
     edge = [(0.084, 0.05), (0.052, 0.16), (0.046, ROD - 0.14), (0.067, ROD - 0.05)]
     outline = edge + [(-x, z) for x, z in reversed(edge)]
-    extrude("Connecting rod", (0, 0, 0), outline, 0.098, p.sand_cast, 0.012, p.wear)
+    extrude("Connecting rod", (0, 0, 0), outline, 0.098, p.honed, 0.012, p.wear)
     box("Web rib", (0, -0.049, ROD / 2), (0.042, 0.021, ROD - 0.24),
         p.black, 0.009, p.sand_cast)
     for z, radius in ((0, 0.104), (ROD, 0.087)):
@@ -126,14 +126,14 @@ def plunger(p):
     for side in (-1, 1):
         y = side * 0.124
         cylinder("Fork eye", (0, y, 0), 0.084, 0.058, p.black, FRONT, edge=p.sand_cast)
-        box("Clevis", (0, y, 0.124), (0.133, 0.058, 0.257), p.sand_cast, edge=p.black)
+        box("Clevis", (0, y, 0.124), (0.133, 0.058, 0.257), p.honed, edge=p.black)
     pin(p, (0, -0.166, 0), 0.062)
     cylinder("Cross pin", (0, 0, 0), 0.047, 0.343, p.black, FRONT)
     cylinder("Plunger head", (0, 0, SEAT - 0.102), 0.173, 0.094, p.black, edge=p.sand_cast)
     cylinder("Spring pan", (0, 0, SEAT - 0.043), 0.367, 0.086, p.sand_cast, sides=48, edge=p.wear)
     ring("Raised pan lip", (0, 0, SEAT), 0.374, 0.344, 0.056, p.black, edge=p.sand_cast)
-    cylinder("Polished guide", (0, 0, SEAT + 0.766), 0.091, 1.54, p.honed, sides=96)
-    cylinder("Output pad", (0, 0, SEAT + 1.56), 0.156, 0.083, p.sand_cast, edge=p.wear)
+    cylinder("Polished guide", (0, 0, SEAT + 0.766), 0.091, 1.54, p.burnished, sides=96)
+    cylinder("Output pad", (0, 0, SEAT + 1.56), 0.156, 0.083, p.honed, edge=p.wear)
 
 
 COIL = Spring(("guide", "pan"), ("crown",), diameter=0.58, wire=0.088,

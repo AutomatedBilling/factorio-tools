@@ -183,16 +183,17 @@ def pin(p, center, radius, axis=FRONT):
     cylinder("Forged nut", center + 0.028 * axis, radius * 0.70, 0.05, p.wear, axis, 6, 0.006)
 
 
-def flywheel(p, center, radius, spokes=5, teeth=0, phase=0.0):
+def flywheel(p, center, radius, spokes=5, teeth=0, phase=0.0, *, metal=None):
     """Open-spoked crank wheel in the vertical picture plane."""
+    metal = p.iron if metal is None else metal
     center = Vector(center)
-    ring("Flywheel web", center, radius, radius * 0.68, 0.12, p.iron, FRONT,
+    ring("Flywheel web", center, radius, radius * 0.68, 0.12, metal, FRONT,
          0.007, p.wear, teeth, phase)
     ring("Raised rim", center + FRONT * 0.063, radius * 0.83, radius * 0.72, 0.028, p.black, FRONT)
     for i in range(spokes):
         t = phase + tau * i / spokes
         r = Vector((cos(t), 0, sin(t)))
         bar("Cast spoke", center + r * radius * 0.14, center + r * radius * 0.75,
-            radius * 0.17, 0.075, p.iron, 0.008)
-    cylinder("Crank boss", center, radius * 0.28, 0.18, p.black, FRONT, edge=p.iron)
+            radius * 0.17, 0.075, metal, 0.008)
+    cylinder("Crank boss", center, radius * 0.28, 0.18, p.black, FRONT, edge=metal)
     pin(p, center + FRONT * 0.095, radius * 0.20)

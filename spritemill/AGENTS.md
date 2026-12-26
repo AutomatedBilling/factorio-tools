@@ -20,9 +20,15 @@ Trace power from the axle to the tool. Inspect the supports, fasteners and joint
 
 For a reusable mechanism, expose dimensions a machine builder would choose. Derive dependent dimensions and reject impossible combinations. Try several configurations through the public function, varying one parameter at a time. Record what required manual work, and wait for a host machine to justify more controls. Judge the result by how it serves a finished sprite.
 
+## Lessons from gear pairs
+
+Test a typical configuration and the extremes of a reusable builder in grayscale before texturing or animation. Compare the close-up and the game-size sprite. For the gear pairs, the 10:1 example exposed inconsistent face widths and oversized hubs that looked plausible near 1:1.
+
+Before choosing a gear ratio, check how many frames the host allocates per turn of the fastest shaft. Watch the teeth and spokes at game size and speed, including the wrap. A closed loop can still appear to jump or reverse. See [frame budgets](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget).
+
 ## Lessons from material review
 
-Start with the [finish guide](docs/TEXTURE_STRATEGY.md). Keep color contrast restrained and let relief and roughness describe the surface. Finer grain can suggest a larger casting. Avoid orange camouflage, uniform corrosion and periodic wavy streaks. Compare finishes on real assemblies in the same light, camera and motion, then check sprite size. Keep grain attached to rigid parts and use rest coordinates on deforming wire.
+Before assigning finishes, follow the [texture library README](textures/README.md) and check each finish in the [catalog](textures/catalog.csv). Current review decisions take precedence over older examples in the [finish guide](docs/TEXTURE_STRATEGY.md). Keep color contrast restrained and let relief and roughness describe the surface. Finer grain can suggest a larger casting. Avoid orange camouflage, uniform corrosion and periodic wavy streaks. Compare finishes on real assemblies in the same light, camera and motion, then check sprite size. Keep grain attached to rigid parts and use rest coordinates on deforming wire.
 
 ## Creative and technical autonomy
 
@@ -149,9 +155,33 @@ After the brief is accepted, build the first 3D models with no textures. Render 
 
 Most finished Factorio buildings are animated. Animation is expensive, so a design has to be accepted as a static sprite before any of that work starts. Do not skip ahead. Do not start a later step until the user accepts the current one.
 
+### 0. Reference research
+
+Before drafting a brief for a new machine, building, vehicle or mechanical doodad, research real equipment that does the same job. Scale the search to the complexity of the design. Research is part of preparing the brief and needs no separate approval.
+
+- Look through manufacturer catalogs, engineering references, technical drawings and photographs of modern or historical machinery.
+- Learn the names of the mechanism and its parts. Prefer authoritative technical sources when checking how the parts move, connect and transmit power.
+- Compare silhouettes, proportions and construction details. Look for an arrangement or variation the initial request might have overlooked.
+- Bring useful discoveries to the brief review. Explain which details you would preserve, adapt or simplify for an original sprite. Treat reference images as study material unless their license explicitly permits reuse.
+
 ### 1. Brief
 
 Write a design brief before any model exists. The brief names the stage of the game, the recipe materials, the footprint, the parts that show the job, and the mistakes already rejected for this kind of building. It also names the surfaces the building needs: brick, stone, steel, pipe, rust, soot, or whatever the recipe and the job call for. Show that brief to the user. If another agent will build from it, the user reviews the brief before that agent receives it.
+
+Include this section in each new brief. Keep the findings in the brief itself and link directly to the useful sources so the next agent can revisit them.
+
+```markdown
+## Real-world references
+
+### Sources
+- [Source name](URL) - What this reference helped establish.
+
+### Design observations
+- Describe the relevant construction, characteristic shapes and proportions, and mechanical principles worth preserving.
+
+### Opportunities
+- Suggest a variation or detail worth exploring and explain how it could improve this design.
+```
 
 Name the surfaces the building will need, but do not make swatches or apply finishes yet. The first models are untextured. Texture work starts after the user accepts the gray construction.
 
@@ -172,6 +202,14 @@ Build the chosen blockout into one finished static sprite: color, shadow, and pl
 ### 4. Animation
 
 Animate only after the static sprite is accepted. Animate the pieces that were kept separate. Do not rebuild the building in order to animate it.
+
+## Saving a final doodad or building
+
+Treat natural approval such as "this is the final version", "let's finalize this", or "looks good, save it" as a request to archive the finished item. No special phrase or second confirmation is needed. Approval of an intermediate study or a request for further changes alone does not finalize the item.
+
+1. Save the approved full-resolution GIF showing one complete operating cycle in `examples/doodads/` for a doodad or `examples/machines/` for a building. Copy the approved original when available. If only the finished animation exists, render its GIF first. If motion is unfinished, record what remains and keep the still labeled as a study.
+2. Embed the GIF in the matching section of [examples/index.html](examples/index.html) with a descriptive title, alt text and a link to the GIF. Update [examples/README.md](examples/README.md) at the same time. Use stable relative paths and update an existing entry for the same design.
+3. Verify the saved GIF animates, matches the approved render and opens from the gallery offline. Record the accepted version in the brief and handoff. Complete the save before the retrospective.
 
 ## Wrap-up and handoff
 

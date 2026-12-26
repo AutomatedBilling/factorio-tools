@@ -1,5 +1,15 @@
 # Gear pair — two wheels that mesh, then turn a corner
 
+**Accepted 2026-12-26.** All six textured, animated [gear pairs](../examples/index.html#gear-flat-equal) are final. Keep the original GIFs under `examples/doodads/`. The 10:1 comparison remains approved. For future machines, [match the ratio to the frame budget](../doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) and watch for apparent jumps or reversal at sprite scale.
+
+**Finish and motion review, 2026-12-26.** The six revised gray pairs were accepted for texture and animation. Use sand-cast wheels, honed working faces, axles and nuts, and localized seam oxidation on fixed supports. The two shafts counter-rotate in the inverse tooth ratio. Both return to the same orientation at the loop boundary, including their surface detail.
+
+Run `python -m doodads gear-flat --animate` or `python -m doodads gear-corner --animate` for 2:1. Append `-equal` or `-ten` to the study name for 1:1 or 10:1. Full loops take 32, 64 and 320 frames respectively for 1:1, 2:1 and 10:1. Check the mounted geometry with Blender using `doodads/verify_gears.py`.
+
+**Proportion studies, 2026-12-26.** Use one shared face width in tiles for both gears, measured axially on spur gears and along the pitch cone on bevels. Compare 16:16, 24:12 and 120:12 for both constructions. Keep six spokes and scale the supporting parts more gradually than the pitch radius. The longest spokes use a tapered section in these drafts.
+
+**Review decision · 2026-12-26.** Keep the flat and corner pairs. Retire the rack drive. Give every wheel six equally spaced spokes, with spoke radius increased from 7.3% to 8.2% of pitch radius. Preserve the original three-study request below for context.
+
 **Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
 
 **Original brief approved for gray stills.** The user accepted the brief. The original brief follows.

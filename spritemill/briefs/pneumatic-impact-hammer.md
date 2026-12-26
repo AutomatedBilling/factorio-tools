@@ -1,5 +1,7 @@
 # Pneumatic impact hammer — a slow lift and a heavy strike
 
+**Final approval · 2026-12-25.** Keep [helve-saddle](../examples/doodads/helve-saddle.gif) from [helve.py](../doodads/helve.py). D4 combines the D2 head and anvil with the D3 overhead drive and a reinforced two-sided pivot. Preserve the neutral cast iron, honed arm, satin spring and polished contact surfaces. Rebuild with `py -3 -m doodads helve-saddle --animate`. The approved loop has 32 frames at 20 fps. Earlier rejection applies to the original studies only.
+
 **Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
 
 **Original brief approved for gray stills.** Four original still studies of an impact hammer. No textures and no animation until one gray construction is chosen.

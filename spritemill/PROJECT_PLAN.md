@@ -1,12 +1,24 @@
 # Spritemill design handoff
 
-## Start here · 2026-12-25
+## Start here · 2026-12-26
 
-The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. Neither has been evaluated inside a finished host machine. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass.
+**Next project: a complete Factorio machine.** The user has left the machine choice open. Start with its job, footprint and silhouette. Test any moving detail in the machine at game size before investing in another standalone mechanism.
 
-Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. No next build has been selected. Revisit the gear pair, governor, bellows and hammer from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
+The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. Neither has been evaluated inside a finished host machine. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass. For new work, check the [texture library README](textures/README.md) and [current catalog](textures/catalog.csv).
+
+Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. All six [gear pairs](briefs/gear-pair.md) are approved and archived. Revisit the governor and bellows from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
+
+## Gear pair retrospective, 2026-12-26
+
+The grayscale review caught the mismatched tooth widths and oversized fittings at 10:1 while changes were cheap. Keep staged review and test extremes early. The remaining uncertainty is how much of the standalone work will read in a complete machine. A useful first comparison is the same machine with and without its proposed drive at 64 px/tile.
+
+[KHK Gear Knowledge](https://khkgears.net/new/gear_knowledge/) helped resolve the bevel angle question and supplied useful terminology and visual references. Consider a short manufacturer reference search while drafting future briefs. Worm gears and screw gears are leads to revisit if a machine calls for them.
 
 ## Current state
+
+**Gear pairs accepted 2026-12-26.** [Six finished loops](examples/index.html#gear-flat-equal) cover parallel and right-angle shafts at 1:1, 2:1 and 10:1. Reuse the shared face width, six-spoke wheels, supported shafts and synchronized motion for a future machine drive. Check the [host frame budget](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) before selecting a ratio. The 10:1 reference uses 320 frames. Playback in a 32-frame host remains untested.
+
+**Accepted standalone doodad.** [Helve impact hammer](briefs/pneumatic-impact-hammer.md) uses the reinforced pivot and overhead cam. [Approved operating GIF](examples/doodads/helve-saddle.gif).
 
 Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [AGENTS.md](AGENTS.md) for art feedback and approval steps.
 

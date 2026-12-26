@@ -18,7 +18,7 @@ py -3 -m doodads slider-inline --animate
 py -3 -m doodads slider-bed --animate
 ```
 
-Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-sprite.png` (64 px/tile) and, with `--animate`, `<name>.gif` (32 poses per driver turn, 20 fps, one crop and palette). These are color-only studies in the Spritemill rig. No ground pass, Lua, `output/` writes or mod installation. A still-only run does not replace an earlier GIF.
+Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-sprite.png` (64 px/tile) and, with `--animate`, `<name>.gif` (32 poses per turn of the fastest shaft for gear pairs, 20 fps, one crop and palette). These are color-only studies in the Spritemill rig. No ground pass, Lua, `output/` writes or mod installation. A still-only run does not replace an earlier GIF.
 
 The [Scotch yoke](examples.py) turns rotation into straight-line travel. A roller rides on the crank's `throw`. The slot lets the roller move vertically while forcing the slider to follow its horizontal position. Both motions reference the same `Spin`; the slider travels twice the crank radius. The standalone previews reuse those exact parts and joints.
 
@@ -27,6 +27,33 @@ The assembled piston uses medium seam oxidation on fixed sand-cast supports and 
 The [spring piston](piston.py) has a short rotating crank and a longer connecting rod pinned to the plunger. `RodSwing` tips the rod toward the guide while `Lift` places the wrist pin at the rod's upper eye. The upper spring seat stays fixed; the lower pan moves 0.49 tiles. `spring` isolates the approved satin iron coil and motion. These are prescribed poses, not a force simulation.
 
 The accepted [Geneva drive](geneva.py) is the six-slot station table. A pin on the driver enters a slot, indexes the star one station, then the lock holds the table still. The loop uses six driver turns so the table returns to the same station. `geneva-star` and `geneva-ring` are unused studies from the same brief.
+
+### Reuse a gear pair
+
+```python
+from doodads.gears import gear_pair
+
+flat = gear_pair(1, .5, 24, 12, "coplanar", face_width=.20)
+corner = gear_pair(1, .5, 24, 12, "bevel", face_width=.20)
+```
+
+Use the `mount` socket on the assembly. Both pitch radii are in tiles and must have the same ratio as the tooth counts. Use at least 12 teeth per wheel. Both wheels share one face width, measured along the shaft for spur gears and along the pitch cone for bevel gears. Keep it positive and at most half the smaller pitch radius. For the [approved loops](../examples/index.html#gear-flat-equal), run `py -3 -m doodads gear-flat --animate` or use `gear-corner`. Append `-equal` for 1:1 or `-ten` for 10:1. The unsuffixed pair is 2:1.
+
+#### Choosing a ratio for a fixed frame budget
+
+Reduce the tooth counts to A:B. The first wheel makes B turns and the second makes A turns in the opposite direction. For F frames over one complete cycle, the faster wheel advances `360 * max(A, B) / F` degrees per frame. Sample phases `i/F` for i from 0 through F-1. Including phase 1 repeats the first pose and introduces a pause.
+
+| Ratio | Workshop frames | Fast wheel step in a 32-frame host |
+| --- | ---: | ---: |
+| 1:1 | 32 | 11.25 degrees |
+| 2:1 | 64 | 22.5 degrees |
+| 6:1 | 192 | 67.5 degrees |
+| 10:1 | 320 | 112.5 degrees |
+| 12:1 (spur only) | 384 | 135 degrees |
+
+A loop can close perfectly and still appear to jump or reverse. Divisibility alone does not ensure smooth motion. Six identical spokes repeat every 60 degrees and the teeth repeat even sooner. For a 32-frame machine, start with 1:1 or 2:1 and check the teeth and spokes at game size and playback speed. If the ratio is essential, give the gears a longer independent loop where supported. To match the approved sampling density, budget 32 frames per revolution of the fastest wheel. Check the last-to-first transition and motion within the loop separately.
+
+Run Blender with `--background --factory-startup --python-exit-code 1 -P doodads/verify_gears.py` from Spritemill to check the reference assemblies. Add custom pairs to that check before mounting them.
 
 ### Reuse a slider crank
 
@@ -84,7 +111,7 @@ The yoke's foot lands on the pad, rotated 30° about the pad's axis. `None` make
 
 ### Moving finishes
 
-`mount` makes one local copy of each procedural finish per assembly, shared across meshes. Blender's **Object** coordinates keep the grain and relief attached during translation and rotation. Use applied mesh scale so one local unit remains one tile. For new library patterns use `_world_position(nodes)` or `_surface_geometry(nodes)` in [materials.py](../materials.py); these mark the inputs that `moving_surface` converts. Don't mark lighting or reflection inputs. The original palette remains available for static scenery.
+`mount` makes one local copy of each procedural finish per assembly, shared across meshes. Blender's **Object** coordinates keep the grain and relief attached during translation and rotation. Use applied mesh scale so one local unit remains one tile. For new library patterns use `_world_position(nodes)` or `_surface_geometry(nodes)` in [materials.py](../textures/materials.py); these mark the inputs that `moving_surface` converts. Don't mark lighting or reflection inputs. The original palette remains available for static scenery.
 
 ## Review a new doodad
 

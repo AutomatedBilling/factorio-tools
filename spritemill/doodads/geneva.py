@@ -283,15 +283,16 @@ def _star_wheel(p):
 def _table_stand(p):
     from ironwork import UP as VERT, box, cylinder, pin, ring
 
-    box("Bed", (0.02, 0.04, -0.02), (1.78, 1.22, 0.10), p.black, 0.028, p.iron)
-    box("Front lip", (0.02, -0.54, 0.01), (1.72, 0.06, 0.05), p.iron)
+    cast, rail, _ = p.seam_finishes
+    box("Bed", (0.02, 0.04, -0.02), (1.78, 1.22, 0.10), rail, 0.028, p.sand_cast)
+    box("Front lip", (0.02, -0.54, 0.01), (1.72, 0.06, 0.05), p.honed)
     for x, pier_h, collar, collar_d, foot_z, foot_h in (
         (-0.28, 0.036, 0.036, 0.012, 0.020, 0.040),
         (0.32, 0.16, 0.17, 0.04, 0.04, 0.08),
     ):
-        cylinder("Pier", (x, 0.02, pier_h / 2), 0.16, pier_h, p.iron, VERT, edge=p.wear)
+        cylinder("Pier", (x, 0.02, pier_h / 2), 0.16, pier_h, cast, VERT, edge=p.wear)
         ring("Thrust collar", (x, 0.02, collar), 0.13, 0.06, collar_d, p.black, VERT, edge=p.wear)
-        box("Pier foot", (x, 0.02, foot_z), (0.38, 0.38, foot_h), p.black, 0.014, p.iron)
+        box("Pier foot", (x, 0.02, foot_z), (0.38, 0.38, foot_h), cast, 0.014, p.sand_cast)
         for dx, dy in ((-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)):
             pin(p, (x + dx, 0.02 + dy, 0.09), 0.04, VERT)
 
@@ -300,18 +301,18 @@ def _table_driver(p):
     from ironwork import UP as VERT, cylinder, extrude, pin
 
     outline = driver_outline(EXT_DISC, EXT_CRANK, 0.22)
-    extrude("Locking disc", (0, 0, 0.04), outline, 0.08, p.iron, 0.012, p.wear, VERT)
+    extrude("Locking disc", (0, 0, 0.04), outline, 0.08, p.honed, 0.012, p.wear, VERT)
     driver_rim(outline, p.wear)
-    cylinder("Driver hub", (0, 0, 0.04), 0.11, 0.14, p.black, VERT, edge=p.iron)
+    cylinder("Driver hub", (0, 0, 0.04), 0.11, 0.14, p.black, VERT, edge=p.sand_cast)
     # Arm rides under the locking disc and the star, then the pin rises from its boss.
     extrude("Crank arm", (EXT_CRANK * 0.48, 0, -0.034),
             [(-0.16, -0.052), (0.10, -0.052), (0.16, -0.034), (0.18, 0),
              (0.16, 0.034), (0.10, 0.052), (-0.16, 0.052), (-0.18, 0.028),
              (-0.19, 0), (-0.18, -0.028)],
-            0.032, p.iron, 0.006, p.wear, VERT)
+            0.032, p.honed, 0.006, p.wear, VERT)
     cylinder("Pin boss", (EXT_CRANK, 0, -0.032), 0.058, 0.034, p.black, VERT, 20, 0.005, p.wear)
     cylinder("Drive pin", (EXT_CRANK, 0, 0.027), 0.038, 0.114, p.burnished, VERT, 20, 0.004)
-    cylinder("Pin head", (EXT_CRANK, 0, 0.105), 0.078, 0.042, p.wear, VERT, 20, 0.006, p.iron)
+    cylinder("Pin head", (EXT_CRANK, 0, 0.105), 0.078, 0.042, p.wear, VERT, 20, 0.006, p.sand_cast)
     pin(p, (0, 0, 0.13), 0.07, VERT)
 
 
@@ -320,9 +321,9 @@ def _table_wheel(p):
 
     extrude("Index plate", (0, 0, 0.03),
             star_outline(EXT_ROOT, EXT_SLOT, EXT_LOCK, EXT_CENTERS),
-            0.08, p.iron, 0.01, p.wear, VERT)
-    cylinder("Station table", (0, 0, 0.0975), 0.20, 0.055, p.iron, VERT, 48, 0.01, p.wear)
-    ring("Table rim", (0, 0, 0.1305), 0.205, 0.175, 0.022, p.black, VERT, edge=p.iron)
+            0.08, p.sand_cast, 0.01, p.wear, VERT)
+    cylinder("Station table", (0, 0, 0.0975), 0.20, 0.055, p.honed, VERT, 48, 0.01, p.wear)
+    ring("Table rim", (0, 0, 0.1305), 0.205, 0.175, 0.022, p.black, VERT, edge=p.honed)
     for i in range(SLOTS):
         a = i * STEP
         x, y = 0.125 * cos(a), 0.125 * sin(a)

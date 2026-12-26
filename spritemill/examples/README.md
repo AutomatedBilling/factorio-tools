@@ -4,11 +4,18 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Doodads
 
+- [Spur gears 1:1](doodads/gear-flat-equal.gif) — 16 and 16 teeth · 32 frames · 1.6 s
+- [Spur gears 2:1](doodads/gear-flat.gif) — 24 and 12 teeth · 64 frames · 3.2 s
+- [Spur gears 10:1](doodads/gear-flat-ten.gif) — 120 and 12 teeth · 320 frames · 16 s
+- [Bevel gears 1:1](doodads/gear-corner-equal.gif) — 16 and 16 teeth · 32 frames · 1.6 s
+- [Bevel gears 2:1](doodads/gear-corner.gif) — 24 and 12 teeth · 64 frames · 3.2 s
+- [Bevel gears 10:1](doodads/gear-corner-ten.gif) — 120 and 12 teeth · 320 frames · 16 s
+- [Helve impact hammer](doodads/helve-saddle.gif) — Overhead cam · spring-loaded arm · polished dies. [Brief](../briefs/pneumatic-impact-hammer.md)
 - [Inline drive](doodads/slider-inline.gif) — Burnished round ram · square connecting rod. [Brief](../briefs/slider-crank.md)
 - [Low-bed drive](doodads/slider-bed.gif) — Spoked wheel · square ram · weathered rails. [Brief](../briefs/slider-crank.md)
-- [Spring piston](doodads/piston.gif) — Honed wire · medium seam oxidation. [Workshop](../doodads/README.md)
-- [Geneva station table](doodads/geneva-table.gif) — Six stations · intermittent motion. [Brief](../briefs/geneva-drive.md)
-- [Scotch yoke](doodads/yoke.gif) — Roller and slot · straight-line travel. [Workshop](../doodads/README.md)
+- [Spring piston](doodads/piston.gif) — Honed wire · burnished guide. [Workshop](../doodads/README.md)
+- [Geneva station table](doodads/geneva-table.gif) — Six stations · honed locking disc. [Brief](../briefs/geneva-drive.md)
+- [Scotch yoke](doodads/yoke.gif) — Sand-cast flywheel · burnished roller. [Workshop](../doodads/README.md)
 
 ## Machines
 

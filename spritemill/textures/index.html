@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpriteMill · Finish library</title>
+<style>
+*{box-sizing:border-box}body{background:#15191c;color:#f3efe8;font:16px/1.45 system-ui;margin:3vw auto;padding:0 3vw;max-width:1750px}
+header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+h1,h2{margin:4px 0;line-height:1.15}h1{font-size:clamp(32px,4vw,60px);letter-spacing:-.04em}
+small,code,a{color:#efb36a}small{letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+nav{position:sticky;top:0;background:#15191cf5;padding:16px 0}input,select,button{font:inherit;background:#252c31;color:inherit;border:1px solid #47535b;border-radius:6px;padding:9px;max-width:100%}
+button,summary{cursor:pointer}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+article{background:#22282c;border-radius:10px;overflow:hidden;scroll-margin-top:160px}article:target{outline:3px solid #efb36a}
+img{display:block;width:100%;height:auto}section{padding:18px}p,output,strong{color:#bcc7cc}p{margin:8px 0;font-size:15px}
+strong{float:right}[data-status=Approved] strong{color:#9de3ac}[data-status=Rejected] strong{color:#ff9885}
+[data-status=Specialized] strong{color:#8edaff}b{color:#edeae4}a{text-underline-offset:3px}
+</style>
+<header><div><small>SpriteMill / Materials</small><h1>Finish library</h1></div><a href="catalog.csv">Catalog CSV</a></header>
+<p>Same assembly, camera and lighting. Open an image for full resolution. Use the ID below it for feedback.</p>
+<details><summary>Review criteria</summary><p><b>Approved</b> · Preferred for new work</p><p><b>Specialized</b> · Approved for the specified application</p><p><b>Experimental</b> · Material development only</p><p><b>Deprecated</b> · Historical compatibility only</p><p><b>Rejected</b> · Excluded from new work</p><p><b>Pending</b> · Awaiting review</p></details>
+<nav><input type="search" aria-label="Search finishes" placeholder="Search finishes">
+<select aria-label="Family"><option value="">All families</option><option>Casting</option><option>Iron</option><option>Machining</option><option>Other</option><option>Steel</option></select>
+<select aria-label="Status"><option value="">All statuses</option><option>Approved</option><option>Specialized</option><option>Experimental</option><option>Deprecated</option><option>Rejected</option><option>Pending</option></select>
+<button>Reset</button><output aria-live="polite"></output></nav>
+<main><article id="sand-cast-iron" data-status="Approved" data-family="Casting">
+<a href="renders/sand-cast-iron.png"><img src="renders/sand-cast-iron.png" alt="Sand Cast Iron sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Approved</strong></small>
+<h2>Sand Cast Iron</h2><a href="#sand-cast-iron"><code>sand-cast-iron</code></a>
+<p>Warm grey casting with fine mould grain for housings and bosses.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="cast-sand" data-status="Rejected" data-family="Casting">
+<a href="renders/cast-sand.png"><img src="renders/cast-sand.png" alt="Cast Sand sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Cast Sand</h2><a href="#cast-sand"><code>cast-sand</code></a>
+<p>Original high-contrast sand casting (A0).</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="sand-a1" data-status="Rejected" data-family="Casting">
+<a href="renders/sand-a1.png"><img src="renders/sand-a1.png" alt="Sand A1 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Sand A1</h2><a href="#sand-a1"><code>sand-a1</code></a>
+<p>Sand study with 65% grain contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="sand-a2" data-status="Rejected" data-family="Casting">
+<a href="renders/sand-a2.png"><img src="renders/sand-a2.png" alt="Sand A2 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Sand A2</h2><a href="#sand-a2"><code>sand-a2</code></a>
+<p>Sand and cast-metal baseline with 35% contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="sand-a3" data-status="Rejected" data-family="Casting">
+<a href="renders/sand-a3.png"><img src="renders/sand-a3.png" alt="Sand A3 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Sand A3</h2><a href="#sand-a3"><code>sand-a3</code></a>
+<p>Finer mould grain at 35% contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="metal-b1" data-status="Approved" data-family="Casting">
+<a href="renders/metal-b1.png"><img src="renders/metal-b1.png" alt="Metal B1 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Approved</strong></small>
+<h2>Metal B1</h2><a href="#metal-b1"><code>metal-b1</code></a>
+<p>Matte casting study at 22% contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="metal-b2" data-status="Approved" data-family="Casting">
+<a href="renders/metal-b2.png"><img src="renders/metal-b2.png" alt="Metal B2 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Approved</strong></small>
+<h2>Metal B2</h2><a href="#metal-b2"><code>metal-b2</code></a>
+<p>Soft reflection study at 22% contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="metal-b3" data-status="Approved" data-family="Casting">
+<a href="renders/metal-b3.png"><img src="renders/metal-b3.png" alt="Metal B3 sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Approved</strong></small>
+<h2>Metal B3</h2><a href="#metal-b3"><code>metal-b3</code></a>
+<p>Rubbed casting study at 22% contrast.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="cast-oxide" data-status="Rejected" data-family="Casting">
+<a href="renders/cast-oxide.png"><img src="renders/cast-oxide.png" alt="Cast Oxide sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Cast Oxide</h2><a href="#cast-oxide"><code>cast-oxide</code></a>
+<p>Oxidized cast iron with patchy surface variation.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="cast-oil" data-status="Rejected" data-family="Casting">
+<a href="renders/cast-oil.png"><img src="renders/cast-oil.png" alt="Cast Oil sample" width="840" height="560"></a>
+<section><small>Casting · v1 <strong>Rejected</strong></small>
+<h2>Cast Oil</h2><a href="#cast-oil"><code>cast-oil</code></a>
+<p>Oil-darkened casting for machinery.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="forge-scale" data-status="Rejected" data-family="Iron">
+<a href="renders/forge-scale.png"><img src="renders/forge-scale.png" alt="Forge Scale sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Forge Scale</h2><a href="#forge-scale"><code>forge-scale</code></a>
+<p>Dark scale on blackened forgings.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="hammered-iron" data-status="Rejected" data-family="Iron">
+<a href="renders/hammered-iron.png"><img src="renders/hammered-iron.png" alt="Hammered Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Hammered Iron</h2><a href="#hammered-iron"><code>hammered-iron</code></a>
+<p>Warm hammer flats for hand-worked bodies.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="worn-iron" data-status="Rejected" data-family="Iron">
+<a href="renders/worn-iron.png"><img src="renders/worn-iron.png" alt="Worn Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Worn Iron</h2><a href="#worn-iron"><code>worn-iron</code></a>
+<p>Bright contact wear for rims and edges.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="scoured-iron" data-status="Rejected" data-family="Iron">
+<a href="renders/scoured-iron.png"><img src="renders/scoured-iron.png" alt="Scoured Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Scoured Iron</h2><a href="#scoured-iron"><code>scoured-iron</code></a>
+<p>Abraded iron with directional wear.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="scuffed-gunmetal" data-status="Rejected" data-family="Iron">
+<a href="renders/scuffed-gunmetal.png"><img src="renders/scuffed-gunmetal.png" alt="Scuffed Gunmetal sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Scuffed Gunmetal</h2><a href="#scuffed-gunmetal"><code>scuffed-gunmetal</code></a>
+<p>Dark, rough metal with lighter scuffs.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="satin-iron" data-status="Rejected" data-family="Iron">
+<a href="renders/satin-iron.png"><img src="renders/satin-iron.png" alt="Satin Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Satin Iron</h2><a href="#satin-iron"><code>satin-iron</code></a>
+<p>Soft grey iron for flexible coils.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="burnished-iron" data-status="Specialized" data-family="Iron">
+<a href="renders/burnished-iron.png"><img src="renders/burnished-iron.png" alt="Burnished Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Specialized</strong></small>
+<h2>Burnished Iron</h2><a href="#burnished-iron"><code>burnished-iron</code></a>
+<p>Axial polish for sliding shafts along local Z.</p><p><b>Use</b> Application pending confirmation</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="ground-steel" data-status="Approved" data-family="Machining">
+<a href="renders/ground-steel.png"><img src="renders/ground-steel.png" alt="Ground Steel sample" width="840" height="560"></a>
+<section><small>Machining · v1 <strong>Approved</strong></small>
+<h2>Ground Steel</h2><a href="#ground-steel"><code>ground-steel</code></a>
+<p>S1 ground finish for machined parts.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="turned-steel" data-status="Approved" data-family="Machining">
+<a href="renders/turned-steel.png"><img src="renders/turned-steel.png" alt="Turned Steel sample" width="840" height="560"></a>
+<section><small>Machining · v1 <strong>Approved</strong></small>
+<h2>Turned Steel</h2><a href="#turned-steel"><code>turned-steel</code></a>
+<p>S2 lathe marks around the spindle axis.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="honed-steel" data-status="Approved" data-family="Machining">
+<a href="renders/honed-steel.png"><img src="renders/honed-steel.png" alt="Honed Steel sample" width="840" height="560"></a>
+<section><small>Machining · v1 <strong>Approved</strong></small>
+<h2>Honed Steel</h2><a href="#honed-steel"><code>honed-steel</code></a>
+<p>S3 crosshatching for rigid linkage.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="honed-wire" data-status="Approved" data-family="Machining">
+<a href="renders/honed-wire.png"><img src="renders/honed-wire.png" alt="Honed Wire sample" width="840" height="560"></a>
+<section><small>Machining · v1 <strong>Approved</strong></small>
+<h2>Honed Wire</h2><a href="#honed-wire"><code>honed-wire</code></a>
+<p>S3 on deforming spring wire. Requires wire_rest coordinates.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="bare-steel" data-status="Approved" data-family="Steel">
+<a href="renders/bare-steel.png"><img src="renders/bare-steel.png" alt="Bare Steel sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Approved</strong></small>
+<h2>Bare Steel</h2><a href="#bare-steel"><code>bare-steel</code></a>
+<p>Light steel with subtle relief.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="pipe-metal" data-status="Specialized" data-family="Steel">
+<a href="renders/pipe-metal.png"><img src="renders/pipe-metal.png" alt="Pipe Metal sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Specialized</strong></small>
+<h2>Pipe Metal</h2><a href="#pipe-metal"><code>pipe-metal</code></a>
+<p>Darker steel for cylindrical fittings.</p><p><b>Use</b> Application pending confirmation</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="steel-plate" data-status="Experimental" data-family="Steel">
+<a href="renders/steel-plate.png"><img src="renders/steel-plate.png" alt="Steel Plate sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Experimental</strong></small>
+<h2>Steel Plate</h2><a href="#steel-plate"><code>steel-plate</code></a>
+<p>Quiet mill plate without a repeating seam grid.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="steel-plate-seams" data-status="Rejected" data-family="Steel">
+<a href="renders/steel-plate-seams.png"><img src="renders/steel-plate-seams.png" alt="Steel Plate Seams sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Rejected</strong></small>
+<h2>Steel Plate Seams</h2><a href="#steel-plate-seams"><code>steel-plate-seams</code></a>
+<p>Photographic plate joints and worn edges.</p><p><b>First recorded</b> 2026-12-24</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="mill-scale" data-status="Specialized" data-family="Steel">
+<a href="renders/mill-scale.png"><img src="renders/mill-scale.png" alt="Mill Scale sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Specialized</strong></small>
+<h2>Mill Scale</h2><a href="#mill-scale"><code>mill-scale</code></a>
+<p>W1 scale over honed steel.</p><p><b>Use</b> Application pending confirmation</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="seam-oxidation" data-status="Approved" data-family="Steel">
+<a href="renders/seam-oxidation.png"><img src="renders/seam-oxidation.png" alt="Seam Oxidation sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Approved</strong></small>
+<h2>Seam Oxidation</h2><a href="#seam-oxidation"><code>seam-oxidation</code></a>
+<p>W2 localized oxidation at joints.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="rain-streaked-steel" data-status="Approved" data-family="Steel">
+<a href="renders/rain-streaked-steel.png"><img src="renders/rain-streaked-steel.png" alt="Rain Streaked Steel sample" width="840" height="560"></a>
+<section><small>Steel · v1 <strong>Approved</strong></small>
+<h2>Rain Streaked Steel</h2><a href="#rain-streaked-steel"><code>rain-streaked-steel</code></a>
+<p>W3 vertical runoff on fixed exposed steel.</p><p><b>First recorded</b> 2026-12-25</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="raised-copper" data-status="Rejected" data-family="Other">
+<a href="renders/raised-copper.png"><img src="renders/raised-copper.png" alt="Raised Copper sample" width="840" height="560"></a>
+<section><small>Other · v1 <strong>Rejected</strong></small>
+<h2>Raised Copper</h2><a href="#raised-copper"><code>raised-copper</code></a>
+<p>Beaten copper with oxide between rubbed areas.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="rust" data-status="Rejected" data-family="Other">
+<a href="renders/rust.png"><img src="renders/rust.png" alt="Rust sample" width="840" height="560"></a>
+<section><small>Other · v1 <strong>Rejected</strong></small>
+<h2>Rust</h2><a href="#rust"><code>rust</code></a>
+<p>Blotchy corrosion on exposed metal.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="soot" data-status="Specialized" data-family="Other">
+<a href="renders/soot.png"><img src="renders/soot.png" alt="Soot sample" width="840" height="560"></a>
+<section><small>Other · v1 <strong>Specialized</strong></small>
+<h2>Soot</h2><a href="#soot"><code>soot</code></a>
+<p>Dark deposits near exhaust and fire.</p><p><b>Use</b> Application pending confirmation</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="fired-brick" data-status="Rejected" data-family="Other">
+<a href="renders/fired-brick.png"><img src="renders/fired-brick.png" alt="Fired Brick sample" width="840" height="560"></a>
+<section><small>Other · v1 <strong>Rejected</strong></small>
+<h2>Fired Brick</h2><a href="#fired-brick"><code>fired-brick</code></a>
+<p>Red masonry with mortar and relief.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="rough-stone" data-status="Rejected" data-family="Other">
+<a href="renders/rough-stone.png"><img src="renders/rough-stone.png" alt="Rough Stone sample" width="840" height="560"></a>
+<section><small>Other · v1 <strong>Rejected</strong></small>
+<h2>Rough Stone</h2><a href="#rough-stone"><code>rough-stone</code></a>
+<p>Irregular stone for rough masonry.</p><p><b>First recorded</b> 2026-12-23</p><p><b>Reviewed</b> 2026-12-26</p></section></article></main>
+<script>
+const [q,f,s]=document.querySelectorAll('input,select'), cards=[...document.querySelectorAll('article')];
+function filter(){
+ let n=0;
+ for(const c of cards){
+ c.hidden=!!((f.value&&f.value!==c.dataset.family)||(s.value&&s.value!==c.dataset.status)||
+ !c.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
+ if(!c.hidden)n++;
+ }
+ document.querySelector('output').value=n+' of '+cards.length;
+}
+document.querySelector('nav').oninput=filter;
+document.querySelector('button').onclick=()=>{q.value=f.value=s.value='';filter()};
+filter();
+</script></html>

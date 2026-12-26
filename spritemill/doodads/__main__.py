@@ -78,10 +78,53 @@ def save_loop(images, path):
     print("preview", path)
 
 
+def finish_long_loop(folder, count, destination, name):
+    """Bound memory for large reductions by loading one RGBA pose at a time."""
+    from PIL import Image
+    from sprites import downsample, finish_color, opaque_bbox
+
+    paths = [folder / f"{i}.png" for i in range(count)]
+    boxes = []
+    for path in paths:
+        with Image.open(path) as frame:
+            boxes.append(opaque_bbox(frame, 8))
+    left, top, right, bottom = zip(*boxes)
+    bounds = min(left)-24, min(top)-24, max(right)+24, max(bottom)+24
+    if min(bounds[:2]) < 0 or bounds[2] > frame.width or bounds[3] > frame.height:
+        raise ValueError("animation clipped by the render canvas")
+    destination.mkdir(parents=True, exist_ok=True)
+    with Image.open(paths[0]) as frame:
+        still = frame.convert("RGBA").crop(bounds)
+    still.save(destination / f"{name}.png")
+    finish_color(downsample(still)).save(destination / f"{name}-sprite.png")
+
+    def composite(path):
+        with Image.open(path) as frame:
+            crop = frame.convert("RGBA").crop(bounds)
+        canvas = Image.new("RGB", crop.size, (92, 87, 74))
+        canvas.paste(crop, mask=crop.getchannel("A"))
+        return canvas
+
+    # Sample evenly across the cycle, retaining full-resolution tooth highlights.
+    sample = Image.new("RGB", (still.width, still.height*8))
+    for i in range(8):
+        sample.paste(composite(paths[i*count//8]), (0, i*still.height))
+    palette = sample.quantize(256, method=Image.Quantize.MAXCOVERAGE)
+    poses = (composite(path).quantize(palette=palette, dither=Image.Dither.NONE)
+             for path in paths)
+    target = destination / f"{name}.gif"
+    next(poses).save(target, save_all=True, append_images=poses,
+                     duration=50, loop=0, optimize=False)
+    print("preview", target)
+
+
 def finish(folder, count, destination, name):
     from PIL import Image
     from auger_animation import window
     from sprites import downsample, finish_color
+
+    if count >= 256:
+        return finish_long_loop(folder, count, destination, name)
 
     images = []
     for i in range(count):

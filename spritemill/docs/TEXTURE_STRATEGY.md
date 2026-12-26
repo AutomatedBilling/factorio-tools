@@ -1,6 +1,6 @@
 # Choosing a finish
 
-Start with the [texture dictionary](texture-dictionary/index.html) for terms and swatches. Compare the [finished mechanisms](../examples/README.md) to see how these choices work together. The current reference rig uses Blender 4.4.3 and EEVEE. Confirm the gray construction before applying finishes.
+Check the [finish catalog](../textures/index.html) and [selection rules](../textures/README.md) before choosing a material for new work. Start with the [texture dictionary](texture-dictionary/index.html) for terms and swatches. Compare the [finished mechanisms](../examples/README.md) to see how these choices work together. The current reference rig uses Blender 4.4.3 and EEVEE. Confirm the gray construction before applying finishes.
 
 ## Choose by function
 
@@ -16,7 +16,7 @@ Start with the [texture dictionary](texture-dictionary/index.html) for terms and
 | Deforming spring | `honed_wire` | Assembled piston, sampled along the wire at rest |
 | Satin iron | `satin` | Isolated spring reference |
 
-Use [ironwork.py](../ironwork.py) for the palette and [materials.py](../materials.py) for shader construction. For rigid moving parts see [moving finishes](../doodads/README.md#moving-finishes). Keep the guide bore, sliding shaft and moving linkage clean. Use localized oxidation where moisture collects on fixed work.
+Use [ironwork.py](../ironwork.py) for the palette and [materials.py](../textures/materials.py) for shader construction. For rigid moving parts see [moving finishes](../doodads/README.md#moving-finishes). Keep the guide bore, sliding shaft and moving linkage clean. Use localized oxidation where moisture collects on fixed work.
 
 ## What the reviews established
 
@@ -30,7 +30,7 @@ Use [ironwork.py](../ironwork.py) for the palette and [materials.py](../material
 
 Compare one change at a time on identical geometry with the same light, camera and timing. Use the low bed for flat rails, curved surfaces and moving joints. Check at 64 image pixels per tile and 32 screen pixels per tile. Inspect broad faces for repetition and watch the full loop for sliding grain. Confirm the final machine in Factorio.
 
-The library combines procedural shaders and [CC0 image maps](../maps/ATTRIBUTION.md). The dictionary has [separate credits](texture-dictionary/ATTRIBUTION.md). Record new sources with their assets. Keep original renders reproducible. Experiment with render engines or Blender versions separately from material comparisons.
+The library combines procedural shaders and [CC0 image maps](../textures/maps/ATTRIBUTION.md). The dictionary has [separate credits](texture-dictionary/ATTRIBUTION.md). Record new sources with their assets. Keep original renders reproducible. Experiment with render engines or Blender versions separately from material comparisons.
 
 ## Background sources
 

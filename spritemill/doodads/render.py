@@ -19,6 +19,10 @@ def render(part, folder, frames, clay=False):
     scene = bpy.context.scene
     # A fully extended ram can leave the four-tile still frame. Preserve pixels per tile.
     tiles = 6 if part.name == 'Slider crank' and frames > 1 else 4
+    if part is EXAMPLES.get('helve-saddle') and frames > 1:
+        tiles = 5  # Allow for the overhead cam's full sweep.
+    if part is EXAMPLES.get("gear-flat-ten") or part is EXAMPLES.get("gear-corner-ten"):
+        tiles = 7
     rig.setup_render(scene, tiles)
     scene.eevee.taa_render_samples = 16
     rig.setup_world(scene)
