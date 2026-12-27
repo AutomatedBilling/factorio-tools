@@ -167,7 +167,7 @@ for key in sys.argv[sys.argv.index('--')+1:]:
     rig.setup_world(scene)
     scene.world.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1)
     rig.setup_sun(scene,CHEST)
-    rig.setup_camera(scene,2)
+    rig.setup_camera(scene,2, elevation_deg=rig.LEGACY_ELEVATION)
     scene.camera.location.z+=.435
     scene.camera.data.ortho_scale=1.52
     scene.render.engine='CYCLES'

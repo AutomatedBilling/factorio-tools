@@ -27,7 +27,7 @@ def render(part, folder, frames, clay=False):
     scene.eevee.taa_render_samples = 16
     rig.setup_world(scene)
     rig.setup_sun(scene, MINER)
-    rig.setup_camera(scene, tiles)
+    rig.setup_camera(scene, tiles, elevation_deg=rig.LEGACY_ELEVATION)
     machine = mount(part, Clay() if clay else Iron())
     machine.root.rotation_euler.z = radians(14)
     for i in range(frames):

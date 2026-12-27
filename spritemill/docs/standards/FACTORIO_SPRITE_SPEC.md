@@ -78,7 +78,7 @@ Wube did not publish exact camera numbers. Community work that matches vanilla w
 
 FFF-133 states the official projection: dimetric, 45°, with a square tile drawn as a 1 by √2 rectangle. Models often need a stretch or a cheated footprint so they sit on the square grid. The oil refinery is four models, not one rotatable model.
 
-Those are starting references, not Spritemill settings. The calibrated [rig](../../core/rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../../core/subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
+For new buildings the [rig](../../core/rig.py) starts at **50 degrees above ground** looking north from the south, with uniform scaling. This matches the approved Mint. The old chest calibration of 31 degrees is explicit for historical studies. Compare the visible depth of a horizontal surface and the front height against a stock peer at game size. Record any exception and use the same camera for color and shadow. Render at 256 pixels per tile by default and export at 64.
 
 ## License
 

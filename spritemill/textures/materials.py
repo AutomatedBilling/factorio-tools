@@ -755,7 +755,17 @@ def wood(key):
     return wood_contrast(mat, key)
 
 
+def stone(key, *, value=1.0):
+    """Use the Mint's approved world scale on both construction stones."""
+    scale = 2.4 if key in ("stone-limestone", "stone-basalt") else .8
+    return _pbr_surface(key, key, scale=scale, value=value, use_metal_map=False)
+
+
 BUILDERS = {
+    key: (lambda key=key: stone(key))
+    for key in ("stone-ashlar", "stone-sandstone", "stone-limestone",
+                "stone-slate", "stone-granite", "stone-marble", "stone-basalt")
+} | {
     "wood-maple": lambda: wood("wood-maple"),
     "wood-birch": lambda: wood("wood-birch"),
     "wood-pine": lambda: wood("wood-pine"),

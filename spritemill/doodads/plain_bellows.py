@@ -104,7 +104,7 @@ def render(kind, frames=40):
     scene.eevee.taa_render_samples = 16
     rig.setup_world(scene)
     rig.setup_sun(scene,MINER)
-    rig.setup_camera(scene,3)
+    rig.setup_camera(scene,3, elevation_deg=rig.LEGACY_ELEVATION)
     part = Bellows(kind)
     part.root.rotation_euler.z = radians(14)
     folder = hb.OUT / "pressure" / kind

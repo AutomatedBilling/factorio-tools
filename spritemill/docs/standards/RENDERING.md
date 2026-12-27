@@ -14,6 +14,7 @@ Prefer scripted hard-surface models for machines. Do not use an AI mesh generato
 
 - Route every sprite resize through `sprites.resize_sprite` or `downsample`. Follow the [projection checks](FACTORIO_SPRITE_SPEC.md#automatic-aspect-validation). Correct unexpected distortion and rerun checks before presenting work.
 
+- The default finish_color disables screen grain. Reserve screen_grain=True for legacy reproduction. The legacy still grain repeats in screen coordinates, especially visible on dark rubber. Inspect the packed atlas in motion as well as the raw Blender loop.
 - PNG, RGBA, real transparency.
 - High-definition art: 64 PNG pixels per tile, `scale = 0.5`.
 - Shadow is its own file with `draw_as_shadow = true`.

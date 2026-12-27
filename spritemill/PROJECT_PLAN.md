@@ -2,9 +2,19 @@
 
 ## Start here · 2026-12-26
 
+Mint and square bellows exports omit fixed pixel grain after the V3 motion review. See the [rendering guide](docs/standards/RENDERING.md#sprite-rules).
+
+**Approved | [The Mint](examples/index.html#mint)**. [Building brief](briefs/buildings/industrial-enchanting-table.md) and [full loop](examples/machines/mint.gif). Corrected V3, 3x3, 50 degrees, 40 frames at 20 fps. Pale limestone and porous basalt v2 approved at 2.4 repeats per tile. Use /spritemill-altar for the assembler, idle Mint and working Mint.
+
+### Mint retrospective
+
+- Keep three distinct clay directions, the in-game comparison and the broadside R3 bellows. The capped Scotch yoke and timed emission could serve a stamping press.
+- The inherited chest camera hid the working surface. Screen grain obscured the moving folds after rendering. Both escaped the first review. New building views start at 50 degrees. Fixed grain is opt-in for legacy art.
+- Compare top depth with stock on the first clay sheet. Inspect the actual packed loop at two scales before approval. Use the approved stone builders on new hosts. The [pipe engine](doodads/IDEAS.md) is deferred.
+
 [Horizontal bellows](briefs/doodads/horizontal-bellows.md) has three approved [pressure-responsive R3 loops](examples/doodads/bellows.gif). Use [Bellows](doodads/plain_bellows.py) for host integration. The powered hinge studies are retired. Keep the rejected industrial studies separate. [L2 v2, R1 and R3](briefs/textures/flex.md) are approved.
 
-[Development workflows](AGENTS.md#choose-a-workflow) | [Wood finish decisions](briefs/textures/wood.md) | [Shared review process](docs/standards/REVIEW_AND_HANDOFF.md)
+[Development workflows](AGENTS.md#choose-a-workflow) | [Stone finish decisions](briefs/textures/stone.md) | [Wood finish decisions](briefs/textures/wood.md) | [Shared review process](docs/standards/REVIEW_AND_HANDOFF.md)
 
 **Wood studies | [W1 water mills](briefs/buildings/water-mill.md) accepted.** [Gallery](examples/index.html#watermill-w1). Figured Birch v1 and Smoked Oak v2 are approved. Both revision 2 animations use a six-second turn and paired iron lugs. Installed previews remain static.
 
@@ -28,7 +38,9 @@
 
 **Playtest and open work.** In Factorio 2.1.28 both sizes crafted four gears during the 650-tick test. The preview defaults to 2×2. The comparison command aligns both mills with a vanilla chest. The user deferred ground shadows after reporting them missing. The internal drive is implied. Production recipe filtering, power, balance and mod integration are outside this sprite milestone.
 
-### Self-review trial · 0 of 3 subsequent buildings
+### Self-review trial · 1 of 3 subsequent buildings
+
+**1. Mint.** The in-game timing check caught a four-second cycle and the corrected preview ran in two. The user caught the camera and grain issues. Repeating the clay renders cost time. A packed-loop comparison would have exposed the noise earlier. No extra variants were made solely for the checklist. Keep these checks inside the existing reviews. Exact savings are unknown.
 
 The user reported spending about 70% of a five-hour usage window on this project. Keep the trial within existing reviews. After each of the next three building projects, append a short result here covering defects caught, revisions avoided where known, added work and value for usage. Reassess after the third. See [trial guidance](docs/workflows/BUILDINGS.md#short-self-review-trial-for-the-next-three-buildings).
 

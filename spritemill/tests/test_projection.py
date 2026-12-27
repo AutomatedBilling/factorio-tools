@@ -4,10 +4,16 @@ from tempfile import TemporaryDirectory
 import unittest
 from PIL import Image
 import check
+from core.subjects import MINER, SUBJECTS, Subject
 from core.sprites import LEGACY_PROJECTIONS, downsample, resize_sprite, validate_resize
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_building_camera_does_not_inherit_chest_angle(self):
+        self.assertEqual(Subject("new-building", MINER).elevation_deg, 50)
+        self.assertEqual(SUBJECTS["crate"].elevation_deg, 31)
+        self.assertEqual(SUBJECTS["auger-static"].elevation_deg, 31)
+
     def test_uniform_rectangle_and_padding(self):
         raw = Image.new("RGBA", (640,384), "white")
         scaled = downsample(raw)

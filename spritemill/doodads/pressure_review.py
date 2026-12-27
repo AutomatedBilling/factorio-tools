@@ -38,7 +38,7 @@ def export():
                 poses.paste(view,(0,y))
                 title = "Closing / outward" if i==10 else "Opening / inward"
                 ImageDraw.Draw(poses).text((582,y+23),title,font=font,anchor="mm",fill="#f1c184")
-            tile = finish_color(downsample(trial))
+            tile = finish_color(downsample(trial), screen_grain=False)
             small[i].paste(tile,(144*col,0),tile)
             ImageDraw.Draw(canvas).text((182+364*col,21),kind.title(),font=font,anchor="mm",fill="#eee8dd")
             canvas.paste(resize_sprite(view.crop((586,48,1162,448)),(360,250)),(2+364*col,44))

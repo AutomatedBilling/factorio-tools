@@ -305,7 +305,7 @@ def render(key):
         ob.rotation_euler.rotate(turn)
     rig.setup_world(scene)
     scene.world.node_tree.nodes.get("Background").inputs[1].default_value = .24
-    cam = rig.setup_camera(scene,4)
+    cam = rig.setup_camera(scene,4, elevation_deg=rig.LEGACY_ELEVATION)
     cam.location.z += 1.16
     for pos, energy, size in [((-3,-4,6),475,3),((3,2,5),310,2.5)]:
         bpy.ops.object.light_add(type="AREA",location=pos)

@@ -50,7 +50,7 @@ def gallery():
         sheet = Image.new("RGBA",(144*8,100*5))
         for i,canvas in enumerate(overview):
             frame = read(kind,i)
-            sprite = finish_color(downsample(frame))
+            sprite = finish_color(downsample(frame), screen_grain=False)
             sheet.paste(sprite,((i%8)*144,(i//8)*100))
             solid = Image.new("RGB",frame.size,background)
             solid.paste(frame,mask=frame.getchannel("A"))

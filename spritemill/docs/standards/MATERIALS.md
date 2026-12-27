@@ -24,6 +24,10 @@ Before assigning finishes, follow the [texture library README](../../textures/RE
 - Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
 - Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The isolated spring retains satin iron. The revised piston uses honed wire. Reserve the bright burnished finish for sliding shafts such as the inline ram. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
 
+## Construction stone
+
+Use the shared stone-limestone and stone-basalt builders at 2.4 repeats per tile on every axis. Check the applied scale on a broad face and an edge at 64 and 32 pixels per tile. Match the [Mint](../../examples/index.html#mint) for grain size. Its limestone brightness multiplier of 0.49 is local to the glowing altar.
+
 ## Choose by function
 
 | Surface | Iron palette | Working example |

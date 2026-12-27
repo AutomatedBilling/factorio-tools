@@ -14,13 +14,12 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core.subjects import AUGER_FRAMES, CHEST, RENDER_PX_PER_TILE, SUBJECTS
+from core.subjects import (AUGER_FRAMES, BUILDING_ELEVATION, CHEST, LEGACY_ELEVATION,
+                           RENDER_PX_PER_TILE, SUBJECTS)
 
 # 1 Blender unit = 1 Factorio tile.
 CAMERA_DISTANCE = 6.0
-# Elevation from the ground, looking from the south. Lower than 44 deg so
-# the player-facing front reads as tall as the stock chests.
-CAMERA_ELEVATION_DEG = 31.0
+# Elevation above ground, looking north. Older studies explicitly retain 31 degrees.
 
 CRATE_W = 0.84
 CRATE_D = 0.84
@@ -199,7 +198,7 @@ def setup_sun(scene, profile):
     return sun
 
 
-def setup_camera(scene, frame_tiles):
+def setup_camera(scene, frame_tiles, *, elevation_deg=BUILDING_ELEVATION):
     data = bpy.data.cameras.new("FactorioCam")
     data.type = "ORTHO"
     data.ortho_scale = frame_tiles
@@ -207,7 +206,7 @@ def setup_camera(scene, frame_tiles):
     data.clip_end = 40.0
     cam = bpy.data.objects.new("FactorioCam", data)
     scene.collection.objects.link(cam)
-    elev = math.radians(CAMERA_ELEVATION_DEG)
+    elev = math.radians(elevation_deg)
     cam.location = (
         0.0,
         -CAMERA_DISTANCE * math.cos(elev),
@@ -409,7 +408,8 @@ def main():
     setup_render(scene, frame_tiles)
     setup_world(scene)
     setup_sun(scene, profile)
-    setup_camera(scene, frame_tiles)
+    elevation = LEGACY_ELEVATION if args.subject == "swatches" else subject.elevation_deg
+    setup_camera(scene, frame_tiles, elevation_deg=elevation)
     ground = setup_ground(profile)
     if working:
         scene.eevee.taa_render_samples = 24

@@ -2,6 +2,10 @@
 
 Use these mechanisms inside larger machines. Judge changes by what they add to the finished Factorio sprite. See the [Workshop README](README.md) for preview and mounting instructions.
 
+## Future study | Pipe engine
+
+Route pipe runs around a machine through a sequence of 90-degree elbows. Try a visible return loop, supported bends and couplings where runs meet a housing. Use the Mint manifold as one reference and a boiler as a possible second host. Keep access to the working parts clear. Idea only, no build started.
+
 ## Ready to reuse
 
 - **[Gear pairs](gears.py)** - Use spur gears on parallel shafts or bevel gears to turn a corner. [Sizing and frame budgets](README.md#reuse-a-gear-pair)

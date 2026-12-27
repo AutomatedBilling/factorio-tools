@@ -2,6 +2,10 @@
 
 **2026-12-26 | Brief approved. Approved and archived all three standalone animations with R3 satin rubber. The hinged version keeps the updated joint and figured birch boards.** Start fresh. Preserve the rejected [industrial bellows studies](industrial-bellows.md) as history. This comparison isolates the folding chamber. Leave the crank, motor and host building out of view.
 
+## 2026-12-26 | Square sheet correction
+
+The Mint revealed stationary noise from finish_color after downsampling. Retain R3, fold_rest, geometry and timing. Repacked the square sprite sheet without screen grain. The full-size gallery loops already bypassed that pass. The exporter now disables screen grain for all three kinds on future builds.
+
 ## Current decision
 
 The host supplies motion. Omit frames, arms, rails, shoes and external drive fittings. Retain the fork, pin and bolted leaf. [Review the loops](../../examples/doodads/bellows.gif) and see the [integration notes](../../doodads/README.md#standalone-bellows). All three use a two-second example cycle. The initial studies below are history. Machine-specific clearances and in-game appearance remain untested.

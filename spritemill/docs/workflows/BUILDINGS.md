@@ -54,6 +54,12 @@ Write a design brief before any model exists. The brief names the stage of the g
 
 Name the surfaces the building will need, but do not make swatches or apply finishes yet. The first models are untextured. Texture work starts after the user accepts the gray construction.
 
+### First camera and export checks
+
+Start new buildings at 50 degrees above ground. In the first clay comparison, check visible top depth, front height and footprint against a stock peer. A horizontal circle projects to about 77% as tall as wide at this angle. Verify the same framing in game. Keep color and shadow registration together.
+
+During the first motion review, inspect the packed atlas playing at game size and enlarged. Follow a fold, pin or scratch through one cycle. If grain stays in place as the part moves, compare raw frames with the atlas before editing the material. See the [rendering guide](../standards/RENDERING.md#sprite-rules).
+
 ### 2. Grayscale silhouettes
 
 The mockup is a cheap untextured blockout on the Factorio rig, rendered with the same camera, shadow, and footprint as the finished sprite. Use one gray clay material. A blockout shows the silhouette, the walk line, the mouth, the chimney, and the main masses. It does not need fine stonework or any surface finish. It does need varied forms. A stack of rectangles is not a blockout.

@@ -21,7 +21,7 @@ def render(key):
     rig.setup_render(scene, 3)
     rig.setup_world(scene)
     rig.setup_sun(scene, MINER)
-    rig.setup_camera(scene, 3)
+    rig.setup_camera(scene, 3, elevation_deg=rig.LEGACY_ELEVATION)
     scene.camera.data.ortho_scale = 2.25
     scene.render.resolution_x, scene.render.resolution_y = 864, 576
     scene.eevee.taa_render_samples = 16

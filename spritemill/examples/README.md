@@ -21,6 +21,7 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Machines
 
+- [The Mint](machines/mint.gif) | Approved 3x3 industrial enchanting table, 40 frames at 20 fps. [Brief and rebuild steps](../briefs/buildings/industrial-enchanting-table.md)
 - [W1 water mills](machines/watermill-w1-detail.gif) | Figured Birch and Smoked Oak, 120 frames at 20 fps. [Game 1x](machines/watermill-w1-1x.gif) / [Game 2x](machines/watermill-w1-2x.gif) / [Brief](../briefs/buildings/water-mill.md)
 - [Helve assembler](machines/helve-assembler.gif) · Approved 2×2 V2 sprite at atlas resolution · 48 frames at 20 fps. [Original full render before projection adjustment](machines/helve-v2-original.gif) · [Brief and rebuild steps](../briefs/buildings/one-tile-assembler.md)
 

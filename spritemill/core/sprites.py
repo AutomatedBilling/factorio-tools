@@ -74,8 +74,8 @@ def opaque_bottom_screen(image, shift_y):
     return shift_y + (last_row + 0.5 - image.height / 2) * 0.5
 
 
-def finish_color(image):
-    """The original contrast curve, deterministic grain and edge darkening."""
+def finish_color(image, *, screen_grain=False):
+    """Keep contrast and edge shading. Opt into screen grain only to reproduce legacy art."""
     curve = [max(0, min(255, round(((v / 255 - 0.5) * 1.06 + 0.5) * 255))) for v in range(256)]
     pixels = image.load()
     out = image.copy()
@@ -85,12 +85,12 @@ def finish_color(image):
             r, g, b, a = pixels[x, y]
             if a < 8:
                 continue
-            grain = (((x * 17 + y * 31) ^ (x * y * 13)) & 15) - 7
+            offset = ((((x * 17 + y * 31) ^ (x * y * 13)) & 15) - 7) if screen_grain else 0
             for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
                 if not (0 <= nx < image.width and 0 <= ny < image.height) or pixels[nx, ny][3] < 8:
-                    grain -= 8
+                    offset -= 8
                     break
-            rgb = tuple(max(0, min(255, curve[v] + grain)) for v in (r, g, b))
+            rgb = tuple(max(0, min(255, curve[v] + offset)) for v in (r, g, b))
             dest[x, y] = (*rgb, a)
     return out
 

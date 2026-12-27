@@ -166,7 +166,7 @@ def build(study, compression):
     rig.setup_render(scene, 4)
     rig.setup_world(scene)
     rig.setup_sun(scene, MINER)
-    rig.setup_camera(scene, 4)
+    rig.setup_camera(scene, 4, elevation_deg=rig.LEGACY_ELEVATION)
     scene.render.resolution_x = scene.render.resolution_y = 2048
     scene.eevee.taa_render_samples = 16
     clay = Clay().iron

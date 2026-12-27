@@ -21,7 +21,7 @@ for key in PALETTES:
         obj.rotation_euler.rotate(mill.turn)
     rig.setup_render(scene,6)
     rig.setup_world(scene)
-    rig.setup_camera(scene,6).location.z += 1.16
+    rig.setup_camera(scene,6, elevation_deg=rig.LEGACY_ELEVATION).location.z += 1.16
     scene.render.resolution_x = scene.render.resolution_y = 768
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 8

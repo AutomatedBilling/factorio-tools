@@ -22,7 +22,7 @@ def review():
     rig.setup_render(s,4)
     rig.setup_world(s)
     rig.setup_sun(s, MINER)
-    rig.setup_camera(s,4)
+    rig.setup_camera(s,4, elevation_deg=rig.LEGACY_ELEVATION)
     s.eevee.taa_render_samples = 24
     palette = Iron()
     machine = mount(piston(), palette)

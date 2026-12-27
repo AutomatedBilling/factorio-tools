@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 
 
+BUILDING_ELEVATION = 50.0
+LEGACY_ELEVATION = 31.0
 RENDER_PX_PER_TILE = 256
 FINAL_PX_PER_TILE = 64
 
@@ -37,6 +39,7 @@ class Subject:
     stem: str
     profile: Profile
     draft_only: bool = False
+    elevation_deg: float = BUILDING_ELEVATION
 
 
 # A review sheet is a selection, not a list of all renderable subjects.
@@ -45,16 +48,16 @@ STEEL_ROW = ("bands", "jacket", "pipes")
 MINER_ROW = ("auger", "walking-beam", "bite-wheel")
 CRAWLER_ROW = ("fiddler", "shore-crab", "hermit")
 SUBJECTS = {
-    "crate": Subject("iron-crate", CHEST),
-    "furnace": Subject("dark-furnace", ELECTRIC),
-    "stone": Subject("cobble-furnace", STONE),
-    **{key: Subject(f"{key}-furnace", STONE) for key in (*STONE_ROW, "cairn", "arch")},
-    **{key: Subject(f"{key}-furnace", STEEL) for key in (*STEEL_ROW, "ducts", "drum", "crown")},
-    **{key: Subject(f"{key}-miner", MINER, draft_only=True) for key in MINER_ROW},
-    **{key: Subject(f"{key}-crawler", CRAWLER, draft_only=True) for key in CRAWLER_ROW},
-    "crawler-v2": Subject("forest-crawler-v2", CRAWLER, draft_only=True),
-    "crawler-v3": Subject("forest-crawler-v3", CRAWLER, draft_only=True),
-    "auger-static": Subject("auger-drill", MINER),
+    "crate": Subject("iron-crate", CHEST, elevation_deg=LEGACY_ELEVATION),
+    "furnace": Subject("dark-furnace", ELECTRIC, elevation_deg=LEGACY_ELEVATION),
+    "stone": Subject("cobble-furnace", STONE, elevation_deg=LEGACY_ELEVATION),
+    **{key: Subject(f"{key}-furnace", STONE, elevation_deg=LEGACY_ELEVATION) for key in (*STONE_ROW, "cairn", "arch")},
+    **{key: Subject(f"{key}-furnace", STEEL, elevation_deg=LEGACY_ELEVATION) for key in (*STEEL_ROW, "ducts", "drum", "crown")},
+    **{key: Subject(f"{key}-miner", MINER, draft_only=True, elevation_deg=LEGACY_ELEVATION) for key in MINER_ROW},
+    **{key: Subject(f"{key}-crawler", CRAWLER, draft_only=True, elevation_deg=LEGACY_ELEVATION) for key in CRAWLER_ROW},
+    "crawler-v2": Subject("forest-crawler-v2", CRAWLER, draft_only=True, elevation_deg=LEGACY_ELEVATION),
+    "crawler-v3": Subject("forest-crawler-v3", CRAWLER, draft_only=True, elevation_deg=LEGACY_ELEVATION),
+    "auger-static": Subject("auger-drill", MINER, elevation_deg=LEGACY_ELEVATION),
 }
 
 # Saved bundles with no builder in this checkout. Never imply they're reproducible.

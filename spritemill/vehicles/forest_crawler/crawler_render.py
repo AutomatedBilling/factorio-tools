@@ -47,7 +47,7 @@ def scene_for(tiles):
     rig.setup_render(scene, tiles)
     rig.setup_world(scene)
     rig.setup_sun(scene, CRAWLER)
-    rig.setup_camera(scene, tiles)
+    rig.setup_camera(scene, tiles, elevation_deg=rig.LEGACY_ELEVATION)
     scene.eevee.taa_render_samples = 24
     return scene
 
@@ -83,7 +83,7 @@ def turntable(folder, count, part):
     lenses = sorted((o for o in root.children if o.name.startswith("Headlamp lens")),
                     key=lambda o: o.location.x)
     positions = [[] for _ in lenses]
-    elev = radians(rig.CAMERA_ELEVATION_DEG)
+    elev = radians(rig.LEGACY_ELEVATION)
     for shadow in (False, True):
         if shadow:
             ground.hide_render = False
@@ -223,7 +223,7 @@ def legs(folder):
     scene.objects["Fill"].data.energy = 0.28
     scene.objects["SideFill"].data.energy = 0.16
     p = crawlers.Palette()
-    elev = radians(rig.CAMERA_ELEVATION_DEG)
+    elev = radians(rig.LEGACY_ELEVATION)
     up = Vector((0, sin(elev), cos(elev)))
     normal = Vector((0, -cos(elev), sin(elev)))
     thigh = RIGHT * -1
