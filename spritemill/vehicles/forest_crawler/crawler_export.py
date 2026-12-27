@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 
-from core.paths import MODS, PREVIEW, ROOT
+from core.paths import MODS, PREVIEW
 from buildings.miners.auger_animation import remove_specks, window
 from check import load_rgba
 from core.sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black

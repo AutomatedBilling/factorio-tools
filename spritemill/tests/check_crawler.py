@@ -1,14 +1,20 @@
 """Run a disposable base-only Factorio scenario against both crawler stances."""
 
+import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import argparse
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from vehicles.forest_crawler.crawler_export import MOD, ROOT, check
+from vehicles.forest_crawler.crawler_export import MOD, check
+from core.paths import PREVIEW
 from core.preview import GAME
 
 
@@ -143,7 +149,7 @@ for _, t in pairs(g.light_positions) do assert(#t == g.animation.direction_count
         if "Crawler walk and harvest passed" not in log:
             raise SystemExit(log)
         if graphics:
-            dest = ROOT / ".preview" / "crawler-game"
+            dest = PREVIEW / "crawler-game"
             dest.mkdir(parents=True, exist_ok=True)
             for tick in (100, 180, 232):
                 capture = root / "script-output" / f"crawler-{tick}.png"

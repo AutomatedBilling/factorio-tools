@@ -1,14 +1,18 @@
 """Exercise the installed preview in a disposable world and capture actual game frames."""
 import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import json
 
 motion = '--motion' in sys.argv
 import os
 import shutil
 import subprocess
-from pathlib import Path
 from tempfile import TemporaryDirectory
-from make import MOD_ROOT
+from core.paths import MOD_ROOT, PREVIEW
 from core.preview import GAME
 
 TEST = """
@@ -70,4 +74,4 @@ with TemporaryDirectory(prefix="watermill-") as temp:
     if motion:
         review.capture(root)
     for zoom in (() if motion else (1,2)):
-        shutil.copy2(root/"script-output"/f"W1-game-{zoom}.png",Path(__file__).parent/".preview/wood-mills")
+        shutil.copy2(root/"script-output"/f"W1-game-{zoom}.png",PREVIEW / "wood-mills")
