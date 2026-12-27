@@ -8,8 +8,8 @@ import sys
 import bpy
 from mathutils import Vector
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import crawlers
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vehicles.forest_crawler import crawlers
 import materials
 import rig
 from ironwork import RIGHT, UP, band_mesh, bar, box, cylinder, mesh, rod

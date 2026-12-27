@@ -10,7 +10,7 @@ from PIL import Image
 
 from buildings.miners import auger_animation
 import check
-import crawler_export
+from vehicles.forest_crawler import crawler_export
 import make
 import preview
 from sprites import crop_and_shift

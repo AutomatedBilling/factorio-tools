@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from crawler_export import MOD, ROOT, check
+from vehicles.forest_crawler.crawler_export import MOD, ROOT, check
 from preview import GAME
 
 

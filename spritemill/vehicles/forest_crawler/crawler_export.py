@@ -8,13 +8,13 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 
+from core.paths import MODS, PREVIEW, ROOT
 from buildings.miners.auger_animation import remove_specks, window
 from check import load_rgba
 from sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black
 
 
-ROOT = Path(__file__).resolve().parent
-MOD = ROOT.parent.parent / "mods" / "forest-crawler"
+MOD = MODS / "forest-crawler"
 ART = Path("graphics/entity/forest-crawler")
 LAYERS = ("head", "head-shadow", "base", "base-shadow")
 
@@ -283,12 +283,12 @@ def review(frames, path):
 
 def export(blender, draft):
     count = 16 if draft else 64
-    preview = ROOT / ".preview" / f"crawler-{count}"
+    preview = PREVIEW / f"crawler-{count}"
     preview.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="crawler-render-") as tmp:
         raw = Path(tmp)
         subprocess.run([str(blender), "--background", "--factory-startup", "--python-exit-code", "1",
-                        "--python", str(ROOT / "crawler_render.py"), "--", str(raw), str(count)], check=True)
+                        "--python", str(Path(__file__).with_name("crawler_render.py")), "--", str(raw), str(count)], check=True)
         bundle = raw / "bundle"
         frames = build(raw, bundle, count)
         review(frames, preview / "headings.png")

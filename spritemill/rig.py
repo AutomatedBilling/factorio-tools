@@ -362,7 +362,7 @@ def render_pass(scene, out, stem, working, shadow=False):
 
 def entity_builders():
     from buildings.miners import auger
-    import crawlers
+    from vehicles.forest_crawler import crawlers
     from buildings.furnaces import furnaces
     from buildings.miners import miners
     from buildings.furnaces import steel

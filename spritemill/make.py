@@ -78,7 +78,7 @@ def finish_animation(folder: Path, draft: bool):
 
 def make(key: str, draft: bool = False):
     if key == "crawler":
-        from crawler_export import export
+        from vehicles.forest_crawler.crawler_export import export
         return export(BLENDER, draft)
     keys = preview.SHEETS[key][1] if key in preview.SHEETS else (key,)
     if any(SUBJECTS[k].draft_only for k in keys if k in SUBJECTS):
