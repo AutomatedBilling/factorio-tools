@@ -4,11 +4,11 @@ from pathlib import Path
 from math import radians
 import bpy
 
-root = Path(__file__).resolve().parent
-sys.path.insert(0, str(root))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from core.paths import DOCS
 import materials
 import rig
-import texture_dictionary as td
+from textures import texture_dictionary as td
 from doodads.geneva import station_table
 from doodads.mount import mount
 from ironwork import Iron
@@ -38,8 +38,7 @@ def render(key):
     td.render_hero_entry(out, key, builder, "BLENDER_EEVEE_NEXT")
 
 
-out = root / "docs" / "studies" / "cast-iron"
+out = DOCS / "studies" / "cast-iron"
 out.mkdir(exist_ok=True)
 for key in ("sand", "oxide", "oil", "original"):
     render(key)
-

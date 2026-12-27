@@ -2,16 +2,15 @@
 from pathlib import Path
 import sys
 
-root = Path(__file__).resolve().parent
-sys.path.insert(0, str(root))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from core.paths import DOCS
 import materials
-import texture_dictionary as td
+from textures import texture_dictionary as td
 
-out = root / "docs" / "studies" / "sand-cast"
+out = DOCS / "studies" / "sand-cast"
 out.mkdir(exist_ok=True)
 for key, contrast, fine in (("a0", 1, False), ("a1", .65, False),
                             ("a2", .35, False), ("a3", .35, True)):
     def build():
         return materials.cast_iron(sand_contrast=contrast, fine_grain=fine)
     td.render_hero_entry(out, key, build, "BLENDER_EEVEE_NEXT")
-

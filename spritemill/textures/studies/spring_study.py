@@ -5,8 +5,8 @@ from math import radians
 
 import bpy
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from core.paths import DOCS
 import rig
 from doodads.piston import piston
 from doodads.mount import mount
@@ -15,7 +15,7 @@ from subjects import MINER
 
 
 def review():
-    out = ROOT / "docs" / "studies" / "spring-oxidation"
+    out = DOCS / "studies" / "spring-oxidation"
     out.mkdir(exist_ok=True)
     rig.clear_scene()
     s = bpy.context.scene
@@ -42,4 +42,3 @@ def review():
 
 if __name__ == "__main__":
     review()
-

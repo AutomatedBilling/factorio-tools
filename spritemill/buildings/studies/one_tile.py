@@ -1,11 +1,16 @@
 """Blender -b -P one_tile.py -- A B C. Grayscale review only."""
 import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
 from math import pi, sin, cos, atan2
 from dataclasses import replace
 import bpy
 from mathutils import Matrix, Vector
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rig
 from subjects import CHEST
 from ironwork import Clay, box, cylinder, ring, rod
@@ -16,7 +21,7 @@ from doodads.slider_crank import slider_crank
 X,Y,Z=(1,0,0),(0,1,0),(0,0,1)
 T=Matrix.Translation
 R=lambda a,k: Matrix.Rotation(a,4,k)
-out=Path(__file__).parent/'.preview'/'one-tile'
+out=PREVIEW / 'one-tile'
 out.mkdir(parents=True,exist_ok=True)
 
 def block(p,d,b=.012):

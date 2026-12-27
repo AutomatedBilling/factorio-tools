@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 import bpy
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.paths import DOCS
 import materials as m
 
 
@@ -109,8 +109,8 @@ def steel(kind, axis="Z"):
 
 
 def review():
-    import texture_dictionary as td
-    out = ROOT / "docs" / "studies" / "machined-steel"
+    from textures import texture_dictionary as td
+    out = DOCS / "studies" / "machined-steel"
     out.mkdir(exist_ok=True)
     scene = bpy.context.scene
     td.clear_scene()
@@ -134,4 +134,3 @@ def review():
 
 if __name__ == "__main__":
     review()
-

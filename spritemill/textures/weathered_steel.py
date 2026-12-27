@@ -2,8 +2,8 @@
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.paths import DOCS
 import materials as m
 
 
@@ -82,10 +82,10 @@ def weathered(kind):
 
 
 if __name__ == "__main__":
-    import texture_dictionary as td
+    from textures import texture_dictionary as td
     import bpy
     import ironwork
-    out = ROOT / "docs" / "studies" / "weathered-steel"
+    out = DOCS / "studies" / "weathered-steel"
     out.mkdir(exist_ok=True)
     s = bpy.context.scene
     td.clear_scene()
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     for part in parts:
         td.apply_mat(part,steel)
     td.render_to(s,out/"ref.png")
-    td.render_to(s,ROOT/"docs/texture-dictionary/renders/library-honed-steel.png")
+    td.render_to(s,DOCS/"texture-dictionary/renders/library-honed-steel.png")
     for key in ("w1","w2","w3"):
         mat = weathered(key)
         for part in parts:
@@ -109,4 +109,3 @@ if __name__ == "__main__":
         for part in parts[1:]:
             td.apply_mat(part,steel)
         td.render_to(s,out/(key+"-mixed.png"))
-

@@ -13,8 +13,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-ROOT = Path(__file__).resolve().parent
-MAPS = ROOT / "docs" / "texture-dictionary" / "maps"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.paths import DOCS
+MAPS = DOCS / "texture-dictionary" / "maps"
 
 
 def clear_scene():
@@ -1134,7 +1135,6 @@ ENTRIES = [
 
 
 def current_library_entries():
-    sys.path.insert(0, str(ROOT))
     import materials
 
     entries = []
