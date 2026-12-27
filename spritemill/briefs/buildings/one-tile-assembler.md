@@ -2,7 +2,7 @@
 
 ## Final decision · 2026-12-26
 
-The user selected the 2×2 V2 machine in Factorio. Keep the one-tile filename for existing links and the 1×1 variant for comparison. The original request and study notes below are historical. [Game proportions](../examples/machines/helve-assembler.gif) · [Original full render](../examples/machines/helve-v2-original.gif).
+The user selected the 2×2 V2 machine in Factorio. Keep the one-tile filename for existing links and the 1×1 variant for comparison. The original request and study notes below are historical. [Game proportions](../../examples/machines/helve-assembler.gif) · [Original full render](../../examples/machines/helve-v2-original.gif).
 
 B1 supplied the helve hammer. H1d supplied the clipped casting, angled recessed gear and four replaceable skid bars. Their burnished tops suggest dies sliding across them. Retain the oxidized roller supports, moving roller wear and turning bevel shaft with its marked end bolt. The fixed bearing housing stays dark. The exposed cam and recessed gear share the animation clock. Their internal transmission is implied.
 
@@ -81,10 +81,10 @@ Keep the mill’s paired cast supports and round bearing bosses. Turn the workin
 
 ## Reusing the workshop parts
 
-Use the [workshop mounting instructions](../doodads/README.md) and pose the original assemblies in the host with one clay material. Keep the working joints even for stills.
+Use the [workshop mounting instructions](../../doodads/README.md) and pose the original assemblies in the host with one clay material. Keep the working joints even for stills.
 
-- [Gear pair](../doodads/gears.py) in A, B and C. Use `gear_pair` in coplanar mode with equal tooth counts (at least 12 each). Each pitch radius is half the distance between roll axes. Mount through `mount` and align both hubs with the bearing centers. The rolls turn inward at the tray.
-- [Slider crank](../doodads/slider_crank.py) in B. Start with `slider_crank(0.35, 1.06)`. The rod alone exceeds one tile and the native stroke is 0.70 tile. Test a uniformly scaled assembly including its supports, travel and sockets. Align its crank axis with the lower roll, secure the foot to the bed and attach the shoe to the ram’s `output`. Check the full travel envelope before detailing. If it crowds the rolls, show the same view without the feeder for comparison and record the fit problem.
+- [Gear pair](../../doodads/gears.py) in A, B and C. Use `gear_pair` in coplanar mode with equal tooth counts (at least 12 each). Each pitch radius is half the distance between roll axes. Mount through `mount` and align both hubs with the bearing centers. The rolls turn inward at the tray.
+- [Slider crank](../../doodads/slider_crank.py) in B. Start with `slider_crank(0.35, 1.06)`. The rod alone exceeds one tile and the native stroke is 0.70 tile. Test a uniformly scaled assembly including its supports, travel and sockets. Align its crank axis with the lower roll, secure the foot to the bed and attach the shoe to the ram’s `output`. Check the full travel envelope before detailing. If it crowds the rolls, show the same view without the feeder for comparison and record the fit problem.
 
 ## Real-world references
 

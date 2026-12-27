@@ -7,7 +7,7 @@ sys.path.insert(0, str(root))
 import materials
 import texture_dictionary as td
 
-out = root / "docs" / "cast-metal"
+out = root / "docs" / "studies" / "cast-metal"
 out.mkdir(exist_ok=True)
 for key, response in (("a2", "original"), ("b1", "matte"), ("b2", "soft"), ("b3", "rubbed")):
     def build():

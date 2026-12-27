@@ -1,6 +1,6 @@
 # Factorio sprite spec
 
-The file contract for art this tool will emit. Checked against the local Factorio **2.1.25** install and the notes in [Forest Crawler visual design](../../../mods/forest-crawler/docs/visual-design.md).
+The file contract for art this tool will emit. Checked against the local Factorio **2.1.25** install and the notes in [Forest Crawler visual design](../../../../mods/forest-crawler/docs/visual-design.md).
 
 A picture is not an entity. The mod points a prototype at a PNG and says how to slice it.
 
@@ -78,7 +78,7 @@ Wube did not publish exact camera numbers. Community work that matches vanilla w
 
 FFF-133 states the official projection: dimetric, 45°, with a square tile drawn as a 1 by √2 rectangle. Models often need a stretch or a cheated footprint so they sit on the square grid. The oil refinery is four models, not one rotatable model.
 
-Those are starting references, not Spritemill settings. The calibrated [rig](../rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
+Those are starting references, not Spritemill settings. The calibrated [rig](../../rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../../subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
 
 ## License
 
@@ -89,8 +89,16 @@ Those are starting references, not Spritemill settings. The calibrated [rig](../
 
 Source: [Factorio Terms of Service](https://www.factorio.com/terms-of-service), mod portal and intellectual-property sections.
 
+## Automatic aspect validation
+
+Use [sprites.resize_sprite](../../sprites.py) for every sprite resize before atlas packing, including custom exports. Use downsample for standard rig passes. Measure the rectangle actually sampled after any source crop. The relative error is abs((output height / input height) / (output width / input width) - 1). More than 1% fails export. Fix the scale and retry automatically. Fit within the target cell with a common scale, then pad transparent margins or crop unused space while retaining the same origin across the cycle. Apply the same transform to matched color and shadow layers.
+
+Two historical designs retain their exact reported projections for reproduction. W1 still and motion use 384 by 512 cells from square frames (+33.33% relative height). Helve tall idle and motion use 192 by 272 cells from square crops (+41.67%). Its original separate shadow remains unchanged. A legacy name only accepts its recorded input and output dimensions. Never reuse those exceptions for new designs.
+
+Run check.py and the unit tests after exporter changes. The checker reports registered exceptions and scans core and custom exporters for direct resize calls. Name new exporters *_export.py or register them in check_export_paths. A saved PNG alone cannot establish its source proportions. Validation runs on the actual frames at export time.
+
 ## Current checks
 
-[check.py](../check.py) verifies the actual PNG format and RGBA mode, transparent edges, solid pixels, near-black shadow, 64×64 icon, generated single-frame Lua against the PNG sizes, and color bottom against the profile. It checks saved files without rendering.
+[check.py](../../check.py) verifies the actual PNG format and RGBA mode, transparent edges, solid pixels, near-black shadow, 64×64 icon, generated single-frame Lua against the PNG sizes, and color bottom against the profile. It checks saved files without rendering.
 
 Inspect shadow direction, softness, layer registration, baked floors, apparent footprint and silhouette in the game. The checker also calls `auger_animation.check` for the working Auger cycle. Other animation formats need their own checks. Visual review remains separate.

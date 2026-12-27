@@ -4,7 +4,7 @@
 
 Both finished loops are accepted. Keep the inline drive as the general-purpose linkage. Its burnished cylindrical ram slides through a round flanged guide. The rod stays square and each foot has four corner anchors. Keep the low bed with its square ram and six-spoke wheel for texture studies. Retire the upright offset study.
 
-Run `py -3 -m doodads slider-inline --animate` or `py -3 -m doodads slider-bed --animate` from Spritemill. The [three parameter trials](../doodads/README.md#reuse-a-slider-crank) required no geometry edits. See [verification](../doodads/README.md#verify) for clearance checks.
+Run `py -3 -m doodads slider-inline --animate` or `py -3 -m doodads slider-bed --animate` from Spritemill. The [three parameter trials](../../doodads/README.md#reuse-a-slider-crank) required no geometry edits. See [verification](../../doodads/README.md#verify) for clearance checks.
 
 ## Original clay brief
 
@@ -26,7 +26,7 @@ Build a small iron slider-crank a machinist would bolt onto a bigger machine. A 
 
 At a glance, show **three connected arms**: a round crank, a square connecting rod, and a square-section ram. A moment later the eye should find the fixed crank pivot, the two pins, and the guide that keeps the slider on its line. Leave daylight around the crank path. Cover the crank pin with a thumb and the linkage must still read as a slider-crank, not as a loose pile of bars.
 
-This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../doodads/README.md), [spring piston](../doodads/piston.py), and [Geneva drive](geneva-drive.md): forged masses, supported shafts, clear joints. The earlier bellows and side-ram studies are rejected. Their driving arms cut through the supports that held them. Do not repeat that mistake.
+This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../../doodads/README.md), [spring piston](../../doodads/piston.py), and [Geneva drive](geneva-drive.md): forged masses, supported shafts, clear joints. The earlier bellows and side-ram studies are rejected. Their driving arms cut through the supports that held them. Do not repeat that mistake.
 
 This brief also asks for a reusable builder, not only three pictures. A caller must be able to pass the crank length, the connecting-rod length, and the slider travel or guide placement. The crank is round in either of the senses defined above. The connecting rod and the slider arm are always square. The builder must refuse lengths that cannot turn through a full circle without binding or intersecting.
 
@@ -34,7 +34,7 @@ This brief also asks for a reusable builder, not only three pictures. A caller m
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study in-line slider-cranks, offset slider-cranks, steam-engine crossheads, and pump drives. Look at how the crank clears its own stand, how the connecting rod clears the guide, and how a real builder keeps the pins from walking off their arms.
 
-Invent the tools you need: a pose solver for the three arms, a clearance check, pin joints, or a guide block. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: a pose solver for the three arms, a clearance check, pin joints, or a guide block. Research techniques under the [workshop rules](../../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the linkage readable. The workshop aligns frames and evaluates explicit motions; it does not solve closed linkages. Write the pose from the crank angle. Do not fake a rod that could not reach the slider.
 

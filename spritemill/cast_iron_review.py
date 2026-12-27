@@ -38,7 +38,7 @@ def render(key):
     td.render_hero_entry(out, key, builder, "BLENDER_EEVEE_NEXT")
 
 
-out = root / "docs" / "cast-iron"
+out = root / "docs" / "studies" / "cast-iron"
 out.mkdir(exist_ok=True)
 for key in ("sand", "oxide", "oil", "original"):
     render(key)

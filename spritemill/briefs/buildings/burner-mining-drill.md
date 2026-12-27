@@ -14,7 +14,7 @@ This is the vanilla `burner-mining-drill` role. It burns fuel and delivers **raw
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study historical mining equipment, primitive steam engines, blacksmithing and early mechanical contraptions. Look at how force traveled through them and how the materials aged.
 
-Invent the tools you need: helical flights, forged brackets, riveted joints, gears, chipped teeth, grease in recesses or localized wear. Research techniques and source lightweight, permissively licensed textures under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: helical flights, forged brackets, riveted joints, gears, chipped teeth, grease in recesses or localized wear. Research techniques and source lightweight, permissively licensed textures under the [workshop rules](../../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing models are examples of what Spritemill has done, not a benchmark for what it should be capable of doing. Surprise us with the construction and character while respecting the era, materials, game camera and gameplay purpose.
 

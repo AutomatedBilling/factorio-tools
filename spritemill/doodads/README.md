@@ -1,5 +1,7 @@
 # Doodad Workshop
 
+For a new mechanism, follow the [doodad workflow](../docs/workflows/DOODADS.md).
+
 A doodad is a small working 3D assembly. Place it in a machine, pose it with the machine's clock and render everything together. The PNGs and GIFs are inspection aids, not parts to paste onto a sprite.
 
 ## Try it
@@ -57,7 +59,7 @@ Run Blender with `--background --factory-startup --python-exit-code 1 -P doodads
 
 ### Reuse a slider crank
 
-[Browse the finished examples](../examples/README.md) or read the [design decision](../briefs/slider-crank.md). These trials use the default arm, inline mount and phase.
+[Browse the finished examples](../examples/README.md) or read the [design decision](../briefs/doodads/slider-crank.md). These trials use the default arm, inline mount and phase.
 
 ```python
 from doodads.slider_crank import slider_crank

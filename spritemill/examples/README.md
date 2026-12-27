@@ -10,24 +10,25 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 - [Bevel gears 1:1](doodads/gear-corner-equal.gif) — 16 and 16 teeth · 32 frames · 1.6 s
 - [Bevel gears 2:1](doodads/gear-corner.gif) — 24 and 12 teeth · 64 frames · 3.2 s
 - [Bevel gears 10:1](doodads/gear-corner-ten.gif) — 120 and 12 teeth · 320 frames · 16 s
-- [Helve impact hammer](doodads/helve-saddle.gif) — Overhead cam · spring-loaded arm · polished dies. [Brief](../briefs/pneumatic-impact-hammer.md)
-- [Inline drive](doodads/slider-inline.gif) — Burnished round ram · square connecting rod. [Brief](../briefs/slider-crank.md)
-- [Low-bed drive](doodads/slider-bed.gif) — Spoked wheel · square ram · weathered rails. [Brief](../briefs/slider-crank.md)
+- [Helve impact hammer](doodads/helve-saddle.gif) — Overhead cam · spring-loaded arm · polished dies. [Brief](../briefs/doodads/pneumatic-impact-hammer.md)
+- [Inline drive](doodads/slider-inline.gif) — Burnished round ram · square connecting rod. [Brief](../briefs/doodads/slider-crank.md)
+- [Low-bed drive](doodads/slider-bed.gif) — Spoked wheel · square ram · weathered rails. [Brief](../briefs/doodads/slider-crank.md)
 - [Spring piston](doodads/piston.gif) — Honed wire · burnished guide. [Workshop](../doodads/README.md)
-- [Geneva station table](doodads/geneva-table.gif) — Six stations · honed locking disc. [Brief](../briefs/geneva-drive.md)
+- [Geneva station table](doodads/geneva-table.gif) — Six stations · honed locking disc. [Brief](../briefs/doodads/geneva-drive.md)
 - [Scotch yoke](doodads/yoke.gif) — Sand-cast flywheel · burnished roller. [Workshop](../doodads/README.md)
 
 ## Machines
 
-- [Helve assembler](machines/helve-assembler.gif) · Approved 2×2 V2 sprite at atlas resolution · 48 frames at 20 fps. [Original full render before projection adjustment](machines/helve-v2-original.gif) · [Brief and rebuild steps](../briefs/one-tile-assembler.md)
+- [W1 water mills](machines/watermill-w1-detail.gif) | Figured Birch and Smoked Oak, 120 frames at 20 fps. [Game 1x](machines/watermill-w1-1x.gif) / [Game 2x](machines/watermill-w1-2x.gif) / [Brief](../briefs/buildings/water-mill.md)
+- [Helve assembler](machines/helve-assembler.gif) · Approved 2×2 V2 sprite at atlas resolution · 48 frames at 20 fps. [Original full render before projection adjustment](machines/helve-v2-original.gif) · [Brief and rebuild steps](../briefs/buildings/one-tile-assembler.md)
 
-- [Auger](machines/auger-working.gif) — Accepted proof of concept · south-facing loop. [Brief](../briefs/burner-mining-drill.md)
+- [Auger](machines/auger-working.gif) — Accepted proof of concept · south-facing loop. [Brief](../briefs/buildings/burner-mining-drill.md)
 - [Dome furnace](machines/dome-furnace.png) — Stone furnace · silhouette study. [Design notes](../PROJECT_PLAN.md)
-- [Drum furnace](machines/drum-furnace.png) — Steel furnace · selected blockout. [Brief](../briefs/steel-furnace.md)
+- [Drum furnace](machines/drum-furnace.png) — Steel furnace · selected blockout. [Brief](../briefs/buildings/steel-furnace.md)
 
 ## Vehicles
 
-- [Forest Crawler](vehicles/forest-crawler-v3.png) — Approved cab design · south-facing design study. [Brief](../briefs/forest-crawler.md)
+- [Forest Crawler](vehicles/forest-crawler-v3.png) — Approved cab design · south-facing design study. [Brief](../briefs/vehicles/forest-crawler.md)
 
 ## Keeping examples useful
 

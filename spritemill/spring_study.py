@@ -15,7 +15,7 @@ from subjects import MINER
 
 
 def review():
-    out = ROOT / "docs" / "spring-oxidation"
+    out = ROOT / "docs" / "studies" / "spring-oxidation"
     out.mkdir(exist_ok=True)
     rig.clear_scene()
     s = bpy.context.scene

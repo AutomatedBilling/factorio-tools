@@ -1,6 +1,6 @@
 # Automation path
 
-Historical background. See the [current handoff](../PROJECT_PLAN.md) for decisions and [README](../README.md) for working commands.
+Historical background. See the [current handoff](../../PROJECT_PLAN.md) for decisions and [README](../../README.md) for working commands.
 
 Can AI fully automate Factorio art from a text brief to a placed sprite? Most of the machine, yes. The last look, not yet.
 

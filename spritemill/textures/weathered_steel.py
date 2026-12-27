@@ -85,7 +85,7 @@ if __name__ == "__main__":
     import texture_dictionary as td
     import bpy
     import ironwork
-    out = ROOT / "docs" / "weathered-steel"
+    out = ROOT / "docs" / "studies" / "weathered-steel"
     out.mkdir(exist_ok=True)
     s = bpy.context.scene
     td.clear_scene()

@@ -1,6 +1,6 @@
 # Research notes
 
-Historical background. See the [current handoff](../PROJECT_PLAN.md) for decisions and [README](../README.md) for working commands.
+Historical background. See the [current handoff](../../PROJECT_PLAN.md) for decisions and [README](../../README.md) for working commands.
 
 Gathered December 2026 for Spritemill. Each section says what the source actually proves.
 
@@ -60,9 +60,9 @@ The public recipe is Blender, an orthographic camera, a sun, a transparent backg
 
 ### Local notes already in this workspace
 
-- [Forest Crawler visual design](../../../mods/forest-crawler/docs/visual-design.md). Sprite sheets, `scale = 0.5`, shadow layers, why a chest is the first entity sprite, why spidertron is a bad first reskin.
-- [Forest Crawler picture options](../../../mods/forest-crawler/docs/picture-options.md). Option 7 is already "one Blender model, rendered to every size you need."
-- [Iconographer](../../iconographer/README.md). 64×64 icons, including a tiny software mesh path. That path is for icons, not entity sheets.
+- [Forest Crawler visual design](../../../../mods/forest-crawler/docs/visual-design.md). Sprite sheets, `scale = 0.5`, shadow layers, why a chest is the first entity sprite, why spidertron is a bad first reskin.
+- [Forest Crawler picture options](../../../../mods/forest-crawler/docs/picture-options.md). Option 7 is already "one Blender model, rendered to every size you need."
+- [Iconographer](../../../iconographer/README.md). 64×64 icons, including a tiny software mesh path. That path is for icons, not entity sheets.
 
 ### Practical camera starting point
 

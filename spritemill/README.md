@@ -2,11 +2,15 @@
 
 Spritemill turns scripted Blender models into original Factorio entity sprites. It supports static bundles, the south-facing Auger cycle and the Forest Crawler vehicle exporter. Change the builder, not the PNG. Standalone item icons belong in [Iconographer](../iconographer).
 
-**Start here:** [current designs and open decisions](PROJECT_PLAN.md) · [art direction and approval steps](AGENTS.md) · [sprite contract](docs/FACTORIO_SPRITE_SPEC.md). A saved image is not evidence of approval.
+**Start here:** [current designs and open decisions](PROJECT_PLAN.md) · [art direction and approval steps](AGENTS.md) · [sprite contract](docs/standards/FACTORIO_SPRITE_SPEC.md). A saved image is not evidence of approval.
+
+## Development workflows
+
+Choose [buildings](docs/workflows/BUILDINGS.md), [textures](docs/workflows/TEXTURES.md), [doodads](docs/workflows/DOODADS.md) or [vehicles](docs/workflows/VEHICLES.md) by the deliverable. The [agent guide](AGENTS.md) connects the workflows to shared standards. See [rendering](docs/standards/RENDERING.md) and [review and handoff](docs/standards/REVIEW_AND_HANDOFF.md) for common steps.
 
 ## Browse the work
 
-Open [the local gallery](examples/index.html) in Chrome or browse [the example folders](examples/README.md) directly. The [Workshop](doodads/README.md) covers reusable linkages and mounting. See the [texture library README](textures/README.md) for selection rules and the [review gallery](textures/index.html) for current statuses. The [finish guide](docs/TEXTURE_STRATEGY.md) explains how to apply finishes. For each new doodad, building or vehicle, save the design in [briefs/](briefs/) before modeling.
+Open [the local gallery](examples/index.html) in Chrome or browse [the example folders](examples/README.md) directly. The [Workshop](doodads/README.md) covers reusable linkages and mounting. See the [texture library README](textures/README.md) for selection rules and the [review gallery](textures/index.html) for current statuses. The [finish guide](docs/standards/MATERIALS.md) explains how to apply finishes. For each new doodad, building or vehicle, save the design in [briefs/](briefs/) before modeling.
 
 ## First run
 
@@ -52,7 +56,7 @@ Run from `spritemill/`, one command at a time:
 
 ### Forest Crawler studies
 
-Render the [faceted cab and headlights](briefs/forest-crawler.md) with `py -3 make.py crawler-v3 --draft`. Compare `.preview/drafts/forest-crawler-v3-game-size.png` and `forest-crawler-v3-review.png`. Substitute `v2` for the round roof. Both run independently of the original review row.
+Render the [faceted cab and headlights](briefs/vehicles/forest-crawler.md) with `py -3 make.py crawler-v3 --draft`. Compare `.preview/drafts/forest-crawler-v3-game-size.png` and `forest-crawler-v3-review.png`. Substitute `v2` for the round roof. Both run independently of the original review row.
 
 All walkers in `crawlers.py` are static, south-facing and draft-only. To reproduce the three original studies, run sequentially:
 
@@ -67,7 +71,7 @@ In `.preview/drafts/`, compare `crawler-game-size.png` (finished sprite processi
 
 ### Helve assembler preview
 
-The accepted [2×2 Helve assembler](examples/index.html#helve-assembler) uses the [V2 rebuild steps](briefs/one-tile-assembler.md). The sibling Spritemill Preview mod needs `require("helve-preview").register()` in data.lua and `require("helve-preview").commands()` in control.lua once. Running `py -3 helve_sizes.py` installs the adapter, tall sheets and shadow there. Restart Factorio. Use `/spritemill-helve` on a test map or add `compare` for the original footprint comparison.
+The accepted [2×2 Helve assembler](examples/index.html#helve-assembler) uses the [V2 rebuild steps](briefs/buildings/one-tile-assembler.md). The sibling Spritemill Preview mod needs `require("helve-preview").register()` in data.lua and `require("helve-preview").commands()` in control.lua once. Running `py -3 helve_sizes.py` installs the adapter, tall sheets and shadow there. Restart Factorio. Use `/spritemill-helve` on a test map or add `compare` for the original footprint comparison.
 
 ### Burner mining drill previews
 
@@ -89,7 +93,7 @@ Restart Factorio and run `/spritemill-auger` in a test save, four tiles north of
 
 `py -3 check_auger.py` uses headless Factorio on Windows to check placement, direction, unfueled and working status, delivery and blocked output in a temporary world. Add `--installed` to test a copy of the full preview mod instead of the standalone bundle. Neither command loads a player save or evaluates the visuals.
 
-The three [miner studies](briefs/burner-mining-drill.md) are draft-only. Render in order, then assemble the review sheet:
+The three [miner studies](briefs/buildings/burner-mining-drill.md) are draft-only. Render in order, then assemble the review sheet:
 
 ```
 py -3 make.py auger --draft
@@ -112,8 +116,8 @@ Open `.preview/drafts/miner-game-size.png` (32 screen pixels per tile) and `mine
 2. Add a builder in `furnaces.py`, `steel.py` or a new model module. Register it in that module's `BUILDERS`; connect new modules in `rig.entity_builders()`. The calibration models live in `rig.py`.
 3. Register the CLI key, filename stem and profile in `subjects.py`. Profiles define reference tier, frame, lighting and bottom alignment. Review rows are separate selections. For a new reference tier, also supply stock shifts and layout in `preview.py`.
 4. `make.py` runs `rig.py` in Blender with fresh temporary passes. `sprites.py` crops and aligns layers, makes the thumbnail and generates Lua. `check.py` validates before publication. Historical `output/*-raw.png` and `rig-meta.txt` are archived inputs from earlier work, not live build state.
-5. Test a draft and compare it in the game when ready. Keep the four final files together. Update [the handoff](PROJECT_PLAN.md) when a decision changes and [the art notes](AGENTS.md) when feedback identifies a recurring issue.
+5. Test a draft and compare it in the game when ready. Keep the four final files together. Update [the handoff](PROJECT_PLAN.md) when a decision changes and the [relevant workflow or standard](AGENTS.md#choose-a-workflow) when feedback identifies a recurring issue.
 
-Texture lookup: [texture dictionary](docs/texture-dictionary/index.html). Strategy notes sit beside it in [TEXTURE_STRATEGY.md](docs/TEXTURE_STRATEGY.md).
+Texture lookup: [texture dictionary](docs/texture-dictionary/index.html). See the material standard in [MATERIALS.md](docs/standards/MATERIALS.md).
 
-Background: [research sources](docs/RESEARCH.md) and [automation rationale](docs/AUTOMATION_PATH.md). These are historical context, not the current task list.
+Background: [research sources](docs/research/RESEARCH.md) and [automation rationale](docs/research/AUTOMATION_PATH.md). These are historical context, not the current task list.

@@ -1,6 +1,6 @@
 # Gear pair — two wheels that mesh, then turn a corner
 
-**Accepted 2026-12-26.** All six textured, animated [gear pairs](../examples/index.html#gear-flat-equal) are final. Keep the original GIFs under `examples/doodads/`. The 10:1 comparison remains approved. For future machines, [match the ratio to the frame budget](../doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) and watch for apparent jumps or reversal at sprite scale.
+**Accepted 2026-12-26.** All six textured, animated [gear pairs](../../examples/index.html#gear-flat-equal) are final. Keep the original GIFs under `examples/doodads/`. The 10:1 comparison remains approved. For future machines, [match the ratio to the frame budget](../../doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) and watch for apparent jumps or reversal at sprite scale.
 
 **Finish and motion review, 2026-12-26.** The six revised gray pairs were accepted for texture and animation. Use sand-cast wheels, honed working faces, axles and nuts, and localized seam oxidation on fixed supports. The two shafts counter-rotate in the inverse tooth ratio. Both return to the same orientation at the loop boundary, including their surface detail.
 
@@ -10,7 +10,7 @@ Run `python -m doodads gear-flat --animate` or `python -m doodads gear-corner --
 
 **Review decision · 2026-12-26.** Keep the flat and corner pairs. Retire the rack drive. Give every wheel six equally spaced spokes, with spoke radius increased from 7.3% to 8.2% of pitch radius. Preserve the original three-study request below for context.
 
-**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
+**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../../doodads/IDEAS.md).
 
 **Original brief approved for gray stills.** The user accepted the brief. The original brief follows.
 
@@ -20,7 +20,7 @@ Build a small iron gear doodad a machinist would bolt onto a bigger machine. One
 
 At a glance, show **teeth in mesh**. A moment later the eye should find the two shafts, the bearings that hold them, and whether the pair stays in one plane or turns the drive through 90 degrees. Leave daylight around the tooth path. Cover the mesh with a thumb and the two wheels must still read as gears, not as a Geneva and not as two discs that happen to touch.
 
-This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../doodads/README.md), [spring piston](../doodads/piston.py), and [Geneva drive](geneva-drive.md): forged masses, supported shafts, clear joints. The earlier centrifugal-governor studies are rejected. Their 90-degree gears faced the wrong way, and their supports stood in the path of the moving parts. Do not repeat either mistake.
+This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../../doodads/README.md), [spring piston](../../doodads/piston.py), and [Geneva drive](geneva-drive.md): forged masses, supported shafts, clear joints. The earlier centrifugal-governor studies are rejected. Their 90-degree gears faced the wrong way, and their supports stood in the path of the moving parts. Do not repeat either mistake.
 
 This brief also asks for a reusable builder, not only three pictures. A caller must be able to pass the two gear radii, the two tooth counts, and the mesh mode: coplanar, or a 90-degree turn. The teeth follow from those numbers. The builder must refuse a pair that cannot mesh.
 
@@ -28,7 +28,7 @@ This brief also asks for a reusable builder, not only three pictures. A caller m
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study spur gears, bevel gears, mill drives, and early machine-tool gearboxes. Look at how the teeth meet, how a real builder faces a bevel pair so the cones point at the crossing, and how the stands stay outside the turning rims.
 
-Invent the tools you need: tooth generators, pitch circles, bearing pedestals, or a mesh check. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: tooth generators, pitch circles, bearing pedestals, or a mesh check. Research techniques under the [workshop rules](../../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the mesh readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions. If a still needs a correct mesh pose, write that pose. Do not fake teeth that could not enter each other.
 

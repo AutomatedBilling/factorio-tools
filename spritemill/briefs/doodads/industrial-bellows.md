@@ -1,6 +1,6 @@
 # Industrial bellows — a crank that squeezes leather
 
-**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../doodads/IDEAS.md).
+**Review decision · 2026-12-25.** The concept remains useful. The previous models were rejected. When this project resumes, review the brief and start fresh with untextured constructions. See [current priorities](../../doodads/IDEAS.md).
 
 **Original brief approved for gray stills.** Three original still studies of a crank-driven industrial bellows. No textures and no animation until one gray construction is chosen.
 
@@ -10,13 +10,13 @@ Build a small bellows a foundry or smithy would bolt beside a fire. A crank sque
 
 At a glance, show **pleated leather between iron plates**. A moment later the eye should find the crank that squeezes them, the hinge or guides that keep the plates true, and the nozzle or tuyere where the air would leave. Leave daylight in the open folds. Cover the leather with a thumb and the two plates and the crank must still read as a bellows, not as a press or a crate.
 
-This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../doodads/README.md), [spring piston](../doodads/piston.py) and [Geneva station table](geneva-drive.md): forged masses, supported shafts, and parts that show how motion travels. The leather chamber is a new flexible mass; its folds have to be modeled, not painted. The idea note is in [IDEAS.md](../doodads/IDEAS.md).
+This is a Doodad Workshop mechanism, not a Factorio building. It has no recipe, footprint, walk line or in-game placement. Match the iron language of the accepted [Scotch yoke](../../doodads/README.md), [spring piston](../../doodads/piston.py) and [Geneva station table](geneva-drive.md): forged masses, supported shafts, and parts that show how motion travels. The leather chamber is a new flexible mass; its folds have to be modeled, not painted. The idea note is in [IDEAS.md](../../doodads/IDEAS.md).
 
 ## Your creative freedom
 
 The descriptions below communicate design intent, not an exhaustive construction manual. Study smithy bellows, foundry blowing engines, camera bellows and accordion folds. Look at how a real chamber keeps its pleats, how the plates stay parallel or swing on a hinge, and how a crank can squeeze without tearing the leather at the corners.
 
-Invent the tools you need: pleated chambers, iron cheeks, a hinged lid, parallel guides, a crank and connecting rod, a nozzle or tuyere. Research techniques under the [workshop rules](../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
+Invent the tools you need: pleated chambers, iron cheeks, a hinged lid, parallel guides, a crank and connecting rod, a nozzle or tuyere. Research techniques under the [workshop rules](../../AGENTS.md#creative-and-technical-autonomy). Add details the brief missed when they make the mechanism more convincing.
 
 The existing doodads are examples of what the workshop has done, not a limit on construction. Surprise us with the silhouette and character while keeping the bellows readable. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages. If a still needs a correct bellows pose, write that pose. Do not fake a fold that the plates could not close.
 

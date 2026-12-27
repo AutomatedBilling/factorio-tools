@@ -2,7 +2,19 @@
 
 ## Start here · 2026-12-26
 
-**Completed sprite milestone · [Helve assembler](briefs/one-tile-assembler.md).** The user chose the 2×2 V2 after playtesting. [Gallery](examples/index.html#helve-assembler) · [Atlas loop](examples/machines/helve-assembler.gif) · [Original full render](examples/machines/helve-v2-original.gif). The earlier one-tile proposal survives as a comparison.
+[Development workflows](AGENTS.md#choose-a-workflow) | [Wood finish decisions](briefs/textures/wood.md) | [Shared review process](docs/standards/REVIEW_AND_HANDOFF.md)
+
+**Wood studies | [W1 water mills](briefs/buildings/water-mill.md) accepted.** [Gallery](examples/index.html#watermill-w1). Figured Birch v1 and Smoked Oak v2 are approved. Both revision 2 animations use a six-second turn and paired iron lugs. Installed previews remain static.
+
+### W1 retrospective
+
+**Keep.** Nine samples under one light gave the user options before investing in a model. The same machine in both woods revealed the value of subtler oak grain. The reds drew too much attention. Keep the grain mapping for a future timber hoist and the marked rotating plate idea for a turntable.
+
+**Change.** The [sawmill studies](briefs/buildings/reciprocating-sawmill.md) stopped after clay. The stock needed enough screen area to read the cut, fall, disappear and reload. The static models never demonstrated a convincing reset. For the next transforming machine, propose a game-size feed, action and reset storyboard before detailed modeling. Check that the material path and loop are clear.
+
+**Open.** I carried a vertical stretch into W1 without a separate proportions review. The exporter adds one third to height relative to width. Helve used a different adjustment. Compare at equal width against a stock neighbor before deciding whether to change W1. The accepted animation and texture decisions stand independently of that question.
+
+**Completed sprite milestone · [Helve assembler](briefs/buildings/one-tile-assembler.md).** The user chose the 2×2 V2 after playtesting. [Gallery](examples/index.html#helve-assembler) · [Atlas loop](examples/machines/helve-assembler.gif) · [Original full render](examples/machines/helve-v2-original.gif). The earlier one-tile proposal survives as a comparison.
 
 ### Helve retrospective
 
@@ -16,11 +28,11 @@
 
 ### Self-review trial · 0 of 3 subsequent buildings
 
-The user reported spending about 70% of a five-hour usage window on this project. Keep the trial within existing reviews. After each of the next three building projects, append a short result here covering defects caught, revisions avoided where known, added work and value for usage. Reassess after the third. See [trial guidance](AGENTS.md#short-self-review-trial-for-the-next-three-buildings).
+The user reported spending about 70% of a five-hour usage window on this project. Keep the trial within existing reviews. After each of the next three building projects, append a short result here covering defects caught, revisions avoided where known, added work and value for usage. Reassess after the third. See [trial guidance](docs/workflows/BUILDINGS.md#short-self-review-trial-for-the-next-three-buildings).
 
-The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. The inline crank was tested in the low feed mill study before the helve was selected. The [material guide](docs/TEXTURE_STRATEGY.md) records the finishes selected in this pass. For new work, check the [texture library README](textures/README.md) and [current catalog](textures/catalog.csv).
+The goal is original Factorio sprites. Browse the [examples](examples/README.md) and check the [briefs](briefs/) before picking up a design. The two slider cranks are accepted as standalone mechanisms. The inline crank was tested in the low feed mill study before the helve was selected. The [material guide](docs/standards/MATERIALS.md) records the finishes selected in this pass. For new work, check the [texture library README](textures/README.md) and [current catalog](textures/catalog.csv).
 
-Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. All six [gear pairs](briefs/gear-pair.md) are approved and archived. Revisit the governor and bellows from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
+Preserve the accepted work below. The [ideas list](doodads/IDEAS.md) holds future work. All six [gear pairs](briefs/doodads/gear-pair.md) are approved and archived. Revisit the governor and bellows from their briefs when requested. Their existing models are rejected studies, even where a brief was approved.
 
 ## Gear pair retrospective, 2026-12-26
 
@@ -32,13 +44,13 @@ The grayscale review caught the mismatched tooth widths and oversized fittings a
 
 **Gear pairs accepted 2026-12-26.** [Six finished loops](examples/index.html#gear-flat-equal) cover parallel and right-angle shafts at 1:1, 2:1 and 10:1. Reuse the shared face width, six-spoke wheels, supported shafts and synchronized motion for a future machine drive. Check the [host frame budget](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) before selecting a ratio. The 10:1 reference uses 320 frames. Playback in a 32-frame host remains untested.
 
-**Accepted standalone doodad.** [Helve impact hammer](briefs/pneumatic-impact-hammer.md) uses the reinforced pivot and overhead cam. [Approved operating GIF](examples/doodads/helve-saddle.gif).
+**Accepted standalone doodad.** [Helve impact hammer](briefs/doodads/pneumatic-impact-hammer.md) uses the reinforced pivot and overhead cam. [Approved operating GIF](examples/doodads/helve-saddle.gif).
 
 Scripted Blender models produce separate color and shadow sprites, a thumbnail and Lua placement data. The Auger also has working animation sheets. The local preview mod places selected entities for review; only its Auger integration module lives here. See [README](README.md) for commands and [AGENTS.md](AGENTS.md) for art feedback and approval steps.
 
-**Approved design, in-game review:** [Forest Crawler](briefs/forest-crawler.md) `crawler-v3` has a faceted roof, flush hatch and two stalk-mounted headlights. The [vehicle exporter](README.md#forest-crawler-exporter) installs the 64-direction version in the sibling mod. The claw and saw stay rigid by design. Leg art uses straight shafts and pointed caps. Keep both startup stances available, fixed by default. The original south-facing studies remain draft-only.
+**Approved design, in-game review:** [Forest Crawler](briefs/vehicles/forest-crawler.md) `crawler-v3` has a faceted roof, flush hatch and two stalk-mounted headlights. The [vehicle exporter](README.md#forest-crawler-exporter) installs the 64-direction version in the sibling mod. The claw and saw stay rigid by design. Leg art uses straight shafts and pointed caps. Keep both startup stances available, fixed by default. The original south-facing studies remain draft-only.
 
-**Accepted proof of concept:** [Burner mining drill](briefs/burner-mining-drill.md). `auger` is the original blockout, `auger-static` is the approved idle and `auger-working` is the approved south-facing loop. Preserve both finished states and their builders as the reference. [Review instructions](README.md#burner-mining-drill-previews). No other facings are planned for this POC.
+**Accepted proof of concept:** [Burner mining drill](briefs/buildings/burner-mining-drill.md). `auger` is the original blockout, `auger-static` is the approved idle and `auger-working` is the approved south-facing loop. Preserve both finished states and their builders as the reference. [Review instructions](README.md#burner-mining-drill-previews). No other facings are planned for this POC.
 
 ### Auger retrospective
 
@@ -52,9 +64,9 @@ Scripted Blender models produce separate color and shadow sprites, a thumbnail a
 
 **Accepted reference:** `piston` uses a rotating crank and pinned connecting rod in place of the cam wheel. The assembled piston uses honed wire and medium oxidation on fixed supports. The isolated spring preserves the earlier satin iron selection. Preserve the coil's wire thickness, 0.49-tile stroke and attached wear pattern. `py -3 -m doodads piston --animate` renders the assembly; `py -3 -m doodads spring --animate` isolates the coil.
 
-**Accepted reference:** [Geneva drive](briefs/geneva-drive.md) `geneva-table` is the chosen six-slot station table. The driver turns under a locking disc, a crank arm carries the pin, and the star indexes a flush station table. Keep the worn outer rim on the driver, the short pin head just above the star, and the six-turn loop. `py -3 -m doodads geneva-table` renders the still; `py -3 -m doodads geneva-table --animate` renders the cycle. `geneva-star` and `geneva-ring` remain unused studies. The drive is not mounted on a host machine.
+**Accepted reference:** [Geneva drive](briefs/doodads/geneva-drive.md) `geneva-table` is the chosen six-slot station table. The driver turns under a locking disc, a crank arm carries the pin, and the star indexes a flush station table. Keep the worn outer rim on the driver, the short pin head just above the star, and the six-turn loop. `py -3 -m doodads geneva-table` renders the still; `py -3 -m doodads geneva-table --animate` renders the cycle. `geneva-star` and `geneva-ring` remain unused studies. The drive is not mounted on a host machine.
 
-**Accepted reference:** [Slider cranks](briefs/slider-crank.md). Use `slider-inline` for general work and `slider-bed` for the low, wheel-driven alternative and material trials. See [reuse and verification](doodads/README.md#reuse-a-slider-crank).
+**Accepted reference:** [Slider cranks](briefs/doodads/slider-crank.md). Use `slider-inline` for general work and `slider-bed` for the low, wheel-driven alternative and material trials. See [reuse and verification](doodads/README.md#reuse-a-slider-crank).
 
 ### Slider-crank retrospective
 
@@ -77,7 +89,7 @@ Possible later work includes extracting Auger assemblies and demonstrating reuse
 
 - **Calibration:** `crate` is the 1×1 iron crate; `furnace` is the 3×3 dark furnace compared with electric. Both are placement references, not style templates.
 - **Stone, 2×2:** `sheet` shows Kiln, Dome and Hearth. Keep Dome's tapered stone silhouette, recessed mouth and open chimney as a reference. Hearth should read as curved courses of separate bricks. `stone` is the rejected boxy Cobble model, not the review row. Cairn and Arch are discarded. Keep their files for history.
-- **Steel, 2×2:** the [initial brief](briefs/steel-furnace.md) produced Ducts, Drum and Crown. **Drum was the direction to keep**, with material separation the next concern. The later `steel-sheet` and local mod row show **Bands, Jacket and Pipes**. These are studies of the drum, not three new approvals.
+- **Steel, 2×2:** the [initial brief](briefs/buildings/steel-furnace.md) produced Ducts, Drum and Crown. **Drum was the direction to keep**, with material separation the next concern. The later `steel-sheet` and local mod row show **Bands, Jacket and Pipes**. These are studies of the drum, not three new approvals.
 - **Snapshots only:** `band-furnace` (singular), `hoop-furnace` and `shell-furnace` have saved outputs but no builders here. Do not confuse Band with the renderable `bands`.
 
 ## Before continuing a design

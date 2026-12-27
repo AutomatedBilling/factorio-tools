@@ -1,6 +1,6 @@
 # Steel furnace
 
-Historical brief for the first three silhouettes. Drum was retained as the direction for the later Bands, Jacket and Pipes studies. See the [current handoff](../PROJECT_PLAN.md) before acting on this brief. The original requirements follow.
+Historical brief for the first three silhouettes. Drum was retained as the direction for the later Bands, Jacket and Pipes studies. See the [current handoff](../../PROJECT_PLAN.md) before acting on this brief. The original requirements follow.
 
 ## What to make
 

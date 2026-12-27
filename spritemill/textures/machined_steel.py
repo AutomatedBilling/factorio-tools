@@ -110,7 +110,7 @@ def steel(kind, axis="Z"):
 
 def review():
     import texture_dictionary as td
-    out = ROOT / "docs" / "machined-steel"
+    out = ROOT / "docs" / "studies" / "machined-steel"
     out.mkdir(exist_ok=True)
     scene = bpy.context.scene
     td.clear_scene()

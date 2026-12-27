@@ -2,6 +2,8 @@
 
 [Open the offline review grid](index.html) in Chrome. Use the stable ID under each image when giving feedback. [catalog.csv](catalog.csv) is the editable source. Git records changes to recipes, maps, previews and decisions together.
 
+For new material families, follow the [texture workflow](../docs/workflows/TEXTURES.md). See the [wood study](../briefs/textures/wood.md) for a completed comparison.
+
 ## Choosing a finish
 
 | Status | New work |
@@ -12,7 +14,7 @@
 | Deprecated | Reproduce historical work only |
 | Rejected | Exclude from new work |
 
-A blank status displays as Pending. It records no decision in this review. Preserve previous project approvals and follow the [finish guide](../docs/TEXTURE_STRATEGY.md) while review is pending. Check this table when authoring a new sprite. Existing builders remain callable to reproduce old renders.
+A blank status displays as Pending. It records no decision in this review. Preserve previous project approvals and follow the [finish guide](../docs/standards/MATERIALS.md) while review is pending. Check this table when authoring a new sprite. Existing builders remain callable to reproduce old renders.
 
 ## Recording decisions
 

@@ -14,3 +14,7 @@ Poly Haven assets are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 ambientCG assets are [CC0](https://docs.ambientcg.com/license/).
 
 - [Metal009](https://ambientcg.com/view?id=Metal009). Quiet brushed mill plate, stored here as `mill_plate_*`. Albedo, roughness, OpenGL normal, displacement, and metallic.
+
+## Wood studies
+
+All 27 wood-*.jpg maps are original procedural SpriteMill assets. No external images were used. Run python generate_wood.py with NumPy and Pillow to regenerate the 1024 px base color, roughness and OpenGL normal maps. Species names describe visual inspirations. Grain references include [maple](https://www.wood-database.com/hardwoods/sapindaceae/acer/) and [black walnut](https://www.wood-database.com/black-walnut/).

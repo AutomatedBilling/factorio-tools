@@ -1,4 +1,4 @@
-"""Steel-furnace blockouts from briefs/steel-furnace.md.
+"""Steel-furnace blockouts from briefs/buildings/steel-furnace.md.
 
 Original silhouettes: ducts, drum, and crown. Drum studies: bands, jacket, and pipes.
 Brick is the hot mass. Steel is the frame, the ducts, and the stack.

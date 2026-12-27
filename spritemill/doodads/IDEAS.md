@@ -9,7 +9,7 @@ Use these mechanisms inside larger machines. Judge changes by what they add to t
 - **[Slider crank](slider_crank.py)** — Both designs are textured and animated. Use `slider-inline` for a general-purpose drive with a burnished round ram and four anchors per pedestal. Use `slider-bed` for a low, rail-mounted drive with a spoked wheel and square ram, or to try new materials.
 - **[Spring piston](piston.py)** — The accepted finish uses medium seam oxidation on the fixed supports and clean steel on the moving parts. The [compression spring](springs.py) can also be used separately.
 - **[Scotch yoke](examples.py)** — Use `yoke` for a compact reciprocating slide.
-- **[Geneva station table](../briefs/geneva-drive.md)** — Keep `geneva-table` for intermittent indexing. The wheel advances one position and holds still between steps, useful for assembly tables and part feeders.
+- **[Geneva station table](../briefs/doodads/geneva-drive.md)** — Keep `geneva-table` for intermittent indexing. The wheel advances one position and holds still between steps, useful for assembly tables and part feeders.
 
 ## Deferred slider-crank improvements
 
@@ -22,8 +22,8 @@ Wait until a host machine needs one of these. The existing `slider_crank(r, leng
 
 The existing studies below need fresh designs. Review each brief before rebuilding and get approval on untextured gray stills before investing in finishes or animation.
 
-- **[Centrifugal governor](../briefs/centrifugal-governor.md)** — Show engine speed through two hinged weights swinging outward and lifting a sliding collar. Let them settle inward as the shaft slows.
-- **[Industrial bellows](../briefs/industrial-bellows.md)** — Squeeze a pleated leather chamber between iron plates. Close the folds in sequence without stretching the leather grain.
+- **[Centrifugal governor](../briefs/doodads/centrifugal-governor.md)** — Show engine speed through two hinged weights swinging outward and lifting a sliding collar. Let them settle inward as the shaft slows.
+- **[Industrial bellows](../briefs/doodads/industrial-bellows.md)** — Squeeze a pleated leather chamber between iron plates. Close the folds in sequence without stretching the leather grain.
 
 ## Future mechanism
 
