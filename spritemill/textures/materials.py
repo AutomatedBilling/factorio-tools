@@ -314,7 +314,7 @@ def _pbr_surface(
     sky=0.0,
     use_metal_map=True,
 ):
-    """CC0 photo maps on every face, including the looked-up normal."""
+    """Triplanar maps on every face, including the looked-up normal."""
     mat, nodes, links, bsdf = _nodes(name)
     color, axes = triplanar_map(nodes, links, f"{prefix}_diff_1k.jpg", scale)
     rough, _ = triplanar_map(nodes, links, f"{prefix}_rough_1k.jpg", scale, non_color=True, axes=axes)
@@ -733,7 +733,38 @@ def sand_cast_iron(*, grain_scale=115.9000015258789):
     )
 
 
+def wood_size(key):
+    return .75 if key == "wood-oak" else 1.0
+
+
+def wood_contrast(mat, key):
+    if key == "wood-oak":
+        tree = mat.node_tree
+        base = tree.nodes.get("Principled BSDF").inputs["Base Color"]
+        mix = tree.nodes.new("ShaderNodeMixRGB")
+        mix.inputs[0].default_value = .25
+        # Mean linear RGB of the original oak albedo. Keep relief unchanged.
+        mix.inputs[2].default_value = (.110963, .055392, .027834, 1)
+        tree.links.new(base.links[0].from_socket, mix.inputs[1])
+        tree.links.new(mix.outputs[0], base)
+    return mat
+
+
+def wood(key):
+    mat = _pbr_surface(key, key, scale=.74 / wood_size(key), use_metal_map=False)
+    return wood_contrast(mat, key)
+
+
 BUILDERS = {
+    "wood-maple": lambda: wood("wood-maple"),
+    "wood-birch": lambda: wood("wood-birch"),
+    "wood-pine": lambda: wood("wood-pine"),
+    "wood-walnut": lambda: wood("wood-walnut"),
+    "wood-burl": lambda: wood("wood-burl"),
+    "wood-oak": lambda: wood("wood-oak"),
+    "wood-cherry": lambda: wood("wood-cherry"),
+    "wood-mahogany": lambda: wood("wood-mahogany"),
+    "wood-padauk": lambda: wood("wood-padauk"),
     "fired-brick": fired_brick,
     "rough-stone": rough_stone,
     "bare-steel": bare_steel,

@@ -5,7 +5,6 @@ from dataclasses import dataclass
 
 RENDER_PX_PER_TILE = 256
 FINAL_PX_PER_TILE = 64
-VERTICAL_STRETCH = 1.0
 
 
 @dataclass(frozen=True)

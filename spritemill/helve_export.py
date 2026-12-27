@@ -2,11 +2,12 @@
 from pathlib import Path
 from PIL import Image, ImageChops
 import json
+from sprites import resize_sprite
 p=Path(__file__).resolve().parent/'.preview'/'one-tile'/'v2'
 def load(name):
     return Image.open(p/(name+'.png')).convert('RGBA')
 def scale(im,size):
-    return im.resize(size,Image.Resampling.LANCZOS)
+    return resize_sprite(im, size)
 def check(im):
     x,y,r,b=im.getbbox()
     assert x>0 and y>0 and r<im.width and b<im.height,(x,y,r,b)

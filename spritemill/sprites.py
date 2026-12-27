@@ -3,20 +3,50 @@
 from __future__ import annotations
 
 import re
+import warnings
 from pathlib import Path
 
 from PIL import Image
 
-from subjects import FINAL_PX_PER_TILE, RENDER_PX_PER_TILE, VERTICAL_STRETCH, Subject
+from subjects import FINAL_PX_PER_TILE, RENDER_PX_PER_TILE, Subject
+
+
+# Only the exact historic transformations are reproducible exceptions.
+LEGACY_PROJECTIONS = {
+    "W1 still": ((768, 768), (384, 512)),
+    "W1 motion": ((576, 576), (384, 512)),
+    "Helve idle": ((480, 480), (192, 272)),
+    "Helve motion": ((384, 384), (192, 272)),
+}
+
+
+def validate_resize(source, target, *, legacy=None):
+    """Check the sampled rectangle before padding, cropping or atlas packing."""
+    if any(type(n) is not int or n <= 0 for n in (*source, *target)):
+        raise ValueError(f"Invalid sprite dimensions: {source} -> {target}")
+    sx, sy = (out / raw for raw, out in zip(source, target))
+    deviation = abs(sy / sx - 1)
+    report = (f"{source} -> {target}: X {sx:.3%}, Y {sy:.3%}, "
+              f"aspect deviation {deviation:.3%}")
+    if legacy is not None:
+        if LEGACY_PROJECTIONS.get(legacy) != (source, target):
+            raise ValueError(f"Unexpected projection for {legacy}: {report}")
+    elif deviation > .01 + 1e-12:
+        raise ValueError(f"Nonuniform sprite resize: {report}. Scale uniformly and pad the canvas.")
+    return report
+
+
+def resize_sprite(image, size, *, legacy=None, resample=Image.Resampling.LANCZOS):
+    report = validate_resize(image.size, size, legacy=legacy)
+    if legacy is not None:
+        warnings.warn(f"Legacy projection {legacy}: {report}", stacklevel=2)
+    return image.resize(size, resample)
 
 
 def downsample(image: Image.Image) -> Image.Image:
-    if VERTICAL_STRETCH != 1.0:
-        height = max(1, round(image.height * VERTICAL_STRETCH))
-        image = image.resize((image.width, height), Image.Resampling.BICUBIC)
     scale = FINAL_PX_PER_TILE / RENDER_PX_PER_TILE
     size = tuple(max(1, round(n * scale)) for n in image.size)
-    return image.resize(size, Image.Resampling.LANCZOS)
+    return resize_sprite(image, size)
 
 
 def opaque_bbox(image, threshold=8):

@@ -1,13 +1,15 @@
 """Build the in-game size comparison directly from the V2 Blender passes."""
 from pathlib import Path
 from shutil import copy2
+from sprites import resize_sprite
 from PIL import Image
 root=Path(__file__).resolve().parent
 source=root/'.preview'/'one-tile'/'v2'
 dest=root.parents[1]/'mods'/'spritemill-preview'/'graphics'/'entity'/'helve'
 def frame(filename,crop):
     img=Image.open(source/filename).convert('RGBA').crop(crop)
-    out=img.resize((192,272),Image.Resampling.LANCZOS)
+    profile = "Helve idle" if filename == "idle.png" else "Helve motion"
+    out=resize_sprite(img, (192,272), legacy=profile)
     x,y,r,b=out.getchannel('A').point(lambda v:255 if v>=128 else 0).getbbox()
     assert r-x<=128 and 230<=b<=235 and y>0,(x,y,r,b)
     return out

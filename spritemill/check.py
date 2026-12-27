@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 from PIL import Image
 
 import auger_animation
-from sprites import lua_text, opaque_bottom_screen, read_shifts
+from sprites import LEGACY_PROJECTIONS, validate_resize, lua_text, opaque_bottom_screen, read_shifts
 from subjects import SNAPSHOTS, STEEL, SUBJECTS
 
 
@@ -59,7 +60,29 @@ def check_bundle(folder: Path, stem: str, profile):
         raise ValueError(f"{stem}: bottom is {bottom}, expected {profile.bottom}")
 
 
+def check_export_paths(root):
+    """Catch direct Pillow resizes that skip the live frame check."""
+    paths = set(root.glob("*_export.py")) | set(root.glob("*_install.py"))
+    paths.update(root / name for name in (
+        "sprites.py", "make.py", "auger_animation.py", "helve_sizes.py", "watermill_review.py",
+    ))
+    for path in sorted(paths):
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
+        allowed = set()
+        if path.name == "sprites.py":
+            helper = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "resize_sprite")
+            allowed.update(ast.walk(helper))
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "resize" and node not in allowed):
+                raise ValueError(f"{path.name}:{node.lineno}: use sprites.resize_sprite for aspect validation")
+
+
 def main():
+    check_export_paths(Path(__file__).resolve().parent)
+    for name, (source, target) in LEGACY_PROJECTIONS.items():
+        print(f"Legacy projection {name}: {validate_resize(source, target, legacy=name)}")
+
     folder = Path(__file__).resolve().parent / "output"
     saved = [subject for subject in SUBJECTS.values() if not subject.draft_only]
     for subject in saved:

@@ -6,7 +6,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 from sprites import (
     downsample, finish_color, lua_text, opaque_bbox, opaque_bottom_screen,
-    read_shifts, shadow_to_black,
+    read_shifts, resize_sprite, shadow_to_black,
 )
 from subjects import AUGER_COLUMNS, AUGER_FPS, AUGER_FRAMES, SUBJECTS
 
@@ -127,7 +127,7 @@ def preview(folder: Path, destination: Path):
     destination.mkdir(parents=True, exist_ok=True)
     for suffix, size, filt in (("", (448, 400), Image.Resampling.NEAREST),
                                ("-game-size", (112, 100), Image.Resampling.LANCZOS)):
-        images = [f.resize(size, filt).quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
+        images = [resize_sprite(f, size, resample=filt).quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
         path = destination / f"auger-working{suffix}.gif"
         images[0].save(path, save_all=True, append_images=images[1:], duration=delays, loop=0, optimize=False)
         print("preview", path)

@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 
 from auger_animation import remove_specks, window
 from check import load_rgba
-from sprites import downsample, finish_color, opaque_bbox, shadow_to_black
+from sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black
 
 
 ROOT = Path(__file__).resolve().parent
@@ -138,7 +138,7 @@ def bridge_shadow(shadow, max_gap=36, radius=5):
 def leg_sprites(raw, art):
     # Blender's four-tile calibration plate places the three axes at x=-1,0,1.
     # Keep 128 px/tile for the leg parts so the middle can stretch cleanly.
-    plate = read(raw / "legs.png").resize((512, 512), Image.Resampling.LANCZOS)
+    plate = resize_sprite(read(raw / "legs.png"), (512, 512))
     for part, x, half in (("thigh", 128, 36), ("shin", 256, 64), ("knee", 384, 40)):
         if part == "knee":
             cuts = [("knee", 224, 288)]
