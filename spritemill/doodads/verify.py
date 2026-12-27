@@ -21,25 +21,33 @@ def near(actual, expected):
         raise AssertionError(f"{actual} != {expected}")
 
 
-def check_surfaces(host, palette):
-    """Every iron face and bevel must follow its mesh, not a shared world frame."""
-    originals = {palette.iron, palette.black, palette.wear, palette.burnished}
-    used = {slot.material for obj in host.root.children_recursive for slot in obj.material_slots}
-    if len(used) != len(originals) or used & originals:
-        raise AssertionError("expected one isolated shader per iron finish")
-    for mat in originals:
-        if not any(n.type == "NEW_GEOMETRY" and n.outputs["Position"].is_linked
-                   for n in mat.node_tree.nodes):
-            raise AssertionError(f"mount modified the static palette: {mat.name}")
-    for mat in used:
-        for node in mat.node_tree.nodes:
-            if node.type not in {"TEX_NOISE", "TEX_VORONOI"}:
+def check_surfaces(host):
+    """Compare mounted slots with the original materials retained on each mesh."""
+    copies = {}
+    for obj in host.root.children_recursive:
+        for index, slot in enumerate(obj.material_slots):
+            original = obj.data.materials[index]
+            if original is None:
                 continue
-            source = node.inputs["Vector"].links[0].from_socket
-            if source.node.type == "VECT_MATH":  # directional wear
-                source = source.node.inputs[0].links[0].from_socket
-            if source.node.type != "TEX_COORD" or source.name != "Object" or source.node.object:
-                raise AssertionError(f"unanchored pattern: {mat.name} / {node.name}")
+            local = slot.material
+            marked = [n for n in original.node_tree.nodes if n.get("spritemill_surface")] if original.use_nodes else []
+            if not marked:
+                if local != original:
+                    raise AssertionError(f"unexpected replacement: {original.name}")
+                continue
+            if local == original or copies.setdefault(original, local) != local:
+                raise AssertionError(f"expected one isolated shader for {original.name}")
+            nodes = local.node_tree.nodes
+            if any(n.get("spritemill_surface") for n in nodes):
+                raise AssertionError(f"world coordinates retained: {local.name}")
+            for source, target in (("Position", "Object"), ("Normal", "Normal")):
+                expected = sum(len(n.outputs[source].links) for n in marked)
+                actual = sum(len(n.outputs[target].links) for n in nodes
+                             if n.type == "TEX_COORD" and not n.object)
+                if actual < expected:
+                    raise AssertionError(f"missing {target} links: {local.name}")
+    if not copies or len(set(copies.values())) != len(copies):
+        raise AssertionError("expected distinct local copies for textured finishes")
 
 
 def check_piston():
@@ -94,7 +102,7 @@ def verify():
     ))
     palette = Iron()
     host = mount(fixture, palette)
-    check_surfaces(host, palette)
+    check_surfaces(host)
     host.root.location = (1, 2, 3)
     host.root.rotation_euler.z = 0.37
     machine = host.children["bed"]
