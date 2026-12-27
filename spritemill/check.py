@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-import auger_animation
+from buildings.miners import auger_animation
 from sprites import LEGACY_PROJECTIONS, validate_resize, lua_text, opaque_bottom_screen, read_shifts
 from subjects import SNAPSHOTS, STEEL, SUBJECTS
 
@@ -62,10 +62,10 @@ def check_bundle(folder: Path, stem: str, profile):
 
 def check_export_paths(root):
     """Catch direct Pillow resizes that skip the live frame check."""
-    paths = set(root.glob("*_export.py")) | set(root.glob("*_install.py"))
-    paths.update(root / name for name in (
-        "sprites.py", "make.py", "auger_animation.py", "helve_sizes.py", "watermill_review.py",
-    ))
+    names = {"sprites.py", "make.py", "auger_animation.py", "helve_sizes.py", "watermill_review.py"}
+    paths = {p for p in root.rglob("*.py")
+             if not any(part.startswith(".") for part in p.relative_to(root).parts)
+             and (p.name in names or p.name.endswith(("_export.py", "_install.py")))}
     for path in sorted(paths):
         tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
         allowed = set()

@@ -48,6 +48,7 @@ class ProjectionTests(unittest.TestCase):
             for name in ("make","auger_animation","helve_sizes","watermill_review"):
                 (root/(name+".py")).touch()
             (root/"sprites.py").write_text("def resize_sprite(): pass")
-            (root/"new_export.py").write_text("frame.resize((192,272))")
+            (root/"nested").mkdir()
+            (root/"nested"/"new_export.py").write_text("frame.resize((192,272))")
             with self.assertRaisesRegex(ValueError,"new_export.py:1"):
                 check.check_export_paths(root)

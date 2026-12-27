@@ -1,5 +1,11 @@
 """Create a full-resolution side-by-side view of the rendered W1 cycle."""
-from watermill_review import OUT, N
+import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from buildings.mills.watermill_review import OUT, N
 from PIL import Image, ImageDraw, ImageFont
 
 frames=[]

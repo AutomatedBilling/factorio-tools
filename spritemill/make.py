@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from core.paths import BLENDER, MOD_ROOT, OUTPUT, PREVIEW, PREVIEW_MOD, ROOT
-import auger_animation
+from buildings.miners import auger_animation
 import preview
 from check import check_bundle
 from sprites import build_bundle, downsample

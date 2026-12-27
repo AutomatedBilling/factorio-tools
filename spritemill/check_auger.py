@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import auger_animation
+from buildings.miners import auger_animation
 import make
 from check import check_bundle
 from preview import GAME

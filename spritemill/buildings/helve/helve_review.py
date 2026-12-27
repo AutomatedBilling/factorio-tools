@@ -1,6 +1,13 @@
-from PIL import Image, ImageDraw, ImageFont
+import sys
 from pathlib import Path
-folder=Path(__file__).parent/'.preview'/'one-tile'
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
+from PIL import Image, ImageDraw, ImageFont
+folder=PREVIEW / 'one-tile'
 sheet=Image.new('RGB',(1200,580),'#242629')
 draw=ImageDraw.Draw(sheet)
 def label(x,y,text,size):

@@ -1,10 +1,17 @@
 """Build temporary W1 animation atlases and review them inside Factorio."""
+import sys
 from pathlib import Path
-import shutil, sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
+import shutil
 from PIL import Image, ImageChops
 from sprites import shadow_to_black, resize_sprite
 
-OUT = Path(__file__).resolve().parent/".preview/wood-mills"/("quick" if "fast" in sys.argv else "motion-v2")
+OUT = PREVIEW / "wood-mills"/("quick" if "fast" in sys.argv else "motion-v2")
 N=120
 SIZE=(384,512)
 

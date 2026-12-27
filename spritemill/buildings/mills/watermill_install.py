@@ -1,11 +1,16 @@
 """Install the stills rendered by watermill_game.py in Spritemill Preview."""
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import MOD_ROOT, PREVIEW, PREVIEW_MOD
+
 from PIL import Image
 from sprites import shadow_to_black, resize_sprite
-from make import MOD_ROOT
 
-root = Path(__file__).resolve().parent
-raw = root / ".preview/wood-mills"
+raw = PREVIEW / "wood-mills"
 out = MOD_ROOT / "graphics/entity/watermill"
 out.mkdir(parents=True,exist_ok=True)
 for name in ("birch","oak","shadow"):
@@ -23,7 +28,7 @@ for name in ("birch","oak","shadow"):
     assert min(x,y,image.width-r,image.height-b)>0
     resize_sprite(image, (384,512), legacy="W1 still").save(out/(name+".png"))
 lua = "watermill-preview.lua"
-(MOD_ROOT/lua).write_bytes((root/"preview_mod"/lua).read_bytes())
+(MOD_ROOT/lua).write_bytes((PREVIEW_MOD/lua).read_bytes())
 for file,hook in (("data.lua","register"),("control.lua","commands")):
     p = MOD_ROOT/file
     call = f'require("watermill-preview").{hook}()'

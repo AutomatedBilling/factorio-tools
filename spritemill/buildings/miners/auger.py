@@ -7,7 +7,7 @@ import bpy
 from mathutils import Quaternion, Vector
 
 from ironwork import FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude, mesh, pin, ring, rod
-from miners import burner, screw
+from buildings.miners.miners import burner, screw
 
 
 BORE = Vector((-0.035, -0.155, 0))

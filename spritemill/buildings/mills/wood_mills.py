@@ -1,16 +1,20 @@
 """Blender 4.4: blender -b --factory-startup -P wood_mills.py"""
-from math import pi, sin, cos
-from pathlib import Path
 import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
+from math import pi, sin, cos
 
 import bpy
 from mathutils import Vector as V
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
 import rig
 
-OUT = ROOT / ".preview/wood-mills"
+OUT = PREVIEW / "wood-mills"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -289,7 +293,7 @@ def render(key):
     scene = bpy.context.scene
     clay = rig.material("Clay",(.46,)*3,.78)
     if key.startswith("W1-"):
-        from mill_finishes import dress
+        from buildings.mills.mill_finishes import dress
         water("W1")
         dress(key[3:], box, rod)
     elif key in ("water","W1","W2","W3"):
@@ -324,7 +328,7 @@ turn = Euler((0,0,-.34))
 if __name__ == "__main__":
     keys = ("water","W1","W2","W3") if "wheels" in sys.argv else ("A","C","D","water")
     if "finishes" in sys.argv:
-        from mill_finishes import PALETTES
+        from buildings.mills.mill_finishes import PALETTES
         keys = ["W1-"+name for name in PALETTES]
     for key in keys:
         render(key)

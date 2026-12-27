@@ -353,7 +353,7 @@ def render_pass(scene, out, stem, working, shadow=False):
     if not working:
         render_to(scene, out / f"{stem}{suffix}")
         return
-    import auger
+    from buildings.miners import auger
 
     for i in range(AUGER_FRAMES):
         auger.pose(i / AUGER_FRAMES, shadow)
@@ -361,11 +361,11 @@ def render_pass(scene, out, stem, working, shadow=False):
 
 
 def entity_builders():
-    import auger
+    from buildings.miners import auger
     import crawlers
-    import furnaces
-    import miners
-    import steel
+    from buildings.furnaces import furnaces
+    from buildings.miners import miners
+    from buildings.furnaces import steel
 
     builders = {
         "crate": build_crate,

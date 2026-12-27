@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-import auger_animation
+from buildings.miners import auger_animation
 import check
 import crawler_export
 import make

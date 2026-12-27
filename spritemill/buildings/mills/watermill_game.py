@@ -1,11 +1,14 @@
 """Blender 4.4 -b --factory-startup -P watermill_game.py"""
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import bpy
 import rig, subjects
-import wood_mills as mill
-from mill_finishes import dress, PALETTES
+from buildings.mills import wood_mills as mill
+from buildings.mills.mill_finishes import dress, PALETTES
 
 for key in PALETTES:
     rig.clear_scene()

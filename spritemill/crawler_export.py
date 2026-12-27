@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 
-from auger_animation import remove_specks, window
+from buildings.miners.auger_animation import remove_specks, window
 from check import load_rgba
 from sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black
 

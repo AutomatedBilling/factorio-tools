@@ -1,9 +1,15 @@
 """Run after wood_mills.py with Pillow on Windows."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
 from PIL import Image, ImageDraw, ImageFont
 
-out = Path(__file__).resolve().parent / ".preview/wood-mills"
+out = PREVIEW / "wood-mills"
 sheet = Image.new("RGB",(1020,1150),"#191c20")
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.truetype("segoeuib.ttf",22)

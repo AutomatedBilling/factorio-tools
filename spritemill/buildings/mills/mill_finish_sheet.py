@@ -1,8 +1,15 @@
 """Create the W1 finish review with Pillow on Windows."""
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
 from PIL import Image, ImageDraw, ImageFont
 
-out = Path(__file__).resolve().parent / ".preview/wood-mills"
+out = PREVIEW / "wood-mills"
 sheet = Image.new("RGB",(772,451),"#1b1e21")
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.truetype("segoeuib.ttf",21)

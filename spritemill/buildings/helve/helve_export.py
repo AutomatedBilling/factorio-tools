@@ -1,9 +1,16 @@
 """Package the H1d Blender passes. Run after helve_mill.py -- work still."""
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import PREVIEW
+
 from PIL import Image, ImageChops
 import json
 from sprites import resize_sprite
-p=Path(__file__).resolve().parent/'.preview'/'one-tile'/'v2'
+p=PREVIEW / 'one-tile'/'v2'
 def load(name):
     return Image.open(p/(name+'.png')).convert('RGBA')
 def scale(im,size):

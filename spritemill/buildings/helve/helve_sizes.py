@@ -1,11 +1,17 @@
 """Build the in-game size comparison directly from the V2 Blender passes."""
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from core.paths import MOD_ROOT, PREVIEW, PREVIEW_MOD
+
 from shutil import copy2
 from sprites import resize_sprite
 from PIL import Image
-root=Path(__file__).resolve().parent
-source=root/'.preview'/'one-tile'/'v2'
-dest=root.parents[1]/'mods'/'spritemill-preview'/'graphics'/'entity'/'helve'
+source=PREVIEW / 'one-tile'/'v2'
+dest=MOD_ROOT/'graphics'/'entity'/'helve'
 def frame(filename,crop):
     img=Image.open(source/filename).convert('RGBA').crop(crop)
     profile = "Helve idle" if filename == "idle.png" else "Helve motion"
@@ -19,11 +25,11 @@ for i in range(48):
     im=frame(f'frame-{i:02}.png',(5,67,389,451))
     sheet.paste(im,(i%8*192,i//8*272))
 # The external preview mod is outside this repository. Keep its adapter here.
-mod=root.parents[1]/'mods'/'spritemill-preview'
+mod=MOD_ROOT
 if not (mod/'info.json').is_file():
     raise FileNotFoundError(f'Expected the installed preview mod at {mod}')
 dest.mkdir(parents=True,exist_ok=True)
-copy2(root/'preview_mod'/'helve-preview.lua',mod/'helve-preview.lua')
+copy2(PREVIEW_MOD/'helve-preview.lua',mod/'helve-preview.lua')
 copy2(source/'shadow-64.png',dest/'shadow-64.png')
 still.save(dest/'idle-tall.png')
 sheet.save(dest/'working-tall.png')

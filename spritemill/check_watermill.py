@@ -45,7 +45,7 @@ with TemporaryDirectory(prefix="watermill-") as temp:
     mod=root/"mods"/"spritemill-preview"
     shutil.copytree(MOD_ROOT,mod,ignore=shutil.ignore_patterns(".git","*.zip"))
     if motion:
-        import watermill_review as review
+        from buildings.mills import watermill_review as review
         review.install_test(mod)
         TEST = review.scenario(TEST)
     with (mod/"control.lua").open("a",encoding="utf8") as f:

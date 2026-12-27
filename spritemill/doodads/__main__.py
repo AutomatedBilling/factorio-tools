@@ -121,7 +121,7 @@ def finish_long_loop(folder, count, destination, name):
 
 def finish(folder, count, destination, name):
     from PIL import Image
-    from auger_animation import window
+    from buildings.miners.auger_animation import window
     from sprites import downsample, finish_color
 
     if count >= 256:

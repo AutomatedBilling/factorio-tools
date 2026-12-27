@@ -1,13 +1,16 @@
 """W1 motion study. Blender 4.4 -b --factory-startup -P watermill_motion.py"""
-from math import tau
-from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from math import tau
 import bpy
 from mathutils import Matrix, Vector
 import rig, subjects
-import wood_mills as mill
-from mill_finishes import dress, PALETTES
+from buildings.mills import wood_mills as mill
+from buildings.mills.mill_finishes import dress, PALETTES
 
 N = 120
 fast = "fast" in sys.argv
