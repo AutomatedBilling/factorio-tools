@@ -1,4 +1,4 @@
-﻿"""Render reusable finishes on the dictionary's comparison assembly."""
+"""Render reusable finishes on the dictionary's comparison assembly."""
 from pathlib import Path
 import sys
 
@@ -8,9 +8,16 @@ from textures import materials
 from textures import texture_dictionary as td
 from textures.machined_steel import steel
 from textures.weathered_steel import weathered
+from textures.studies.flex_review import finish
 
 builders = {
     **materials.BUILDERS,
+    "leather-l1": lambda: finish("L1"),
+    "leather-l2": lambda: finish("L2", revision=2),
+    "leather-l3": lambda: finish("L3"),
+    "rubber-r1": lambda: finish("R1"),
+    "rubber-r2": lambda: finish("R2"),
+    "rubber-r3": lambda: finish("R3"),
     "sand-a1": lambda: materials.cast_iron(sand_contrast=.65),
     "sand-a2": lambda: materials.cast_iron(sand_contrast=.35),
     "sand-a3": lambda: materials.cast_iron(sand_contrast=.35, fine_grain=True),

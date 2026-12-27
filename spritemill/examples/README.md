@@ -4,6 +4,8 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Doodads
 
+- [Pressure-responsive bellows](doodads/bellows.gif) - [Square](doodads/bellows-square.gif), [round](doodads/bellows-round.gif), [hinged](doodads/bellows-hinged.gif). [Workshop](../doodads/README.md#standalone-bellows)
+
 - [Spur gears 1:1](doodads/gear-flat-equal.gif) — 16 and 16 teeth · 32 frames · 1.6 s
 - [Spur gears 2:1](doodads/gear-flat.gif) — 24 and 12 teeth · 64 frames · 3.2 s
 - [Spur gears 10:1](doodads/gear-flat-ten.gif) — 120 and 12 teeth · 320 frames · 16 s

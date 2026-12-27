@@ -2,6 +2,8 @@
 
 ## Start here · 2026-12-26
 
+[Horizontal bellows](briefs/doodads/horizontal-bellows.md) has three approved [pressure-responsive R3 loops](examples/doodads/bellows.gif). Use [Bellows](doodads/plain_bellows.py) for host integration. The powered hinge studies are retired. Keep the rejected industrial studies separate. [L2 v2, R1 and R3](briefs/textures/flex.md) are approved.
+
 [Development workflows](AGENTS.md#choose-a-workflow) | [Wood finish decisions](briefs/textures/wood.md) | [Shared review process](docs/standards/REVIEW_AND_HANDOFF.md)
 
 **Wood studies | [W1 water mills](briefs/buildings/water-mill.md) accepted.** [Gallery](examples/index.html#watermill-w1). Figured Birch v1 and Smoked Oak v2 are approved. Both revision 2 animations use a six-second turn and paired iron lugs. Installed previews remain static.

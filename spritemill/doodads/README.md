@@ -137,3 +137,26 @@ Write a brief and show it to the user before any model exists. After that brief 
 For the two registered slider cranks, run `blender -b --factory-startup --python-exit-code 1 -P doodads/verify_slider_crank.py` with Blender on PATH. This samples 360 crank angles, the initial pose and both dead centers for mesh interference, then checks loop closure. Custom variants need their own checks.
 
 The approved Auger is still a separate reference. This foundation does not migrate its builders or register a new Factorio entity.
+
+## Standalone bellows
+
+[Three example cycles](../examples/doodads/bellows.gif) | [Design decisions](../briefs/doodads/horizontal-bellows.md)
+
+In Blender, build once alongside the host and set the stroke each frame.
+
+```python
+from doodads.plain_bellows import Bellows
+from doodads.hinged_finishes import skin
+
+part = Bellows("hinged", parent=machine_root, rubber=skin("R3"))
+part.root.location = (0, 0, 1)
+part.pose(phase)  # one cycle per turn
+```
+
+The approved `pose(phase)` cycle bows the flexible walls outward on compression and inward on intake. This is a visual approximation. Use `part.compress(amount, pressure)` for direct control from 0 (open) to 1 (closed). Supply normalized pressure from -1 (inward) to +1 (outward). Omitting pressure gives neutral folds. The moving end is `part.mover`, an identity transform at full extension. Parent a future attachment to it at its open position. The fixed nozzle points along local -X. Use `part.outlet` for the tip position in root coordinates. The host supplies all linkages.
+
+- `square` and `round` move the outer face from x = 0.845 to 0.185 tiles. Attach at the center (y = z = 0).
+- `hinged` closes from 35 to 10 degrees around local Y at (-0.65, 0, -0.315). The upper board swings down 25 degrees.
+- Override `boards`, `casting`, `pins` or `rubber` with Blender materials. Use `skin("R1")` or `skin("L2")` for other approved chambers. For custom shaders sample the point vector attribute `fold_rest` so grain stays attached. Keep replacement board materials in local space. Pair L2 with smoked oak where possible.
+
+From the SpriteMill root run Blender with `-b --factory-startup -P doodads/plain_bellows.py`, then `python -m doodads.bellows_gallery` with Pillow. Preview rotation is 14 degrees. Each transparent sheet is 8 columns by 5 rows, 144 by 100 pixels per frame at 64 px/tile. Read left to right from the top row at 20 fps. Frame 0 is open and frame 20 is compressed. All sheets share the same origin at (72, 50). No mod installation is required.
