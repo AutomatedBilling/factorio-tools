@@ -2,7 +2,7 @@
 from math import cos, sin, pi
 import bpy
 import materials as lib
-import rig
+from core import rig
 
 # Primary timber, paddle/deck timber, foundation timber.
 PALETTES = {

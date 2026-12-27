@@ -11,9 +11,9 @@ from math import pi, sin, cos, atan2
 from dataclasses import replace
 import bpy
 from mathutils import Matrix, Vector
-import rig
-from subjects import CHEST
-from ironwork import Clay, box, cylinder, ring, rod
+from core import rig
+from core.subjects import CHEST
+from core.ironwork import Clay, box, cylinder, ring, rod
 from doodads.mount import mount
 from doodads.gears import gear_pair
 from doodads.slider_crank import slider_crank

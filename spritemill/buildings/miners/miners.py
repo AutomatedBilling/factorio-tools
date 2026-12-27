@@ -5,7 +5,7 @@ from math import cos, sin, tau
 import bpy
 from mathutils import Vector
 
-from ironwork import (
+from core.ironwork import (
     FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude, flywheel, mesh, pin, ring, rod,
 )
 

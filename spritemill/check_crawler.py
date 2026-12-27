@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from vehicles.forest_crawler.crawler_export import MOD, ROOT, check
-from preview import GAME
+from core.preview import GAME
 
 
 SCENARIO = """

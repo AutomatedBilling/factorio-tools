@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image
 
 from buildings.miners import auger_animation
-from sprites import LEGACY_PROJECTIONS, validate_resize, lua_text, opaque_bottom_screen, read_shifts
-from subjects import SNAPSHOTS, STEEL, SUBJECTS
+from core.sprites import LEGACY_PROJECTIONS, validate_resize, lua_text, opaque_bottom_screen, read_shifts
+from core.subjects import SNAPSHOTS, STEEL, SUBJECTS
 
 
 def load_rgba(path: Path, edge_threshold=0) -> Image.Image:

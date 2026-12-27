@@ -8,7 +8,7 @@ if not __package__:
 from math import tau
 import bpy
 from mathutils import Matrix, Vector
-import rig, subjects
+from core import rig, subjects
 from buildings.mills import wood_mills as mill
 from buildings.mills.mill_finishes import dress, PALETTES
 

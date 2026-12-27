@@ -12,8 +12,8 @@ from doodads import Joint, Part, Socket, Spin
 from doodads.examples import THROW, TRACK, yoke
 from doodads.mount import frame, mount
 from doodads.piston import COIL, ROD, piston
-from ironwork import Iron
-from rig import clear_scene
+from core.ironwork import Iron
+from core.rig import clear_scene
 
 
 def near(actual, expected):

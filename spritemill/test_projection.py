@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from PIL import Image
 import check
-from sprites import LEGACY_PROJECTIONS, downsample, resize_sprite, validate_resize
+from core.sprites import LEGACY_PROJECTIONS, downsample, resize_sprite, validate_resize
 
 
 class ProjectionTests(unittest.TestCase):

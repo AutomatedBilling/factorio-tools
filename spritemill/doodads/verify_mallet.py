@@ -1,13 +1,13 @@
 ﻿"""Run with Blender from the Sprite Mill directory."""
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path.cwd()))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import bpy
 from mathutils.bvhtree import BVHTree
-import rig
+from core import rig
 from doodads.helve import STUDIES
 from doodads.mount import mount
-from ironwork import Clay
+from core.ironwork import Clay
 
 rig.clear_scene()
 machine = mount(STUDIES["helve-saddle"], Clay())

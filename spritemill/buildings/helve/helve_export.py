@@ -9,7 +9,7 @@ from core.paths import PREVIEW
 
 from PIL import Image, ImageChops
 import json
-from sprites import resize_sprite
+from core.sprites import resize_sprite
 p=PREVIEW / 'one-tile'/'v2'
 def load(name):
     return Image.open(p/(name+'.png')).convert('RGBA')

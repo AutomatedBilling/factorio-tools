@@ -59,7 +59,7 @@ class MountedSpring:
 
     def __init__(self, owner, spring, palette):
         import bpy
-        from ironwork import band_mesh
+        from core.ironwork import band_mesh
         from materials import moving_surface
 
         self.spring = spring

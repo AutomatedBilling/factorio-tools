@@ -6,7 +6,7 @@ from math import cos, sin, sqrt, tau
 import bpy
 from mathutils import Quaternion, Vector
 
-from ironwork import FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude, mesh, pin, ring, rod
+from core.ironwork import FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude, mesh, pin, ring, rod
 from buildings.miners.miners import burner, screw
 
 

@@ -82,7 +82,7 @@ def save_loop(images, path):
 def finish_long_loop(folder, count, destination, name):
     """Bound memory for large reductions by loading one RGBA pose at a time."""
     from PIL import Image
-    from sprites import downsample, finish_color, opaque_bbox
+    from core.sprites import downsample, finish_color, opaque_bbox
 
     paths = [folder / f"{i}.png" for i in range(count)]
     boxes = []
@@ -122,7 +122,7 @@ def finish_long_loop(folder, count, destination, name):
 def finish(folder, count, destination, name):
     from PIL import Image
     from buildings.miners.auger_animation import window
-    from sprites import downsample, finish_color
+    from core.sprites import downsample, finish_color
 
     if count >= 256:
         return finish_long_loop(folder, count, destination, name)

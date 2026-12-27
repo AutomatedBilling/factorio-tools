@@ -84,7 +84,7 @@ def weathered(kind):
 if __name__ == "__main__":
     from textures import texture_dictionary as td
     import bpy
-    import ironwork
+    from core import ironwork
     out = DOCS / "studies" / "weathered-steel"
     out.mkdir(exist_ok=True)
     s = bpy.context.scene

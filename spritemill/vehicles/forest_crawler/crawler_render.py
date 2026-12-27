@@ -11,9 +11,9 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from vehicles.forest_crawler import crawlers
 import materials
-import rig
-from ironwork import RIGHT, UP, band_mesh, bar, box, cylinder, mesh, rod
-from subjects import CRAWLER
+from core import rig
+from core.ironwork import RIGHT, UP, band_mesh, bar, box, cylinder, mesh, rod
+from core.subjects import CRAWLER
 
 # Thin arms and lamp stalks leave gaps in the cast shadow. These balls sit on
 # the joints and cast shadow only, so the approved cab stays unchanged.

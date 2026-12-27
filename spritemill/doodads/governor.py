@@ -171,7 +171,7 @@ def check_spec(spec):
 
 
 def flyball(name, center, radius, mat, edge=None):
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     rings, sides = 10, 16
     verts = [(0.0, 0.0, radius)]
@@ -219,7 +219,7 @@ def check_stand(spec):
 
 
 def _watt_stand(p):
-    from ironwork import FRONT, UP as VERT, box, cylinder, pin, ring
+    from core.ironwork import FRONT, UP as VERT, box, cylinder, pin, ring
 
     box("Bed", (0.0, 0.06, -0.92), (2.22, 0.88, 0.10), p.black, 0.022, p.iron)
     box("Front lip", (0.0, -0.36, -0.89), (2.16, 0.055, 0.046), p.iron)
@@ -246,7 +246,7 @@ def _watt_stand(p):
 
 
 def _porter_stand(p):
-    from ironwork import FRONT, UP as VERT, bar, box, cylinder, pin, ring
+    from core.ironwork import FRONT, UP as VERT, bar, box, cylinder, pin, ring
 
     box("Plinth", (0.04, 0.34, -0.78), (1.36, 1.52, 0.14), p.black, 0.026, p.iron)
     box("Plinth lip", (0.04, -0.40, -0.74), (1.30, 0.06, 0.05), p.iron)
@@ -268,7 +268,7 @@ def _porter_stand(p):
 
 def _spindle_builder(spec, shaft_top, shaft_bot, stop_z):
     def build(p):
-        from ironwork import UP as VERT, box, cylinder, pin, ring
+        from core.ironwork import UP as VERT, box, cylinder, pin, ring
 
         mid = (shaft_top + shaft_bot) / 2
         cylinder("Spindle", (0, SHAFT_Y, mid), spec.shaft_r, shaft_top - shaft_bot,
@@ -292,7 +292,7 @@ def _spindle_builder(spec, shaft_top, shaft_bot, stop_z):
 
 def _arm_builder(spec, side):
     def build(p):
-        from ironwork import bar, cylinder, pin
+        from core.ironwork import bar, cylinder, pin
 
         axis = spec.hinge_axis(side)
         cylinder("Hinge eye", (0, 0, 0), 0.046, 0.07, p.black, axis, 14, 0.005, p.iron)
@@ -313,7 +313,7 @@ def _arm_builder(spec, side):
 
 def _link_builder(spec, side):
     def build(p):
-        from ironwork import cylinder, rod
+        from core.ironwork import cylinder, rod
 
         axis = spec.hinge_axis(side)
         cylinder("Upper eye", (0, 0, 0), 0.038, 0.058, p.black, axis, 12, 0.004, p.iron)
@@ -326,7 +326,7 @@ def _link_builder(spec, side):
 
 def _collar_builder(spec):
     def build(p):
-        from ironwork import UP as VERT, box, cylinder, pin, ring
+        from core.ironwork import UP as VERT, box, cylinder, pin, ring
 
         ring("Sliding sleeve", (0, SHAFT_Y, 0), 0.092, spec.shaft_r + 0.006, 0.11, p.iron, VERT,
              edge=p.wear)

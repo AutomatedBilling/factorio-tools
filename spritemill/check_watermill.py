@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from make import MOD_ROOT
-from preview import GAME
+from core.preview import GAME
 
 TEST = """
 local wm = require("watermill-preview")

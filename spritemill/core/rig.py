@@ -13,8 +13,8 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from subjects import AUGER_FRAMES, CHEST, RENDER_PX_PER_TILE, SUBJECTS
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.subjects import AUGER_FRAMES, CHEST, RENDER_PX_PER_TILE, SUBJECTS
 
 # 1 Blender unit = 1 Factorio tile.
 CAMERA_DISTANCE = 6.0

@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 from buildings.miners import auger_animation
 import make
 from check import check_bundle
-from preview import GAME
-from subjects import SUBJECTS
+from core.preview import GAME
+from core.subjects import SUBJECTS
 
 
 INIT = """

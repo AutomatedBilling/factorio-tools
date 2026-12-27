@@ -8,7 +8,7 @@ if not __package__:
 from core.paths import MOD_ROOT, PREVIEW, PREVIEW_MOD
 
 from shutil import copy2
-from sprites import resize_sprite
+from core.sprites import resize_sprite
 from PIL import Image
 source=PREVIEW / 'one-tile'/'v2'
 dest=MOD_ROOT/'graphics'/'entity'/'helve'

@@ -8,7 +8,7 @@ if not __package__:
 from core.paths import MOD_ROOT, PREVIEW, PREVIEW_MOD
 
 from PIL import Image
-from sprites import shadow_to_black, resize_sprite
+from core.sprites import shadow_to_black, resize_sprite
 
 raw = PREVIEW / "wood-mills"
 out = MOD_ROOT / "graphics/entity/watermill"

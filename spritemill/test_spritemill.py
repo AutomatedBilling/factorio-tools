@@ -12,9 +12,9 @@ from buildings.miners import auger_animation
 import check
 from vehicles.forest_crawler import crawler_export
 import make
-import preview
-from sprites import crop_and_shift
-from subjects import CRAWLER_ROW, MINER_ROW, STEEL, SUBJECTS
+from core import preview
+from core.sprites import crop_and_shift
+from core.subjects import CRAWLER_ROW, MINER_ROW, STEEL, SUBJECTS
 
 
 class PipelineTests(unittest.TestCase):

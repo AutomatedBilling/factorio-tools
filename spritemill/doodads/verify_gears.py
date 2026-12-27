@@ -9,8 +9,8 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from doodads.gears import STUDIES, gear_pair
 from doodads.mount import mount
-from ironwork import Clay
-import rig
+from core.ironwork import Clay
+from core import rig
 
 
 def check(name, part):

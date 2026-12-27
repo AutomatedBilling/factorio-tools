@@ -7,8 +7,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from core.paths import GAME
-from sprites import read_shifts, shadow_to_black
-from subjects import CRAWLER_ROW, MINER_ROW, RENDER_PX_PER_TILE, STEEL_ROW, STONE_ROW, SUBJECTS
+from core.sprites import read_shifts, shadow_to_black
+from core.subjects import CRAWLER_ROW, MINER_ROW, RENDER_PX_PER_TILE, STEEL_ROW, STONE_ROW, SUBJECTS
 
 ENTITIES = GAME / "data" / "base" / "graphics" / "entity"
 BACKGROUND = (46, 52, 38, 255)

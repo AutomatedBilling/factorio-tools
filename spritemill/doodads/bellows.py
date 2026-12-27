@@ -191,7 +191,7 @@ S_STATIONS = wedge_stations()
 
 def leather_shell(name, outer, inner, mat):
     """Loft a thick leather tube from matching outer and inner rings."""
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     if len(outer) != len(inner) or len(outer) < 2:
         raise ValueError("leather shell needs matching rings")
@@ -305,7 +305,7 @@ def build_wedge_chamber(p):
 
 def _board_lips(mat):
     """Seal the leather to both boards so the lid and base read as closed."""
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     hx = S_HINGE[0]
     samples = 12
@@ -329,7 +329,7 @@ def _board_lips(mat):
 
 
 def _yawed_box(name, center, size, mat, yaw, bevel=0.012, edge=None):
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     hx, hy, hz = size[0] / 2, size[1] / 2, size[2] / 2
     corners = []
@@ -347,7 +347,7 @@ def _yawed_box(name, center, size, mat, yaw, bevel=0.012, edge=None):
 
 
 def _tuyere(p, origin, axis, length=0.30, radius=0.072):
-    from ironwork import cylinder, ring
+    from core.ironwork import cylinder, ring
 
     cylinder("Tuyere", origin, radius, length, p.iron, axis, 16, 0.008, p.wear)
     tip = tuple(origin[i] + axis[i] * (0.5 * length + 0.025) for i in range(3))
@@ -356,7 +356,7 @@ def _tuyere(p, origin, axis, length=0.30, radius=0.072):
 
 
 def _crank(p, throw, angle, pin_y=-0.05, bulk=1.0):
-    from ironwork import cylinder, extrude, pin
+    from core.ironwork import cylinder, extrude, pin
 
     tip = (throw * cos(angle), throw * sin(angle))
     heel = (-0.55 * throw * cos(angle), -0.55 * throw * sin(angle))
@@ -383,7 +383,7 @@ def _crank(p, throw, angle, pin_y=-0.05, bulk=1.0):
 
 
 def _rod(p, start, end, bulk=1.0):
-    from ironwork import bar, cylinder, ring
+    from core.ironwork import bar, cylinder, ring
 
     bar("Connecting rod", start, end, 0.07 * bulk, 0.055 * bulk, p.iron, 0.008, p.wear)
     for point, radius in ((start, 0.078 * bulk), (end, 0.070 * bulk)):
@@ -392,7 +392,7 @@ def _rod(p, start, end, bulk=1.0):
 
 
 def build_horizontal_stand(p):
-    from ironwork import bar, box, cylinder, pin, ring
+    from core.ironwork import bar, box, cylinder, pin, ring
 
     box("Bed", (0.02, 0.02, -0.64), (2.62, 1.16, 0.11), p.black, 0.028, p.iron)
     box("Front lip", (0.02, -0.54, -0.61), (2.54, 0.06, 0.05), p.iron)
@@ -422,7 +422,7 @@ def build_horizontal_stand(p):
 
 
 def build_horizontal_plate(p):
-    from ironwork import box, cylinder, pin, ring
+    from core.ironwork import box, cylinder, pin, ring
 
     box("Moving plate", (0, 0, 0), (H_PLATE, 1.16, 0.92), p.iron, 0.016, p.wear)
     box("Moving rim", (0.01, 0, 0), (0.04, 1.04, 0.82), p.black, 0.008, p.iron)
@@ -447,7 +447,7 @@ def _upright_nozzle_pose():
 
 
 def build_upright_stand(p):
-    from ironwork import bar, box, cylinder, pin, ring
+    from core.ironwork import bar, box, cylinder, pin, ring
 
     box("Bed", (0.14, -0.04, -0.64), (2.18, 1.28, 0.11), p.black, 0.028, p.iron)
     box("Front lip", (0.14, -0.66, -0.61), (2.10, 0.06, 0.05), p.iron)
@@ -480,7 +480,7 @@ def build_upright_stand(p):
 
 
 def build_upright_plate(p):
-    from ironwork import bar, box, cylinder, pin, ring
+    from core.ironwork import bar, box, cylinder, pin, ring
 
     _yawed_box("Upper plate", (0, 0, 0), (U_PLATE_SPAN, U_PLATE_SPAN, U_PLATE), p.iron, U_YAW, 0.016, p.wear)
     _yawed_box("Upper rim", (0, 0, 0.012), (U_PLATE_SPAN - 0.10, U_PLATE_SPAN - 0.10, 0.045),
@@ -500,7 +500,7 @@ def build_upright_chamber(p):
 
 
 def build_smithy_stand(p):
-    from ironwork import bar, box, cylinder, pin, ring
+    from core.ironwork import bar, box, cylinder, pin, ring
 
     box("Bed", (-0.10, 0.06, -0.64), (2.42, 1.04, 0.11), p.black, 0.028, p.iron)
     box("Front lip", (-0.10, -0.44, -0.61), (2.34, 0.06, 0.05), p.iron)
@@ -539,7 +539,7 @@ def build_smithy_stand(p):
 
 
 def build_smithy_lid(p):
-    from ironwork import box, cylinder, pin
+    from core.ironwork import box, cylinder, pin
 
     _rotated_board(p, 1.42, 0.86, S_BOARD, S_LID)
     box("Hinge leaf", (-0.05 * cos(S_LID), 0.0, 0.05 * sin(S_LID)),
@@ -552,7 +552,7 @@ def build_smithy_lid(p):
 
 
 def _rotated_board(p, length, width, thick, angle):
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     hw, ht = 0.5 * width, 0.5 * thick
     corners = []
@@ -579,7 +579,7 @@ def _rotated_board(p, length, width, thick, angle):
 
 
 def _rotated_clamp(p, length, width, angle):
-    from ironwork import mesh
+    from core.ironwork import mesh
 
     hw = 0.5 * width
     ht = 0.5 * S_BOARD

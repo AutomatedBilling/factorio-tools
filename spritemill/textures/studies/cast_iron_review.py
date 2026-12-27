@@ -7,12 +7,12 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.paths import DOCS
 import materials
-import rig
+from core import rig
 from textures import texture_dictionary as td
 from doodads.geneva import station_table
 from doodads.mount import mount
-from ironwork import Iron
-from subjects import MINER
+from core.ironwork import Iron
+from core.subjects import MINER
 
 
 def render(key):

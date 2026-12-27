@@ -11,9 +11,9 @@ from math import pi, sin, cos, atan2
 from dataclasses import replace
 import bpy
 from mathutils import Matrix, Vector
-import rig
-from subjects import CHEST
-from ironwork import Clay, box, cylinder, ring, rod
+from core import rig
+from core.subjects import CHEST
+from core.ironwork import Clay, box, cylinder, ring, rod
 from doodads.mount import mount
 from doodads.gears import gear_pair
 
@@ -121,7 +121,7 @@ def transmission(a,height):
             disc((x,belt_y+d*.015,z),.052,.006,Y)
     for side in (-1,1):
         start=Vector((.386,belt_y,.267))+side*.047*normal
-        from ironwork import bar
+        from core.ironwork import bar
         bar('Drive belt',start,start+v,.012,.021,m,.003)
 
 

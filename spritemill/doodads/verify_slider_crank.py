@@ -14,8 +14,8 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from doodads.slider_crank import STUDIES, DESIGNS
 from doodads.mount import mount
-from ironwork import Clay
-import rig
+from core.ironwork import Clay
+from core import rig
 
 
 class Shell:

@@ -174,7 +174,7 @@ def driver_outline(lock_radius, crank, relief, samples=42):
 
 def driver_rim(outline, mat, inset=0.026):
     """Worn band following the driver's outer edge."""
-    from ironwork import band_mesh, mesh
+    from core.ironwork import band_mesh, mesh
 
     inner = []
     for x, y in outline:
@@ -242,7 +242,7 @@ def _external(name, stand, driver_build, wheel_build, drive, motion, axis, drive
 
 
 def _star_stand(p):
-    from ironwork import FRONT as AXLE, UP as VERT, bar, box, cylinder, extrude, pin, ring
+    from core.ironwork import FRONT as AXLE, UP as VERT, bar, box, cylinder, extrude, pin, ring
 
     box("Bed", (0.08, 0.06, -0.54), (1.72, 0.78, 0.12), p.black, 0.03, p.iron)
     box("Front lip", (0.08, -0.32, -0.515), (1.66, 0.06, 0.055), p.iron)
@@ -259,7 +259,7 @@ def _star_stand(p):
 
 
 def _star_driver(p):
-    from ironwork import FRONT as AXLE, cylinder, extrude, pin
+    from core.ironwork import FRONT as AXLE, cylinder, extrude, pin
 
     extrude("Locking disc", (0, 0.02, 0), driver_outline(EXT_DISC, EXT_CRANK, 0.22),
             0.09, p.iron, 0.01, p.wear, AXLE)
@@ -271,7 +271,7 @@ def _star_driver(p):
 
 
 def _star_wheel(p):
-    from ironwork import FRONT as AXLE, cylinder, extrude, pin
+    from core.ironwork import FRONT as AXLE, cylinder, extrude, pin
 
     extrude("Star plate", (0, 0.03, 0),
             star_outline(EXT_ROOT, EXT_SLOT, EXT_LOCK, EXT_CENTERS),
@@ -281,7 +281,7 @@ def _star_wheel(p):
 
 
 def _table_stand(p):
-    from ironwork import UP as VERT, box, cylinder, pin, ring
+    from core.ironwork import UP as VERT, box, cylinder, pin, ring
 
     cast, rail, _ = p.seam_finishes
     box("Bed", (0.02, 0.04, -0.02), (1.78, 1.22, 0.10), rail, 0.028, p.sand_cast)
@@ -298,7 +298,7 @@ def _table_stand(p):
 
 
 def _table_driver(p):
-    from ironwork import UP as VERT, cylinder, extrude, pin
+    from core.ironwork import UP as VERT, cylinder, extrude, pin
 
     outline = driver_outline(EXT_DISC, EXT_CRANK, 0.22)
     extrude("Locking disc", (0, 0, 0.04), outline, 0.08, p.honed, 0.012, p.wear, VERT)
@@ -317,7 +317,7 @@ def _table_driver(p):
 
 
 def _table_wheel(p):
-    from ironwork import UP as VERT, cylinder, extrude, pin, ring
+    from core.ironwork import UP as VERT, cylinder, extrude, pin, ring
 
     extrude("Index plate", (0, 0, 0.03),
             star_outline(EXT_ROOT, EXT_SLOT, EXT_LOCK, EXT_CENTERS),
@@ -333,7 +333,7 @@ def _table_wheel(p):
 
 
 def _ring_stand(p):
-    from ironwork import FRONT as AXLE, UP as VERT, box, cylinder, extrude, pin, ring
+    from core.ironwork import FRONT as AXLE, UP as VERT, box, cylinder, extrude, pin, ring
 
     cylinder("Round sole", (0.06, 0.08, -0.70), 0.78, 0.10, p.black, VERT, 48, 0.02, p.iron)
     extrude("Back plate", (0.06, 0.24, 0.04),
@@ -348,7 +348,7 @@ def _ring_stand(p):
 
 
 def _ring_driver(p):
-    from ironwork import FRONT as AXLE, cylinder, extrude, pin
+    from core.ironwork import FRONT as AXLE, cylinder, extrude, pin
 
     extrude("Inner lock", (0, 0.02, 0), driver_outline(INT_DISC, INT_CRANK, 0.16),
             0.08, p.iron, 0.01, p.wear, AXLE)
@@ -360,7 +360,7 @@ def _ring_driver(p):
 
 
 def _ring_wheel(p):
-    from ironwork import FRONT as AXLE, cylinder, extrude, pin, ring
+    from core.ironwork import FRONT as AXLE, cylinder, extrude, pin, ring
 
     ring("Outer rim", (0, 0.04, 0), INT_OUTER, INT_OUTER - 0.08, 0.10, p.iron, AXLE, 0.008, p.wear)
     half = INT_SLOT / 2

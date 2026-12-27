@@ -9,7 +9,7 @@ from core.paths import PREVIEW
 
 import shutil
 from PIL import Image, ImageChops
-from sprites import shadow_to_black, resize_sprite
+from core.sprites import shadow_to_black, resize_sprite
 
 OUT = PREVIEW / "wood-mills"/("quick" if "fast" in sys.argv else "motion-v2")
 N=120

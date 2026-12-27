@@ -11,9 +11,9 @@ from math import pi, sin, cos, atan2
 from dataclasses import replace
 import bpy
 from mathutils import Matrix, Vector
-import rig
-from subjects import CHEST
-from ironwork import Clay, box, cylinder, ring, rod
+from core import rig
+from core.subjects import CHEST
+from core.ironwork import Clay, box, cylinder, ring, rod
 from doodads.mount import mount
 from doodads.gears import gear_pair
 
@@ -107,7 +107,7 @@ def mill():
         mark.parent=bolt
     for sign in (-1,1):
         nut((a+sign*.033,-.064,.242),.011)
-    from ironwork import mesh,bar
+    from core.ironwork import mesh,bar
     # Folded tapered chute from the roll gap to the back edge of the die.
     sections=[(-.069,.109,.377,.119),(-.035,.009,.358,.092),(.103,-.137,.286,.052)]
     verts=[]
@@ -129,7 +129,7 @@ def mill():
 def hammer():
     install(STUDIES['helve-saddle'],(-.057,-.219,.111+1.52*.165),.165,.88)
 
-from ironwork import extrude
+from core.ironwork import extrude
 def deck(r,c,z,h):
     a=r-c
     return extrude('Deck',(0,0,z),[(-a,-r),(a,-r),(r,-a),(r,a),(a,r),(-a,r),(-r,a),(-r,-a)],h,m,.009,axis=Z)
@@ -207,7 +207,7 @@ def foundation(key):
         for t in (-1,1):
             nut((s*.38,t*.38,.125 if key=='H2' and t<0 else .119 if key=='H3' else .11),.027)
 
-from ironwork import Iron
+from core.ironwork import Iron
 from math import tau
 
 import materials

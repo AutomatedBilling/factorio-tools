@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 from core.paths import MODS, PREVIEW, ROOT
 from buildings.miners.auger_animation import remove_specks, window
 from check import load_rgba
-from sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black
+from core.sprites import resize_sprite, downsample, finish_color, opaque_bbox, shadow_to_black
 
 
 MOD = MODS / "forest-crawler"

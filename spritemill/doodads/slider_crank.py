@@ -99,7 +99,7 @@ class Slide:
 
 def stud(p, d, x):
     steel, washer, nut = (p.honed, p.black, p.wear) if d.layout in ("bed", "inline") else (p.iron,)*3
-    from ironwork import cylinder
+    from core.ironwork import cylinder
     # Pressed into a driving cheek. Rod eyes run on .049 journals inside
     # .055 bores, with .010 axial float per side to the retaining washer.
     cylinder("Journal", (x, -.173, 0), .049, .254, steel, FRONT, bevel=.003)
@@ -108,7 +108,7 @@ def stud(p, d, x):
 
 
 def crank(d, p):
-    from ironwork import cylinder, ring, rod
+    from core.ironwork import cylinder, ring, rod
     m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
     steel, edge, dark = (p.honed, p.wear, p.black) if d.layout in ("bed", "inline") else (m, None, m)
     cylinder("Input shaft", (0, .295, 0), .077, .54, steel, FRONT)
@@ -135,7 +135,7 @@ def crank(d, p):
 
 
 def connecting_rod(d, p):
-    from ironwork import box, ring
+    from core.ironwork import box, ring
     m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
     shank, edge = (p.honed, p.wear) if d.layout in ("bed", "inline") else (m, None)
     box("Square shank", (d.length/2, 0, 0), (d.length - .18, .122, .122), shank, edge=edge)
@@ -145,7 +145,7 @@ def connecting_rod(d, p):
 
 
 def ram(d, p):
-    from ironwork import box, cylinder
+    from core.ironwork import box, cylinder
     m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
     cylinder("Wrist boss", (0, 0, 0), .152, .21, m, FRONT, 32, .014)
     stud(p, d, 0)
@@ -161,7 +161,7 @@ def ram(d, p):
 
 
 def guide(d, m, bolt):
-    from ironwork import box, cylinder, ring
+    from core.ironwork import box, cylinder, ring
     x, z = d.guide, d.offset
     if d.layout == "inline":
         # The through-bore and the end flanges share the ram's X axis.
@@ -183,7 +183,7 @@ def guide(d, m, bolt):
 
 
 def stand(d, p):
-    from ironwork import box, cylinder, extrude, ring, rod
+    from core.ironwork import box, cylinder, extrude, ring, rod
     m = p.sand_cast if d.layout in ("bed", "inline") else p.iron
     g, h = d.guide, d.offset
     if d.layout in ("bed", "inline"):

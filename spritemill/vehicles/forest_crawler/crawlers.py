@@ -6,7 +6,7 @@ import bpy
 from mathutils import Vector as V
 
 import materials
-from ironwork import (FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude,
+from core.ironwork import (FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude,
                       mesh, pin, ring, rod)
 
 

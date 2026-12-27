@@ -15,7 +15,7 @@ DRIVE = Spin(offset=0.125)
 
 
 def build_stand(p):
-    from ironwork import bar, box, cylinder, extrude, pin, ring
+    from core.ironwork import bar, box, cylinder, extrude, pin, ring
 
     cast, rail, _ = p.seam_finishes
     box("Bed", (0, 0, -0.665), (1.84, 0.81, 0.13), rail, 0.034, p.sand_cast)
@@ -39,7 +39,7 @@ def build_stand(p):
 
 
 def build_wheel(p):
-    from ironwork import cylinder, extrude, flywheel
+    from core.ironwork import cylinder, extrude, flywheel
 
     flywheel(p, (0, 0, 0), 0.56, spokes=6, metal=p.sand_cast)
     # Counterweight on the opposite side of the throw.
@@ -51,7 +51,7 @@ def build_wheel(p):
 
 
 def build_pin(p):
-    from ironwork import cylinder, pin
+    from core.ironwork import cylinder, pin
 
     cylinder("Wrist pin", (0, -0.134, 0), 0.055, 0.275, p.black, FRONT)
     cylinder("Roller", (0, TRACK + 0.095, 0), 0.073, 0.14, p.burnished, FRONT)
@@ -59,7 +59,7 @@ def build_pin(p):
 
 
 def build_slider(p):
-    from ironwork import box, cylinder, ring
+    from core.ironwork import box, cylinder, ring
 
     for side in (-1, 1):
         x = side * 0.12

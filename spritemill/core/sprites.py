@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from subjects import FINAL_PX_PER_TILE, RENDER_PX_PER_TILE, Subject
+from core.subjects import FINAL_PX_PER_TILE, RENDER_PX_PER_TILE, Subject
 
 
 # Only the exact historic transformations are reproducible exceptions.

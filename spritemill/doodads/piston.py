@@ -38,7 +38,7 @@ class RodSwing:
 
 
 def stand(p):
-    from ironwork import FRONT, UP, bar, box, cylinder, extrude, pin, ring
+    from core.ironwork import FRONT, UP, bar, box, cylinder, extrude, pin, ring
 
     from types import SimpleNamespace
     cast, rain, _ = p.seam_finishes
@@ -83,7 +83,7 @@ def stand(p):
 
 
 def crank(p):
-    from ironwork import FRONT, cylinder, extrude, pin, ring
+    from core.ironwork import FRONT, cylinder, extrude, pin, ring
 
     # Run behind the rod so it can fold back over the shaft at bottom dead center.
     cylinder("Drive spindle", (0, 0.246, 0), 0.074, 0.224, p.honed, FRONT)
@@ -107,7 +107,7 @@ def crank(p):
 
 
 def connecting_rod(p):
-    from ironwork import FRONT, box, extrude, ring
+    from core.ironwork import FRONT, box, extrude, ring
 
     # A narrow forged web with flared shoulders leaves both pivots readable.
     edge = [(0.084, 0.05), (0.052, 0.16), (0.046, ROD - 0.14), (0.067, ROD - 0.05)]
@@ -121,7 +121,7 @@ def connecting_rod(p):
 
 
 def plunger(p):
-    from ironwork import FRONT, box, cylinder, pin, ring
+    from core.ironwork import FRONT, box, cylinder, pin, ring
 
     for side in (-1, 1):
         y = side * 0.124

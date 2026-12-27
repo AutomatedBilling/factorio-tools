@@ -91,7 +91,7 @@ def polish(p):
 
 
 def octagon(p, name, center, width, depth, height, clip=.105):
-    from ironwork import extrude, UP
+    from core.ironwork import extrude, UP
     a, b, k = width/2, depth/2, clip
     outline = [(-a+k,-b),(a-k,-b),(a,-b+k),(a,b-k),
                (a-k,b),(-a+k,b),(-a,b-k),(-a,-b+k)]
@@ -101,12 +101,12 @@ def octagon(p, name, center, width, depth, height, clip=.105):
 
 
 def bolt(p, x, y, z, radius=.06):
-    from ironwork import cylinder
+    from core.ironwork import cylinder
     cylinder("Bolt", (x,y,z), radius, .055, p.wear, F, 6)
 
 
 def head(p, style):
-    from ironwork import box
+    from core.ironwork import box
     x = 1.62
     if style == 1:
         octagon(p,"Forged block",(x,0,.015),.76,.76,.93)
@@ -129,7 +129,7 @@ def head(p, style):
 
 
 def arm(style, follower, p, *, reinforced=False):
-    from ironwork import cylinder, extrude, box
+    from core.ironwork import cylinder, extrude, box
     m = p.sand_cast
     extrude("Helve",(0,0,0),[(-.94,-.145),(-.27,-.15),(0,-.20),(.38,-.115),
             (1.42,-.16),(1.42,.16),(.43,.105),(0,.20),(-.94,.145)],.36,p.honed,.025,p.wear)
@@ -149,7 +149,7 @@ def arm(style, follower, p, *, reinforced=False):
 
 
 def seat(p):
-    from ironwork import cylinder, box
+    from core.ironwork import cylinder, box
     m = p.sand_cast
     cylinder("Spring cup",(0,0,-.21),.397,.09,polish(p),sides=40,bevel=.014)
     cylinder("Cup shoulder",(0,0,-.178),.31,.036,p.wear)
@@ -161,13 +161,13 @@ def seat(p):
 
 
 def roller(p):
-    from ironwork import cylinder
+    from core.ironwork import cylinder
     cylinder("Follower roller",(0,0,0),RADIUS,.26,polish(p),F,48)
     bolt(p,0,-.15,0,.062)
 
 
 def rotor(style, reach, p, *, cam=False):
-    from ironwork import cylinder, ring, bar, extrude
+    from core.ironwork import cylinder, ring, bar, extrude
     m = p.sand_cast
     if style == 2:
         # A short constant-radius dwell at the nose, then a steep release.
@@ -206,7 +206,7 @@ def rotor(style, reach, p, *, cam=False):
 
 
 def anvil(style, p):
-    from ironwork import extrude, box, cylinder
+    from core.ironwork import extrude, box, cylinder
     m = p.sand_cast
     x = 1.09
     if style == 1:
@@ -237,7 +237,7 @@ def anvil(style, p):
 
 def pedestal(p):
     """Two bearing cheeks straddle the moving boss. Flare away from the spring."""
-    from ironwork import cylinder, extrude, box
+    from core.ironwork import cylinder, extrude, box
     x, _, z = PIVOT
     m = p.sand_cast
     octagon(p, "Saddle foot", (-.275,0,BASE+.075), .88,1.21,.15,.08)
@@ -256,7 +256,7 @@ def pedestal(p):
 
 
 def frame(style, drive, foot, p, *, reinforced=False):
-    from ironwork import box, bar, cylinder
+    from core.ironwork import box, bar, cylinder
     m = p.sand_cast
     octagon(p,"Bed",(0,.12,BASE-.08),3.55,1.50,.16,.16)
     anvil(2 if reinforced else style, p)
@@ -305,6 +305,3 @@ def study(style, *, reinforced=False):
 STUDIES = {name:study(i) for i,name in enumerate(
     ("helve-finger","helve-cam","helve-tail"),1)}
 STUDIES["helve-saddle"] = study(3, reinforced=True)
-
-
-

@@ -65,7 +65,7 @@ class SliderCrankTests(TestCase):
             work = Mock()
             base = STUDIES[name].joints[0].child
             crank, slide = base.joints
-            with patch.dict("sys.modules", ironwork=work):
+            with patch.dict("sys.modules", {"core.ironwork": work}):
                 for part in (base, crank.child, slide.child, crank.child.joints[0].child):
                     part.build(SimpleNamespace(iron=object(), sand_cast=object(), honed=object(),
                                                wear=object(), black=object(), burnished=object(),

@@ -13,10 +13,10 @@ from PIL import Image
 
 from core.paths import BLENDER, MOD_ROOT, OUTPUT, PREVIEW, PREVIEW_MOD, ROOT
 from buildings.miners import auger_animation
-import preview
+from core import preview
 from check import check_bundle
-from sprites import build_bundle, downsample
-from subjects import SUBJECTS
+from core.sprites import build_bundle, downsample
+from core.subjects import SUBJECTS
 
 def run_blender(key: str, folder: Path):
     if not BLENDER.is_file():
@@ -25,7 +25,7 @@ def run_blender(key: str, folder: Path):
     # a previous render's raw PNGs, even when the process exits successfully.
     subprocess.run([
         str(BLENDER), "--background", "--factory-startup", "--python-exit-code", "1",
-        "--python", str(ROOT / "rig.py"), "--", "--out", str(folder), "--subject", key,
+        "--python", str(ROOT / "core" / "rig.py"), "--", "--out", str(folder), "--subject", key,
     ], check=True)
 
 

@@ -7,8 +7,8 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from doodads.helve import STUDIES, PIVOT, SEAT
 from doodads.mount import mount
-from ironwork import Clay
-import rig
+from core.ironwork import Clay
+from core import rig
 
 from math import pi
 
@@ -50,4 +50,3 @@ def check(name, part, strike):
 for name, part in STUDIES.items():
     check(name + " raised", part, False)
     check(name + " strike", part, True)
-

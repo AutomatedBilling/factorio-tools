@@ -22,7 +22,7 @@ def pitch(r, n):
 
 
 def wheel(r, n, cone, width, unit, p):
-    from ironwork import band_mesh, mesh, cylinder, ring, rod, extrude
+    from core.ironwork import band_mesh, mesh, cylinder, ring, rod, extrude
     m = pitch(r, n)
     metal = p.sand_cast
     # Sweep a rim with an open bore. Both pitch radii shrink toward
@@ -97,13 +97,13 @@ def rotor(r, n, cone, width, unit):
 
 
 def bearing(p, at, axis, r):
-    from ironwork import ring
+    from core.ironwork import ring
     ring("Journal", at, .28*r, .123*r, .45*r, p.sand_cast, axis)
     ring("Bearing band", at, .31*r, .27*r, .17*r, p.honed, axis)
 
 
 def trestle(seats, floor, p):
-    from ironwork import box
+    from core.ironwork import box
     for x, r in seats:
         y = .57*r
         post = max(.34*r, -.065*floor)
@@ -114,7 +114,7 @@ def trestle(seats, floor, p):
 
 
 def elbow(radius_a, radius_b, a, b, p):
-    from ironwork import box
+    from core.ironwork import box
     y = radius_a+.57*b
     z = -radius_b-.57*a
     bearing(p, (0, y, 0), BACK, b)

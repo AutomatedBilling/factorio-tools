@@ -4,11 +4,11 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageFilter
 
-from sprites import (
+from core.sprites import (
     downsample, finish_color, lua_text, opaque_bbox, opaque_bottom_screen,
     read_shifts, resize_sprite, shadow_to_black,
 )
-from subjects import AUGER_COLUMNS, AUGER_FPS, AUGER_FRAMES, SUBJECTS
+from core.subjects import AUGER_COLUMNS, AUGER_FPS, AUGER_FRAMES, SUBJECTS
 
 
 IDLE = SUBJECTS["auger-static"]
@@ -105,7 +105,7 @@ def check(folder: Path):
 
 def preview(folder: Path, destination: Path):
     """Play the exported sheets at game speed with a single palette to avoid shimmer."""
-    from preview import position
+    from core.preview import position
 
     colors, shadows, cs, ss = check(folder)
     frames = []

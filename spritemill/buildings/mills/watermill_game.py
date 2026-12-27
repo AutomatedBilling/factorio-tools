@@ -6,7 +6,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import bpy
-import rig, subjects
+from core import rig, subjects
 from buildings.mills import wood_mills as mill
 from buildings.mills.mill_finishes import dress, PALETTES
 

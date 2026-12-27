@@ -7,11 +7,11 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.paths import DOCS
-import rig
+from core import rig
 from doodads.piston import piston
 from doodads.mount import mount
-from ironwork import Iron
-from subjects import MINER
+from core.ironwork import Iron
+from core.subjects import MINER
 
 
 def review():

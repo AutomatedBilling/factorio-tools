@@ -8,7 +8,7 @@ STROKE = .64
 
 
 def wheel(p):
-    from ironwork import ring, cylinder, bar
+    from core.ironwork import ring, cylinder, bar
     m = p.iron
     ring("Fly rim",(0,0,0),.55,.44,.17,m,F,.018)
     ring("Rim lip",(0,-.085,0),.54,.49,.035,m,F)
@@ -27,7 +27,7 @@ def drive(at):
 
 
 def anchor(p,x,z):
-    from ironwork import cylinder, box
+    from core.ironwork import cylinder, box
     box("Bearing pedestal",(x,.87,(z-1.2)/2),(.34,.25,z+1.2),p.iron,.032)
     cylinder("Bearing",(x,.84,z),.21,.30,p.iron,F)
     cylinder("Spindle",(x,.68,z),.085,.16,p.iron,F)
@@ -42,7 +42,7 @@ def linear(side=False, housed=False):
     lift = (offset,.48,-.74)
 
     def ram(p):
-        from ironwork import cylinder, box, extrude
+        from core.ironwork import cylinder, box, extrude
         m=p.iron
         cylinder("Guide rod",(0,0,.82),.091,1.64,m)
         cylinder("Spring pan",(0,0,-.045),.367,.09,m)
@@ -64,7 +64,7 @@ def linear(side=False, housed=False):
             box("Pickup heel",((offset-.43)/2,.205,-.17),(-offset-.23,.15,.14),m,.021)
 
     def frame(p):
-        from ironwork import ring, cylinder, box, bar
+        from core.ironwork import ring, cylinder, box, bar
         m=p.iron
         # Fixed crosshead stack follows the piston bush and wiper.
         for label,z,r,b,d in [
@@ -118,7 +118,7 @@ def linear(side=False, housed=False):
 
 
 def helve(p):
-    from ironwork import cylinder, box, extrude, ring
+    from core.ironwork import cylinder, box, extrude, ring
     m=p.iron
     extrude("Forged helve",(0,0,0),[(-.89,-.12),(1.47,-.12),(1.47,.16),
             (.37,.10),(0,.19),(-.89,.12)],.36,m,.026)
@@ -132,7 +132,7 @@ def helve(p):
 
 
 def stand(p):
-    from ironwork import cylinder, box, bar
+    from core.ironwork import cylinder, box, bar
     m=p.iron
     box("Foundation",(0,.19,-1.28),(3.28,1.31,.19),m,.044)
     box("Anvil foot",(1.08,0,-1.10),(.86,.83,.18),m,.03)
@@ -148,7 +148,7 @@ def stand(p):
 
 def mallet():
     def cap(p):
-        from ironwork import cylinder
+        from core.ironwork import cylinder
         cylinder("Spring pan",(0,0,-.117),.26,.064,p.iron)
     seat=Part("Swivel",cap,{"pin":Socket("pin",axis=F),"pan":Socket("spring",(0,0,-.149))})
     arm=Part("Swing",helve,{"eye":Socket("pin",axis=F),
@@ -162,6 +162,3 @@ def mallet():
 
 STUDIES={"forge-stamp":linear(),"forge-ram":linear(side=True),
          "forge-cylinder":linear(housed=True),"forge-helve":mallet()}
-
-
-

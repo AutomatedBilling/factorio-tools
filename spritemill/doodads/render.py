@@ -7,11 +7,11 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import rig
+from core import rig
 from doodads.examples import EXAMPLES
 from doodads.mount import mount
-from ironwork import Clay, Iron
-from subjects import MINER
+from core.ironwork import Clay, Iron
+from core.subjects import MINER
 
 
 def render(part, folder, frames, clay=False):

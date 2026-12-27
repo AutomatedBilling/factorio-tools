@@ -12,7 +12,7 @@ from math import pi, sin, cos
 import bpy
 from mathutils import Vector as V
 
-import rig
+from core import rig
 
 OUT = PREVIEW / "wood-mills"
 OUT.mkdir(parents=True, exist_ok=True)
