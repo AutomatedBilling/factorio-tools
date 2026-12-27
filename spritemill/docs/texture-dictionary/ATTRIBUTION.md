@@ -20,5 +20,5 @@ Poly Haven assets are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 `renders/` contains Spritemill dictionary renders made in Blender 4.4.3. Re-run from `spritemill/`:
 
 ```
-& "C:\Program Files\Blender Foundation\Blender 4.4\blender.exe" --background --factory-startup --python-exit-code 1 --python texture_dictionary.py -- --out docs/texture-dictionary/renders
+& "C:\Program Files\Blender Foundation\Blender 4.4\blender.exe" --background --factory-startup --python-exit-code 1 --python textures/texture_dictionary.py -- --out docs/texture-dictionary/renders
 ```

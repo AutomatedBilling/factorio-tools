@@ -41,7 +41,7 @@ If two of these collapse into the same silhouette, throw one out and invent a th
 
 Use three big values: charcoal-black forge scale on the stands and housings, warmer mid-grey hammered iron on the wheels, and narrow bright silver where the pin, slot walls and locking faces rub. Put wear on those contact surfaces. Leave the bottoms of slots and the sheltered sides of bearings dark. Give the plates slight waviness and broad hammer flats, not a uniform noise coat. Bind grain and wear to each moving mesh. Do not paint the exported PNG.
 
-Review `materials.py` before modeling. If a contact finish is missing, make a swatch and test it on a slot wall and a pin at sprite size. The difference must survive downsampling without relying on a different tint.
+Review `textures/materials.py` before modeling. If a contact finish is missing, make a swatch and test it on a slot wall and a pin at sprite size. The difference must survive downsampling without relying on a different tint.
 
 ## The review shot
 

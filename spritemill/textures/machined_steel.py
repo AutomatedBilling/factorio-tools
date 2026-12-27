@@ -1,11 +1,11 @@
-"""Machined steel studies. Run blender -b --factory-startup -P machined_steel.py."""
+"""Machined steel studies. Run blender -b --factory-startup -P textures/machined_steel.py."""
 import sys
 from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.paths import DOCS
-import materials as m
+from textures import materials as m
 
 
 

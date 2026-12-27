@@ -10,7 +10,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from vehicles.forest_crawler import crawlers
-import materials
+from textures import materials
 from core import rig
 from core.ironwork import RIGHT, UP, band_mesh, bar, box, cylinder, mesh, rod
 from core.subjects import CRAWLER

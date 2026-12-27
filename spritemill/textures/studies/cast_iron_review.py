@@ -1,4 +1,4 @@
-"""Run blender -b -t 6 --factory-startup -P cast_iron_review.py to refresh the review."""
+"""Run blender -b -t 6 --factory-startup -P textures/studies/cast_iron_review.py to refresh the review."""
 import sys
 from pathlib import Path
 from math import radians
@@ -6,7 +6,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.paths import DOCS
-import materials
+from textures import materials
 from core import rig
 from textures import texture_dictionary as td
 from doodads.geneva import station_table

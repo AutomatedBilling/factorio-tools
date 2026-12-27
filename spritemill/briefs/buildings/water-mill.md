@@ -12,13 +12,13 @@ Proportion review remains open. The close view preserves square pixels. The W1 e
 
 The user accepted both in-game stills for a first animation pass. Review before publishing. Preserve the installed static comparison. The draft runs 120 frames over six seconds, clockwise as viewed from the front. The rear wheel shares the main shaft. Revision 2 halves the grinding speed to one turn per wheel revolution. A pair of opposed cast iron drive lugs with raised studs travels with the upper stone. Keep the lower stone and hopper stationary. This is a visual timing study with an implied transmission. The intervening gearing is not modeled. Aft bearing clearance and deck-mounted hopper supports are specific to this motion pass.
 
-Run Blender 4.4 with -b --factory-startup -P watermill_motion.py, then run watermill_detail.py, watermill_review.py and check_watermill.py --motion in Python. Outputs are in .preview/wood-mills/motion-v2/. The first pass remains in motion/. The check loads temporary animation prototypes in an isolated copy of Spritemill Preview. It does not replace installed entities.
+Run Blender 4.4 with -b --factory-startup -P buildings/mills/watermill_motion.py, then run buildings/mills/watermill_detail.py, buildings/mills/watermill_review.py and tests/check_watermill.py --motion in Python. Outputs are in .preview/wood-mills/motion-v2/. The first pass remains in motion/. The check loads temporary animation prototypes in an isolated copy of Spritemill Preview. It does not replace installed entities.
 
 ## In-game still review
 
 With Spritemill Preview enabled, run /spritemill-watermill on open ground. Leave 8 by 3 tiles centered four tiles south. Left to right are Figured Birch and Smoked Oak. Mine to remove. The samples are static 3x3 entities with separate ground shadows.
 
-To rebuild, run Blender 4.4 with -b --factory-startup -P watermill_game.py, then run watermill_install.py with Python. Run check_watermill.py for a disposable Factorio placement test and two captures under .preview/wood-mills/.
+To rebuild, run Blender 4.4 with -b --factory-startup -P buildings/mills/watermill_game.py, then run buildings/mills/watermill_install.py with Python. Run tests/check_watermill.py for a disposable Factorio placement test and two captures under .preview/wood-mills/.
 
 ## W1 selected | 2026-12-26
 
@@ -29,7 +29,7 @@ The user chose the continuous hoops and six spokes. Retain the original hopper a
 | Figured Birch | Figured Birch | Smoked Oak |
 | Smoked Oak | Figured Birch | Smoked Oak |
 
-All use sand cast iron hardware and a procedural granite finish for the millstones. UVs follow the timbers and wrap the hoops. Run Blender 4.4 with -b --factory-startup -P wood_mills.py -- finishes and then run mill_finish_sheet.py with Pillow on Windows. See .preview/wood-mills/finishes.png.
+All use sand cast iron hardware and a procedural granite finish for the millstones. UVs follow the timbers and wrap the hoops. Run Blender 4.4 with -b --factory-startup -P buildings/mills/wood_mills.py -- finishes and then run buildings/mills/mill_finish_sheet.py with Pillow on Windows. See .preview/wood-mills/finishes.png.
 
 ## Review decision | 2026-12-26
 
@@ -39,7 +39,7 @@ The user chose the dry water mill as the texture demo. Preserve the hopper, ston
 - W2 uses eight mitered timbers with joints seated over the spokes.
 - W3 uses solid cheek plates with round openings and a raised edge.
 
-Review the three forms before the five shortlisted wood trials. No water or animation required. Rebuild with Blender 4.4 running wood_mills.py -- wheels, then run wood_mills_sheet.py -- wheels with Pillow on Windows. Drafts live in .preview/wood-mills/.
+Review the three forms before the five shortlisted wood trials. No water or animation required. Rebuild with Blender 4.4 running buildings/mills/wood_mills.py -- wheels, then run buildings/mills/wood_mills_sheet.py -- wheels with Pillow on Windows. Drafts live in .preview/wood-mills/.
 
 ## Earlier brief
 

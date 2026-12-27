@@ -24,7 +24,7 @@ Look in `.preview/doodads/` for `<name>.png` (transparent close-up), `<name>-spr
 
 The [Scotch yoke](examples.py) turns rotation into straight-line travel. A roller rides on the crank's `throw`. The slot lets the roller move vertically while forcing the slider to follow its horizontal position. Both motions reference the same `Spin`; the slider travels twice the crank radius. The standalone previews reuse those exact parts and joints.
 
-The assembled piston uses medium seam oxidation on fixed sand-cast supports and rain-streaked steelwork. Its coil uses honed steel sampled along the wire at rest. The guide and moving linkage stay free of seam oxidation. Run `blender -b --factory-startup -P spring_study.py` from Spritemill to compare strengths.
+The assembled piston uses medium seam oxidation on fixed sand-cast supports and rain-streaked steelwork. Its coil uses honed steel sampled along the wire at rest. The guide and moving linkage stay free of seam oxidation. Run `blender -b --factory-startup -P textures/studies/spring_study.py` from Spritemill to compare strengths.
 
 The [spring piston](piston.py) has a short rotating crank and a longer connecting rod pinned to the plunger. `RodSwing` tips the rod toward the guide while `Lift` places the wrist pin at the rod's upper eye. The upper spring seat stays fixed; the lower pan moves 0.49 tiles. `spring` isolates the approved satin iron coil and motion. These are prescribed poses, not a force simulation.
 
@@ -100,7 +100,7 @@ from math import radians
 from doodads import Joint, Part, Socket, Spin
 from doodads.examples import yoke
 from doodads.mount import mount
-from ironwork import Iron
+from core.ironwork import Iron
 
 host = Part("Bench", None, {"pad": Socket("base", (0.2, 0, 0.4))}, (
     Joint("pad", yoke(Spin(-2, offset=0.125)), "foot", roll=radians(30)),
@@ -113,7 +113,7 @@ The yoke's foot lands on the pad, rotated 30° about the pad's axis. `None` make
 
 ### Moving finishes
 
-`mount` makes one local copy of each procedural finish per assembly, shared across meshes. Blender's **Object** coordinates keep the grain and relief attached during translation and rotation. Use applied mesh scale so one local unit remains one tile. For new library patterns use `_world_position(nodes)` or `_surface_geometry(nodes)` in [materials.py](../textures/materials.py); these mark the inputs that `moving_surface` converts. Don't mark lighting or reflection inputs. The original palette remains available for static scenery.
+`mount` makes one local copy of each procedural finish per assembly, shared across meshes. Blender's **Object** coordinates keep the grain and relief attached during translation and rotation. Use applied mesh scale so one local unit remains one tile. For new library patterns use `_world_position(nodes)` or `_surface_geometry(nodes)` in [textures/materials.py](../textures/materials.py); these mark the inputs that `moving_surface` converts. Don't mark lighting or reflection inputs. The original palette remains available for static scenery.
 
 ## Review a new doodad
 
@@ -121,7 +121,7 @@ Write a brief and show it to the user before any model exists. After that brief 
 
 ## Make another part
 
-1. Build geometry in **local tile coordinates** with [ironwork](../ironwork.py) or a new builder. Use +Z up, −Y toward the camera. The adapter collects new unparented objects; don't move existing scene objects in a builder. Keep moving pieces in separate parts. The first review models stay untextured.
+1. Build geometry in **local tile coordinates** with [ironwork](../core/ironwork.py) or a new builder. Use +Z up, −Y toward the camera. The adapter collects new unparented objects; don't move existing scene objects in a builder. Keep moving pieces in separate parts. The first review models stay untextured.
 2. Define a `Part` with named `Socket`s. Each socket has a kind, position, axis and roll in radians. Frames align **in the same direction**: local +Z follows the axis by the shortest rotation, using +X for an exact reversal. Use roll to set the orientation around that axis.
 3. `Joint(parent_socket, child, child_socket, motion, roll)` matches two free sockets of the same kind. Omit motion for a rigid mount. Use `Spin` for signed whole turns per loop, or `Stroke(travel, drive)` for centered, peak-to-peak motion along the parent socket axis. One turn vs. two turns sets a 1:2 ratio. Offsets are fractions of a turn, not radians.
 4. Register the study in the module’s `STUDIES` and check that `examples.py` loads it, or add it directly to `EXAMPLES` to preview it. Use `isolated(joint)` for a moving part without the rest of the machine. Inspect clearance through a full cycle. The workshop aligns frames and evaluates explicit motions; it does not solve collisions, forces or closed linkages.

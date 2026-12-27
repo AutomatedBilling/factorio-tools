@@ -5,7 +5,7 @@ from math import cos, exp, sin, tau
 import bpy
 from mathutils import Vector as V
 
-import materials
+from textures import materials
 from core.ironwork import (FRONT, RIGHT, UP, Iron, band_mesh, bar, box, cylinder, extrude,
                       mesh, pin, ring, rod)
 

@@ -1,6 +1,6 @@
 """Render Spritemill texture-dictionary examples inside Blender.
 
-    blender.exe --background --factory-startup --python texture_dictionary.py -- --out DIR
+    blender.exe --background --factory-startup --python textures/texture_dictionary.py -- --out DIR
 """
 
 from __future__ import annotations
@@ -1135,7 +1135,7 @@ ENTRIES = [
 
 
 def current_library_entries():
-    import materials
+    from textures import materials
 
     entries = []
     for key, builder in materials.BUILDERS.items():

@@ -48,7 +48,7 @@ If two of these collapse into the same silhouette, throw one out and invent anot
 
 ## Surfaces, later
 
-Do not apply textures in this pass. After a gray construction is accepted, use three big values: charcoal-black forge scale on the stand and housing, warmer mid-grey hammered iron on the head and anvil, and narrow bright silver where the guide, hinge, spring seats and striking face wear. Keep the spring satin iron. Bind grain and wear to each moving mesh. Do not paint the exported PNG. Review `materials.py` then, not before the gray models.
+Do not apply textures in this pass. After a gray construction is accepted, use three big values: charcoal-black forge scale on the stand and housing, warmer mid-grey hammered iron on the head and anvil, and narrow bright silver where the guide, hinge, spring seats and striking face wear. Keep the spring satin iron. Bind grain and wear to each moving mesh. Do not paint the exported PNG. Review `textures/materials.py` then, not before the gray models.
 
 ## The review shot
 

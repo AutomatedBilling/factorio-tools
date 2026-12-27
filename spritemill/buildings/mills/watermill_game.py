@@ -1,4 +1,4 @@
-"""Blender 4.4 -b --factory-startup -P watermill_game.py"""
+"""Blender 4.4 -b --factory-startup -P buildings/mills/watermill_game.py"""
 import sys
 from pathlib import Path
 

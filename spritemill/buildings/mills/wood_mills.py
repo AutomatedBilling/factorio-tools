@@ -1,4 +1,4 @@
-"""Blender 4.4: blender -b --factory-startup -P wood_mills.py"""
+"""Blender 4.4: blender -b --factory-startup -P buildings/mills/wood_mills.py"""
 import sys
 from pathlib import Path
 

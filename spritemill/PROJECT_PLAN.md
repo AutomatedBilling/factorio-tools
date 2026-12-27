@@ -96,7 +96,7 @@ Possible later work includes extracting Auger assemblies and demonstrating reuse
 
 Use `--draft` first. Compare at game zoom for silhouette, material separation, believable working parts, ground contact and a hard rightward shadow. The rig aligns the last visible row to a measured reference; it cannot decide whether a full-width base crosses the walk line. Verify that in Factorio.
 
-The steel models are blockouts. In `steel.py`, `add_mouth` places a dark block and fire in front of the body, and `add_stack` places a dark cylinder on the cap. Neither cuts a cavity. For a finished design, check the recess, chimney depth and whether the ducts actually connect before adding surface detail. Keep the fire separate for later animation.
+The steel models are blockouts. In `buildings/furnaces/steel.py`, `add_mouth` places a dark block and fire in front of the body, and `add_stack` places a dark cylinder on the cap. Neither cuts a cavity. For a finished design, check the recess, chimney depth and whether the ducts actually connect before adding surface detail. Keep the fire separate for later animation.
 
 **Known baseline difference:** the saved iron crate shadow is 121×42 with shift `(15.75, 9)`. Reprocessing the archived passes, even with the pre-cleanup script, yields 118×40 at `(15.50, 9)`. Preserve the saved bundle until the difference is reviewed. The other 13 renderable bundles matched their archived passes at handoff.
 

@@ -1,6 +1,6 @@
 """Blender Factorio rig. Run only inside Blender.
 
-    blender.exe --background --python rig.py -- --out DIR
+    blender.exe --background --python core/rig.py -- --out DIR
 """
 
 from __future__ import annotations
@@ -385,7 +385,7 @@ def entity_builders():
 
 
 def main():
-    from materials import build_swatches
+    from textures.materials import build_swatches
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)

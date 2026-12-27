@@ -1,10 +1,10 @@
-"""Refresh the stock test piece with blender -b --factory-startup -P sand_review.py."""
+"""Refresh the stock test piece with blender -b --factory-startup -P textures/studies/sand_review.py."""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.paths import DOCS
-import materials
+from textures import materials
 from textures import texture_dictionary as td
 
 out = DOCS / "studies" / "sand-cast"

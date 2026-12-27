@@ -1,4 +1,4 @@
-"""Blender -b -P helve_mill.py -- H1 H2 H3. Use -- still or -- work for the approved H1d."""
+"""Blender -b -P buildings/helve/helve_mill.py -- H1 H2 H3. Use -- still or -- work for the approved H1d."""
 import sys
 from pathlib import Path
 
@@ -210,7 +210,7 @@ def foundation(key):
 from core.ironwork import Iron
 from math import tau
 
-import materials
+from textures import materials
 def independent_nodes(mat):
     tree=mat.node_tree
     for group in tree.nodes:

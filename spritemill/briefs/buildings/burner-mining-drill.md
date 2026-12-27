@@ -38,7 +38,7 @@ The existing models are examples of what Spritemill has done, not a benchmark fo
 
 Use three big values: charcoal-black forge scale on the frame, warmer mid-grey hammered iron on the working masses, and narrow bright silver where metal rubs metal. Put wear on the cutting edge, gear flanks, bearing journals and chute floor. Leave sheltered recesses dark. Give the plates slight waviness and broad hammer flats, not a uniform noise coat. Soot collects above the coal door and inside the exhaust. No orange rust wash, painted trim, polished steel housing, cables, gauges or electric motor.
 
-Before blockouts, review `materials.py`. Reuse soot. Make swatches for blackened forged iron, hammered iron and polished contact wear where the library falls short. Test a vertical plate and a curved part at sprite size. The difference must survive downsampling without relying on a different tint. Use world-scale texture and modeled wear faces; do not paint the exported PNG.
+Before blockouts, review `textures/materials.py`. Reuse soot. Make swatches for blackened forged iron, hammered iron and polished contact wear where the library falls short. Test a vertical plate and a curved part at sprite size. The difference must survive downsampling without relying on a different tint. Use world-scale texture and modeled wear faces; do not paint the exported PNG.
 
 ## The review shot
 

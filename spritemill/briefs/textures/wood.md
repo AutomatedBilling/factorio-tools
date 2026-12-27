@@ -21,4 +21,4 @@ Develop three light, three dark and three red wood candidates on the existing co
 
 ## References and rebuild
 
-See [map provenance and wood references](../../textures/maps/ATTRIBUTION.md), [catalog rebuild](../../textures/README.md) and the study scripts `textures/generate_wood.py` and `mill_finishes.py`. The original maps provide color, roughness and OpenGL normals. Grain follows the timber and wraps around the rim.
+See [map provenance and wood references](../../textures/maps/ATTRIBUTION.md), [catalog rebuild](../../textures/README.md) and the study scripts `textures/generate_wood.py` and `buildings/mills/mill_finishes.py`. The original maps provide color, roughness and OpenGL normals. Grain follows the timber and wraps around the rim.

@@ -8,8 +8,8 @@ B1 supplied the helve hammer. H1d supplied the clipped casting, angled recessed 
 
 ### Reproduce the preview
 
-1. From Spritemill run `blender -b --factory-startup -P helve_mill.py -- work still`, then `py -3 helve_export.py`. This produces the original V2 review files in `.preview/one-tile/v2/`.
-2. With the sibling preview mod installed, run `py -3 helve_sizes.py` for the adjusted idle and working sheets. Use the tall sheets for the approved proportions. The earlier ZIP uses the original projection.
+1. From Spritemill run `blender -b --factory-startup -P buildings/helve/helve_mill.py -- work still`, then `py -3 buildings/helve/helve_export.py`. This produces the original V2 review files in `.preview/one-tile/v2/`.
+2. With the sibling preview mod installed, run `py -3 buildings/helve/helve_sizes.py` for the adjusted idle and working sheets. Use the tall sheets for the approved proportions. The earlier ZIP uses the original projection.
 3. Restart Factorio. Run `/spritemill-helve` for the working 2×2 or `/spritemill-helve compare` for the chest and both mills. The command supplies 100 iron plates. One gear takes 2.4 seconds. The fixed recipe and free power are preview settings.
 4. Preserve the accepted GIFs when experimenting. The game GIF uses the 48 frames of working-tall.png in row order at 192×272 on a neutral background, with a 50 ms delay per frame. The ground shadow remains separate.
 
@@ -17,7 +17,7 @@ The sprite milestone is complete. Ground shadow correction, production recipe fi
 
 ## In-game footprint comparison
 
-V2 looked too short and high beside an iron chest. Run helve_sizes.py for the preview atlas. Both sizes share the same frames with a 272/192 vertical projection adjustment. The base spans 63 of 64 pixels per tile and sits 28 pixels below tile center at its front. Use /spritemill-helve compare to compare 1x1 and 2x2 against an iron chest. Footprints and crafting tested in 2.1.28. The later 2×2 decision supersedes this comparison.
+V2 looked too short and high beside an iron chest. Run buildings/helve/helve_sizes.py for the preview atlas. Both sizes share the same frames with a 272/192 vertical projection adjustment. The base spans 63 of 64 pixels per tile and sits 28 pixels below tile center at its front. Use /spritemill-helve compare to compare 1x1 and 2x2 against an iron chest. Footprints and crafting tested in 2.1.28. The later 2×2 decision supersedes this comparison.
 
 ## V2 · Texture and motion review
 
@@ -25,35 +25,35 @@ Use the same Blender and export commands below. Active output is now `.preview/o
 
 ## 2026-12-26 · H1d grayscale approved
 
-User requested texturing and animation together. First textured still and motion review pending. Run Blender 4.4 with `-b --factory-startup --python-exit-code 1 -P helve_mill.py -- work still`, then `py -3 helve_export.py`. Outputs live in `.preview/one-tile/finished/`. Sand cast frame, weathered deck, burnished rollers and skid bars. 48 poses at 20 fps, one fixed ground shadow. The cam, rollers and buried spur share a clock with no modeled internal transmission. Check placement and playback in Factorio before release.
+User requested texturing and animation together. First textured still and motion review pending. Run Blender 4.4 with `-b --factory-startup --python-exit-code 1 -P buildings/helve/helve_mill.py -- work still`, then `py -3 buildings/helve/helve_export.py`. Outputs live in `.preview/one-tile/finished/`. Sand cast frame, weathered deck, burnished rollers and skid bars. 48 poses at 20 fps, one fixed ground shadow. The cam, rollers and buried spur share a clock with no modeled internal transmission. Check placement and playback in Factorio before release.
 
 ## 2026-12-26 · H1d longer slot
 
-H1d keeps the H1c wheel and extends the pocket to 0.280 tile (+29%) to fill the remaining space within the deck bevel. Axle height 0.0528 exposes 20% of the diameter above the deck. Render with `blender -b --factory-startup -P helve_mill.py -- H1d`.
+H1d keeps the H1c wheel and extends the pocket to 0.280 tile (+29%) to fill the remaining space within the deck bevel. Axle height 0.0528 exposes 20% of the diameter above the deck. Render with `blender -b --factory-startup -P buildings/helve/helve_mill.py -- H1d`.
 
 ## 2026-12-26 · H1c recessed gear review
 
-Skid bar purpose accepted. Keep their tops burnished for the material pass. H1c retains H1b alignment, with a 0.217 tile slot, 0.097 radius, 20 teeth and axle height 0.036. Only 0.022 tile clears the deck. The wheel extends below grade and is clipped at the foundation plane for rendering. Run `blender -b --factory-startup -P helve_mill.py -- H1c`.
+Skid bar purpose accepted. Keep their tops burnished for the material pass. H1c retains H1b alignment, with a 0.217 tile slot, 0.097 radius, 20 teeth and axle height 0.036. Only 0.022 tile clears the deck. The wheel extends below grade and is clipped at the foundation plane for rendering. Run `blender -b --factory-startup -P buildings/helve/helve_mill.py -- H1c`.
 
 ## 2026-12-26 · H1 clipped casting selected
 
-H1b turns the entire pocket 45 degrees parallel to the hammer and seats it between the front-left bolt and hammer bed. Render with `blender -b --factory-startup -P helve_mill.py -- H1b`. Keep H1 as the prior study. Proposed use for the four raised strips is replaceable skid bars for sliding heavy dies onto the deck during tooling changes. Give the tops a bright burnished iron finish with darker flanks at the material stage. Awaiting grayscale review.
+H1b turns the entire pocket 45 degrees parallel to the hammer and seats it between the front-left bolt and hammer bed. Render with `blender -b --factory-startup -P buildings/helve/helve_mill.py -- H1b`. Keep H1 as the prior study. Proposed use for the four raised strips is replaceable skid bars for sliding heavy dies onto the deck during tooling changes. Give the tops a bright burnished iron finish with darker flanks at the material stage. Awaiting grayscale review.
 
 ## 2026-12-26 · Helve hammer selected
 
 B1 selected. Keep the hammer, move its bed inboard, shorten and slope the chute toward the anvil, bolt the roller uprights and expose the top third of a recessed gear at front left. H1 uses a clipped layered casting, H2 rails and bolted covers, H3 an octagonal deck with round lugs. No animation yet. The recessed gear and cam still need a drive connection and a swept clearance check.
 
-Run `blender -b --factory-startup -P helve_mill.py -- H1 H2 H3` then `py -3 helve_review.py`. Compare `.preview/one-tile/foundations.png`.
+Run `blender -b --factory-startup -P buildings/helve/helve_mill.py -- H1 H2 H3` then `py -3 buildings/helve/helve_review.py`. Compare `.preview/one-tile/foundations.png`.
 
 ## 2026-12-26 · Low feed mill selected for revision
 
 B selected, A set aside, C weakest. Keep the square foot aligned to the grid and turn the mill 45 degrees toward its gear side. Show the front tool moving vertically in eventual animation. Compare the helve hammer (B1), spring piston (B2) and vertical Scotch yoke (B3) using the workshop parts. Each replaces the earlier feed shoe and crank. All three have a lower roll bevel takeoff. B1 still needs a connection from that shaft to the cam. B2 and B3 use belt drives. Check all swept clearances, drive timing, stock transfer and adjacent tile placement before production.
 
-Run `blender -b --factory-startup -P low_feed.py -- B1 B2 B3` and `py -3 low_feed_review.py`. Review `.preview/one-tile/low-feed.png`. Awaiting grayscale choice.
+Run `blender -b --factory-startup -P buildings/studies/low_feed.py -- B1 B2 B3` and `py -3 buildings/studies/low_feed_review.py`. Review `.preview/one-tile/low-feed.png`. Awaiting grayscale choice.
 
 ## 2026-12-26 · Initial comparison
 
-Brief approved for modeling. Run `blender -b --factory-startup -P one_tile.py -- A B C` then `py -3 one_tile_review.py` for the comparison in `.preview/one-tile/`. B uses the inline crank at 15.5% scale. Check neighboring placements before production. No finish or animation approved.
+Brief approved for modeling. Run `blender -b --factory-startup -P buildings/studies/one_tile.py -- A B C` then `py -3 buildings/studies/one_tile_review.py` for the comparison in `.preview/one-tile/`. B uses the inline crank at 15.5% scale. Check neighboring placements before production. No finish or animation approved.
 
 ## 2026-12-26 · Revised brief
 

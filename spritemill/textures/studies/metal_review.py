@@ -1,10 +1,10 @@
-"""Render with blender -b --factory-startup -P metal_review.py."""
+"""Render with blender -b --factory-startup -P textures/studies/metal_review.py."""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.paths import DOCS
-import materials
+from textures import materials
 from textures import texture_dictionary as td
 
 out = DOCS / "studies" / "cast-metal"

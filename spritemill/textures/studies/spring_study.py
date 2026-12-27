@@ -1,4 +1,4 @@
-"""Render seam oxidation trials. blender -b --factory-startup -P spring_study.py"""
+"""Render seam oxidation trials. blender -b --factory-startup -P textures/studies/spring_study.py"""
 import sys
 from pathlib import Path
 from math import radians

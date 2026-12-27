@@ -78,7 +78,7 @@ Wube did not publish exact camera numbers. Community work that matches vanilla w
 
 FFF-133 states the official projection: dimetric, 45°, with a square tile drawn as a 1 by √2 rectangle. Models often need a stretch or a cheated footprint so they sit on the square grid. The oil refinery is four models, not one rotatable model.
 
-Those are starting references, not Spritemill settings. The calibrated [rig](../../rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../../subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
+Those are starting references, not Spritemill settings. The calibrated [rig](../../core/rig.py) uses **31° elevation**, looking from the south, with **no vertical stretch**. It renders at 256 pixels per tile, then downsamples to 64. The [profiles](../../core/subjects.py) set lighting and placement per reference. Preserve the hard rightward shadow and compare in-game before changing the calibration.
 
 ## License
 
@@ -91,7 +91,7 @@ Source: [Factorio Terms of Service](https://www.factorio.com/terms-of-service), 
 
 ## Automatic aspect validation
 
-Use [sprites.resize_sprite](../../sprites.py) for every sprite resize before atlas packing, including custom exports. Use downsample for standard rig passes. Measure the rectangle actually sampled after any source crop. The relative error is abs((output height / input height) / (output width / input width) - 1). More than 1% fails export. Fix the scale and retry automatically. Fit within the target cell with a common scale, then pad transparent margins or crop unused space while retaining the same origin across the cycle. Apply the same transform to matched color and shadow layers.
+Use [sprites.resize_sprite](../../core/sprites.py) for every sprite resize before atlas packing, including custom exports. Use downsample for standard rig passes. Measure the rectangle actually sampled after any source crop. The relative error is abs((output height / input height) / (output width / input width) - 1). More than 1% fails export. Fix the scale and retry automatically. Fit within the target cell with a common scale, then pad transparent margins or crop unused space while retaining the same origin across the cycle. Apply the same transform to matched color and shadow layers.
 
 Two historical designs retain their exact reported projections for reproduction. W1 still and motion use 384 by 512 cells from square frames (+33.33% relative height). Helve tall idle and motion use 192 by 272 cells from square crops (+41.67%). Its original separate shadow remains unchanged. A legacy name only accepts its recorded input and output dimensions. Never reuse those exceptions for new designs.
 

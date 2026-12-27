@@ -41,7 +41,7 @@ If two of these collapse into the same silhouette, throw one out and invent a th
 
 ## Surfaces, later
 
-Do not apply textures in this pass. After a gray construction is accepted, use three big values: charcoal-black forge scale on the stand and housings, warmer mid-grey hammered iron on the balls and arms, and narrow bright silver where the shaft, collar and hinges rub. Bind grain and wear to each moving mesh. Do not paint the exported PNG. Review `materials.py` then, not before the gray models.
+Do not apply textures in this pass. After a gray construction is accepted, use three big values: charcoal-black forge scale on the stand and housings, warmer mid-grey hammered iron on the balls and arms, and narrow bright silver where the shaft, collar and hinges rub. Bind grain and wear to each moving mesh. Do not paint the exported PNG. Review `textures/materials.py` then, not before the gray models.
 
 ## The review shot
 

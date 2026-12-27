@@ -7,7 +7,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-import materials
+from textures import materials
 
 UP = Vector((0, 0, 1))
 FRONT = Vector((0, -1, 0))

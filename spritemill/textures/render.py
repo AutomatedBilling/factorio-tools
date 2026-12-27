@@ -4,7 +4,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import materials
+from textures import materials
 from textures import texture_dictionary as td
 from textures.machined_steel import steel
 from textures.weathered_steel import weathered

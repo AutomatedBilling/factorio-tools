@@ -41,7 +41,7 @@ The existing doodads are examples of what the workshop has done, not a limit on 
 - **Workshop parts.** Define each moving piece as a `Part` in local tile coordinates, with named sockets. +Z up, −Y toward the camera. Keep moving pieces separate even though this pass is stills only.
 - **One frozen moment.** Pose each study at a single readable phase, with teeth engaged, so the mesh is obvious.
 - **Readable at sprite size.** The first read should be the construction's silhouette. The two wheels, the mesh, and the two shafts must survive the 64 px/tile sprite. Fine engraving that vanishes at that size is not the design.
-- **Gray first.** The first models are untextured gray clay. No grain, wear, rust, paint, or other finish. Do not review `materials.py` before these stills.
+- **Gray first.** The first models are untextured gray clay. No grain, wear, rust, paint, or other finish. Do not review `textures/materials.py` before these stills.
 
 ## Three different ways to mesh
 

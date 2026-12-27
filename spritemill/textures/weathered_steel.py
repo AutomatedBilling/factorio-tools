@@ -1,10 +1,10 @@
-"""Weathering trials on the approved honed steel. Run with Blender -b -P weathered_steel.py."""
+"""Weathering trials on the approved honed steel. Run with Blender -b -P textures/weathered_steel.py."""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.paths import DOCS
-import materials as m
+from textures import materials as m
 
 
 def weathered(kind):

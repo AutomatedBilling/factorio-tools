@@ -5,7 +5,7 @@ from math import pi
 import bpy
 from mathutils import Matrix, Vector
 
-from materials import moving_surface
+from textures.materials import moving_surface
 from . import Part, Rotation, Socket, Translation
 from .springs import MountedSpring
 

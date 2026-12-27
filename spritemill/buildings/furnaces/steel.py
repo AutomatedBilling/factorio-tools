@@ -9,7 +9,7 @@ from __future__ import annotations
 import bpy
 
 from buildings.furnaces.furnaces import add_cut_stone, add_cylinder, add_torus, flat_material, stone_material
-from materials import bare_steel, fired_brick, pipe_metal, rust, soot as soot_material, steel_plate
+from textures.materials import bare_steel, fired_brick, pipe_metal, rust, soot as soot_material, steel_plate
 
 
 BRICK = (0.48, 0.25, 0.16)

@@ -38,7 +38,7 @@ Before assigning finishes, follow the [texture library README](../../textures/RE
 | Deforming spring | `honed_wire` | Assembled piston, sampled along the wire at rest |
 | Satin iron | `satin` | Isolated spring reference |
 
-Use [ironwork.py](../../ironwork.py) for the palette and [materials.py](../../textures/materials.py) for shader construction. For rigid moving parts see [moving finishes](../../doodads/README.md#moving-finishes). Keep the guide bore, sliding shaft and moving linkage clean. Use localized oxidation where moisture collects on fixed work.
+Use [core/ironwork.py](../../core/ironwork.py) for the palette and [textures/materials.py](../../textures/materials.py) for shader construction. For rigid moving parts see [moving finishes](../../doodads/README.md#moving-finishes). Keep the guide bore, sliding shaft and moving linkage clean. Use localized oxidation where moisture collects on fixed work.
 
 ## What the reviews established
 

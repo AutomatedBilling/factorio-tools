@@ -42,7 +42,7 @@ If two of these collapse into the same silhouette, throw one out and invent a th
 
 ## Surfaces, later
 
-Do not apply textures in this pass. After a gray construction is accepted, keep the iron in the workshop's three big values, and make a leather surface that reads as hide rather than cloth, rubber or wood. The folds must keep their shape when the grain is added; do not stretch a leather texture across a closing pleat. Bind grain to each moving mesh. Do not paint the exported PNG. Review `materials.py` then, and make a leather swatch if the library has none. Do that after the gray models, not before.
+Do not apply textures in this pass. After a gray construction is accepted, keep the iron in the workshop's three big values, and make a leather surface that reads as hide rather than cloth, rubber or wood. The folds must keep their shape when the grain is added; do not stretch a leather texture across a closing pleat. Bind grain to each moving mesh. Do not paint the exported PNG. Review `textures/materials.py` then, and make a leather swatch if the library has none. Do that after the gray models, not before.
 
 ## The review shot
 

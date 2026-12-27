@@ -1,4 +1,4 @@
-"""Blender -b -P one_tile.py -- A B C. Grayscale review only."""
+"""Blender -b -P buildings/studies/one_tile.py -- A B C. Grayscale review only."""
 import sys
 from pathlib import Path
 

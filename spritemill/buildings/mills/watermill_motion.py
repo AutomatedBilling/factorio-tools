@@ -1,4 +1,4 @@
-"""W1 motion study. Blender 4.4 -b --factory-startup -P watermill_motion.py"""
+"""W1 motion study. Blender 4.4 -b --factory-startup -P buildings/mills/watermill_motion.py"""
 import sys
 from pathlib import Path
 

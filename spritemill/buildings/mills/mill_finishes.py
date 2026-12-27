@@ -1,7 +1,7 @@
 """W1 experimental material studies. Called by wood_mills.py -- finishes."""
 from math import cos, sin, pi
 import bpy
-import materials as lib
+from textures import materials as lib
 from core import rig
 
 # Primary timber, paddle/deck timber, foundation timber.
