@@ -7,9 +7,10 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from core.paths import BLENDER, PREVIEW
 from .examples import EXAMPLES
 
-LOCK = Path(__file__).resolve().parents[1] / ".preview" / "blender.lock"
+LOCK = PREVIEW / "blender.lock"
 
 
 def _pid_running(pid):
@@ -175,8 +176,6 @@ def main():
         return
     if not args.name:
         parser.error("choose a mechanism or use --list")
-
-    from make import BLENDER, PREVIEW
 
     if not BLENDER.is_file():
         parser.error(f"Blender not found: {BLENDER}. Set BLENDER_EXE to the executable.")

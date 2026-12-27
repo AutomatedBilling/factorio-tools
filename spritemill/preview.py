@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from core.paths import GAME
 from sprites import read_shifts, shadow_to_black
 from subjects import CRAWLER_ROW, MINER_ROW, RENDER_PX_PER_TILE, STEEL_ROW, STONE_ROW, SUBJECTS
 
-GAME = Path(os.getenv("FACTORIO_ROOT", r"C:\Program Files (x86)\Steam\steamapps\common\Factorio"))
 ENTITIES = GAME / "data" / "base" / "graphics" / "entity"
 BACKGROUND = (46, 52, 38, 255)
 

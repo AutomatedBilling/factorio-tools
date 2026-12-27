@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import shutil
 import subprocess
 import sys
@@ -12,19 +11,12 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from core.paths import BLENDER, MOD_ROOT, OUTPUT, PREVIEW, PREVIEW_MOD, ROOT
 import auger_animation
 import preview
 from check import check_bundle
 from sprites import build_bundle, downsample
 from subjects import SUBJECTS
-
-ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "output"
-PREVIEW = ROOT / ".preview"
-BLENDER = Path(os.getenv("BLENDER_EXE", shutil.which("blender") or
-                         r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe"))
-MOD_ROOT = Path(os.getenv("SPRITEMILL_MOD", ROOT.parent.parent / "mods" / "spritemill-preview"))
-
 
 def run_blender(key: str, folder: Path):
     if not BLENDER.is_file():
@@ -65,7 +57,7 @@ def install(folder: Path, stem: str, mod: Path):
         for name in auger_animation.FILES:
             target = mod if name.endswith(".lua") else moving
             shutil.copy2(folder / name, target / name)
-        shutil.copy2(ROOT / "preview_mod" / "auger-preview.lua", mod / "auger-preview.lua")
+        shutil.copy2(PREVIEW_MOD / "auger-preview.lua", mod / "auger-preview.lua")
     print("copied into", mod)
 
 
