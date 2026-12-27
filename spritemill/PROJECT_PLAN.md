@@ -1,5 +1,7 @@
 # Spritemill design handoff
 
+2026-12-27 | Square and round bellows now retain their open ring profiles through the stroke. Approved in side view. Updated both loops, sprite sheets and the Mint. Hinged motion is unchanged.
+
 ## Start here · 2026-12-26
 
 Mint and square bellows exports omit fixed pixel grain after the V3 motion review. See the [rendering guide](docs/standards/RENDERING.md#sprite-rules).
@@ -10,9 +12,11 @@ Mint and square bellows exports omit fixed pixel grain after the V3 motion revie
 
 - Keep three distinct clay directions, the in-game comparison and the broadside R3 bellows. The capped Scotch yoke and timed emission could serve a stamping press.
 - The inherited chest camera hid the working surface. Screen grain obscured the moving folds after rendering. Both escaped the first review. New building views start at 50 degrees. Fixed grain is opt-in for legacy art.
-- Compare top depth with stock on the first clay sheet. Inspect the actual packed loop at two scales before approval. Use the approved stone builders on new hosts. The [pipe engine](doodads/IDEAS.md) is deferred.
+- Compare top depth with stock on the first clay sheet. Inspect the actual packed loop at two scales before approval. Use the approved stone builders on new hosts.
 
-[Horizontal bellows](briefs/doodads/horizontal-bellows.md) has three approved [pressure-responsive R3 loops](examples/doodads/bellows.gif). Use [Bellows](doodads/plain_bellows.py) for host integration. The powered hinge studies are retired. Keep the rejected industrial studies separate. [L2 v2, R1 and R3](briefs/textures/flex.md) are approved.
+The [pipe engine](briefs/doodads/pipe-engine.md) is approved and [archived as stills](examples/index.html#pipe-engine). [Use pipe_run](doodads/README.md#pipe-runs) with Rain Streaked Steel by default, Sand Cast Iron for darker runs or Metal B2 for bright late-game builds. The caller chooses the route, places supports and checks host clearance. No animation or further study is pending. For a future boiler, check the hatch sweep and the gap behind the return at 32 px/tile.
+
+[Horizontal bellows](briefs/doodads/horizontal-bellows.md) has three approved [R3 loops](examples/doodads/bellows.gif). Use [Bellows](doodads/plain_bellows.py) for host integration. The powered hinge studies are retired. Keep the rejected industrial studies separate. [L2 v2, R1 and R3](briefs/textures/flex.md) are approved.
 
 [Development workflows](AGENTS.md#choose-a-workflow) | [Stone finish decisions](briefs/textures/stone.md) | [Wood finish decisions](briefs/textures/wood.md) | [Shared review process](docs/standards/REVIEW_AND_HANDOFF.md)
 

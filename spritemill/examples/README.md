@@ -4,6 +4,18 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Doodads
 
+### [Pipe engine](../doodads/README.md#pipe-runs)
+
+Static assemblies. [Compare all three finishes at sprite scale](doodads/pipe-engine/comparison.png).
+
+| Finish | Return | Wraparound | Boiler | Elbows |
+| --- | --- | --- | --- | --- |
+| Rain Streaked Steel (default) | [PNG](doodads/pipe-engine/rain-streaked-steel/pipe-return.png) | [PNG](doodads/pipe-engine/rain-streaked-steel/pipe-wrap.png) | [PNG](doodads/pipe-engine/rain-streaked-steel/pipe-boiler.png) | [PNG](doodads/pipe-engine/rain-streaked-steel/pipe-elbows.png) |
+| Sand Cast Iron | [PNG](doodads/pipe-engine/sand-cast-iron/pipe-return.png) | [PNG](doodads/pipe-engine/sand-cast-iron/pipe-wrap.png) | [PNG](doodads/pipe-engine/sand-cast-iron/pipe-boiler.png) | [PNG](doodads/pipe-engine/sand-cast-iron/pipe-elbows.png) |
+| Metal B2 (late game) | [PNG](doodads/pipe-engine/metal-b2/pipe-return.png) | [PNG](doodads/pipe-engine/metal-b2/pipe-wrap.png) | [PNG](doodads/pipe-engine/metal-b2/pipe-boiler.png) | [PNG](doodads/pipe-engine/metal-b2/pipe-elbows.png) |
+
+### Animated mechanisms
+
 - [Pressure-responsive bellows](doodads/bellows.gif) - [Square](doodads/bellows-square.gif), [round](doodads/bellows-round.gif), [hinged](doodads/bellows-hinged.gif). [Workshop](../doodads/README.md#standalone-bellows)
 
 - [Spur gears 1:1](doodads/gear-flat-equal.gif) — 16 and 16 teeth · 32 frames · 1.6 s

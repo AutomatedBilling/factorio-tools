@@ -4,6 +4,25 @@ For a new mechanism, follow the [doodad workflow](../docs/workflows/DOODADS.md).
 
 A doodad is a small working 3D assembly. Place it in a machine, pose it with the machine's clock and render everything together. The PNGs and GIFs are inspection aids, not parts to paste onto a sprite.
 
+## Pipe runs
+
+Trace the centerline in local tiles. Mount `run.part` with the host. Its `start` and `end` sockets point out of the run at the mating faces.
+
+```python
+from doodads.pipes import pipe_run
+
+run = pipe_run(
+    "Return",
+    points=[(-.325, .25, 0), (-.325, -.53, 0), (.325, -.53, 0), (.325, .25, 0)],
+    radius=.065, bend_radius=.14, start="flange", end="flange",
+    unions=[{"segment": 1, "fraction": .5}],
+)
+```
+
+Give the builder sharp corners. It trims the straights for cast elbows or smooth `elbow="swept"` bends. Use 45° or 90° changes in direction. Union fractions refer to the trimmed straight, numbered from zero after collinear spans merge. Check host clearance and add supports yourself.
+
+Use Rain Streaked Steel by default. Choose `finish="sand-cast-iron"` for darker pipework and reserve `finish="metal-b2"` for bright late-game machinery. One finish covers the entire run. [Compare stills](../examples/doodads/pipe-engine/comparison.png) or run `py -3 -m doodads.pipe_finishes`. See the [brief](../briefs/doodads/pipe-engine.md) for relative steps.
+
 ## Try it
 
 From `spritemill/`, using the [normal setup](../README.md#first-run), run one command at a time:
@@ -153,7 +172,7 @@ part.root.location = (0, 0, 1)
 part.pose(phase)  # one cycle per turn
 ```
 
-The approved `pose(phase)` cycle bows the flexible walls outward on compression and inward on intake. This is a visual approximation. Use `part.compress(amount, pressure)` for direct control from 0 (open) to 1 (closed). Supply normalized pressure from -1 (inward) to +1 (outward). Omitting pressure gives neutral folds. The moving end is `part.mover`, an identity transform at full extension. Parent a future attachment to it at its open position. The fixed nozzle points along local -X. Use `part.outlet` for the tip position in root coordinates. The host supplies all linkages.
+Square and round bellows keep the open cross-section of every fold throughout `pose(phase)`. Only hinged bellows bow under pressure. Use `part.compress(amount, pressure)` for direct control from 0 (open) to 1 (closed). Supply normalized pressure from -1 (inward) to +1 (outward). Omitting pressure gives neutral folds. The moving end is `part.mover`, an identity transform at full extension. Parent a future attachment to it at its open position. The fixed nozzle points along local -X. Use `part.outlet` for the tip position in root coordinates. The host supplies all linkages.
 
 - `square` and `round` move the outer face from x = 0.845 to 0.185 tiles. Attach at the center (y = z = 0).
 - `hinged` closes from 35 to 10 degrees around local Y at (-0.65, 0, -0.315). The upper board swings down 25 degrees.

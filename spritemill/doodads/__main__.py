@@ -132,6 +132,9 @@ def finish(folder, count, destination, name):
         with Image.open(folder / f"{i}.png") as image:
             images.append(image.convert("RGBA"))
     bounds, _ = window(images, 8, pad=24)
+    # Keep the crop divisible by four for exact 256 -> 64 px/tile previews.
+    left, top, right, bottom = bounds
+    bounds = left, top, right + (left-right) % 4, bottom + (top-bottom) % 4
     destination.mkdir(parents=True, exist_ok=True)
     still = images[0].crop(bounds)
     still.save(destination / f"{name}.png")

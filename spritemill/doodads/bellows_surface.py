@@ -3,15 +3,15 @@ from math import sin, cos, tau, pi, radians
 from doodads import horizontal_bellows as hb
 
 
-def perimeter(r, bow):
-    # Each quadrant has a bowed panel and a small quarter-round at its end.
+def perimeter(r):
+    # Each quadrant has a flat panel and a small quarter-round at its end.
     row = []
     corner = .015
     for side in range(4):
         for i in range(30):
             if i < 24:
                 s = 2*i/24-1
-                y,z = (r-corner)*s, -r-bow*(1-s*s)
+                y,z = (r-corner)*s, -r
             else:
                 a = (i-24)*pi/12
                 y,z = r-corner+corner*sin(a), -r+corner-corner*cos(a)
@@ -21,13 +21,9 @@ def perimeter(r, bow):
     return row
 
 
-def linear(square, amount, pressure):
+def linear(square, amount):
     # Quadratic fillets around crests and valleys keep topology fixed at reversals.
-    controls = []
-    for j, ring in enumerate(hb.linear_rows(True,amount)):
-        x,r,_ = ring[2]
-        bow = .044*pressure*sin(pi*j/8) if 0<j<8 else 0
-        controls.append((x,r,bow))
+    controls = [ring[2][:2] for ring in hb.linear_rows(True, amount)]
     profile = [controls[0]]
     for j in range(1,8):
         for i in range(7):
@@ -36,11 +32,11 @@ def linear(square, amount, pressure):
             profile.append(tuple(u*a+(1-u-v)*b+v*c for a,b,c in
                                  zip(*controls[j-1:j+2])))
     profile.append(controls[-1])
-    for x,r,bow in profile:
+    for x,r in profile:
         if square:
-            yield [(x,y,z) for y,z in perimeter(r,bow)]
+            yield [(x,y,z) for y,z in perimeter(r)]
         else:
-            yield [(x,(r+bow)*cos(tau*i/96),(r+bow)*sin(tau*i/96)) for i in range(96)]
+            yield [(x,r*cos(tau*i/96),r*sin(tau*i/96)) for i in range(96)]
 
 
 def fan(amount, pressure):
@@ -69,4 +65,4 @@ def fan(amount, pressure):
 
 
 def surface(kind, amount, pressure):
-    return list(fan(amount,pressure) if kind=="hinged" else linear(kind=="square",amount,pressure))
+    return list(fan(amount,pressure) if kind=="hinged" else linear(kind=="square",amount))

@@ -1,5 +1,7 @@
 # Horizontal bellows
 
+2026-12-27 | Square and round bellows now retain their open ring profiles through the stroke. Approved in side view. Updated both loops, sprite sheets and the Mint. Hinged motion is unchanged.
+
 **2026-12-26 | Brief approved. Approved and archived all three standalone animations with R3 satin rubber. The hinged version keeps the updated joint and figured birch boards.** Start fresh. Preserve the rejected [industrial bellows studies](industrial-bellows.md) as history. This comparison isolates the folding chamber. Leave the crank, motor and host building out of view.
 
 ## 2026-12-26 | Square sheet correction

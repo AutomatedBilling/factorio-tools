@@ -20,6 +20,10 @@ Follow the [brief template](../standards/REVIEW_AND_HANDOFF.md#prepare-the-brief
 
 ## Workshop lessons
 
+### Lessons from the pipe engine
+
+For static assemblies such as pipe returns or raised guard rails, check the gap against the housing at 32 px/tile. A physical gap can disappear in projection. Inspect the backs of brackets from the side before shading. For finish comparisons, keep the host, camera and lighting fixed so the same bend or fastener shows the difference.
+
 ### Lessons from the slider crank
 
 Trace power from the axle to the tool. Inspect the supports, fasteners and joints from another angle when a link hides them. Check both ends of travel, intermediate clearances and loop closure. A visually convincing pose can hide an unsupported pin.

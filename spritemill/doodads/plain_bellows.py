@@ -78,7 +78,7 @@ class Bellows:
         self.compress(0)
 
     def compress(self, amount, pressure=0.0):
-        """0 open, 1 compressed. Signed pressure ranges from -1 inward to +1 outward."""
+        """0 open, 1 compressed. Only hinged folds respond to pressure, which ranges from -1 inward to +1 outward."""
         if not 0 <= amount <= 1:
             raise ValueError(amount)
         if not -1 <= pressure <= 1:
@@ -113,6 +113,9 @@ def render(kind, frames=40):
     rest = [tuple(v.co) for v in mesh.vertices]
     for i in range(frames+1):
         part.pose(i/frames)
+        if kind != "hinged":
+            for vertex, (_, y, z) in zip(mesh.vertices, rest):
+                assert (vertex.co.y, vertex.co.z) == (y, z), (kind, i, vertex.index)
         if i==frames:
             assert rest == [tuple(v.co) for v in mesh.vertices]
             assert rest == [tuple(a.vector) for a in mesh.attributes["fold_rest"].data]

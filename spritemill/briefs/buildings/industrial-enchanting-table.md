@@ -1,8 +1,12 @@
 # Industrial enchanting table
 
+## 2026-12-27 | Bellows correction
+
+The Mint uses the approved square bellows with fixed cross-sections. Rebuilt the gallery loop and preview mod color and shadow passes with the existing camera, drive timing and light pulse.
+
 ## 2026-12-26 | Approved and archived
 
-[The Mint](../../examples/index.html#mint) is approved in its corrected V3 form. [Original loop](../../examples/machines/mint.gif) at 530 by 456 pixels, 40 frames at 20 fps. Use 50 degrees, stone-limestone and stone-basalt v2 at 2.4 repeats per tile, R3 folds and no fixed screen grain. The preview command remains /spritemill-altar. This completes the art study. Gameplay recipes and progression remain outside scope.
+[The Mint](../../examples/index.html#mint) is approved in its corrected V3 form. [Current loop](../../examples/machines/mint.gif) at 530 by 456 pixels, 40 frames at 20 fps. Use 50 degrees, stone-limestone and stone-basalt v2 at 2.4 repeats per tile, R3 folds and no fixed screen grain. The preview command remains /spritemill-altar. This completes the art study. Gameplay recipes and progression remain outside scope.
 
 ## 2026-12-26 | Brief accepted, clay silhouettes for review
 

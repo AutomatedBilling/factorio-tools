@@ -99,8 +99,8 @@ def linear(square, compression, *, plain=False):
 
 def linear_rows(square, compression):
     start, span = -.57, 1.32 - .66*compression
-    # Hold each inclined face at constant slant length over the stroke.
-    rise = sqrt(.208**2 - (span/8)**2)
+    # Keep the open profile fixed. Only the axial pitch changes.
+    rise = sqrt(.208**2 - (1.32/8)**2)
     assert .41-rise > .20
     rows = []
     for j in range(9):

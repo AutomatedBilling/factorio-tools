@@ -128,3 +128,6 @@ _study_modules()
 
 from .helve import STUDIES as HELVE_STUDIES
 EXAMPLES.update(HELVE_STUDIES)
+
+from .pipe_studies import STUDIES as PIPE_STUDIES
+EXAMPLES.update(PIPE_STUDIES)
