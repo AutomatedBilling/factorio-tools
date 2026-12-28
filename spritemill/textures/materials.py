@@ -761,7 +761,85 @@ def stone(key, *, value=1.0):
     return _pbr_surface(key, key, scale=scale, value=value, use_metal_map=False)
 
 
+def locomotive_enamel(yellow=False):
+    """Two pigments under the same lacquer, with slight orange peel in the coat."""
+    mat, nodes, links, shader = _nodes("CoachYellow" if yellow else "BoilerRed")
+    pigment = (.95, .54, .025) if yellow else (.52, .026, .019)
+    shader.inputs["Base Color"].default_value = (*pigment, 1)
+    shader.inputs["Roughness"].default_value = .31
+    shader.inputs["Coat Weight"].default_value = .65
+    shader.inputs["Coat Roughness"].default_value = .18
+    grain = nodes.new("ShaderNodeTexNoise")
+    grain.inputs["Scale"].default_value = 85
+    grain.inputs["Detail"].default_value = 2
+    links.new(nodes.new("ShaderNodeTexCoord").outputs["Object"], grain.inputs["Vector"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .12
+    bump.inputs["Distance"].default_value = .001
+    links.new(grain.outputs["Fac"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], shader.inputs["Coat Normal"])
+    return mat
+
+
+def polished_gold():
+    mat, nodes, links, shader = _nodes("PolishedGold")
+    shader.inputs["Base Color"].default_value = (.96, .62, .19, 1)
+    shader.inputs["Metallic"].default_value = 1
+    shader.inputs["Roughness"].default_value = .19
+    # Warm reflected bands stand in for the missing environment in the sprite rig.
+    _sky_metal(nodes, links, shader, .65)
+    ramp = shader.inputs["Emission Color"].links[0].from_node.color_ramp
+    ramp.elements[0].color = (.12, .045, .008, 1)
+    ramp.elements.new(.42).color = (.55, .28, .05, 1)
+    ramp.elements.new(.5).color = (.09, .036, .005, 1)
+    ramp.elements.new(.68).color = (1, .78, .33, 1)
+    ramp.elements[-1].color = (.62, .36, .08, 1)
+    return mat
+
+
+def modeling_clay(key):
+    """Box project the kneaded surface at the same scale on every part."""
+    mat = bpy.data.materials.new(key)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bs = nodes.get("Principled BSDF")
+    bs.inputs["Roughness"].default_value = .61
+    coords = nodes.new("ShaderNodeTexCoord")
+    image = nodes.new("ShaderNodeTexImage")
+    image.image = bpy.data.images.load(str(MAPS / f"{key}.png"), check_existing=True)
+    image.projection = "BOX"
+    image.projection_blend = .35
+    scale = nodes.new("ShaderNodeVectorMath")
+    scale.operation = "SCALE"
+    scale.inputs["Scale"].default_value = 1 / 1.5
+    links.new(coords.outputs["Object"], scale.inputs[0])
+    links.new(scale.outputs[0], image.inputs["Vector"])
+    links.new(image.outputs["Color"], bs.inputs["Base Color"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .16 * .7
+    knead = nodes.new("ShaderNodeTexNoise")
+    knead.inputs["Scale"].default_value = 6
+    knead.inputs["Detail"].default_value = 1
+    links.new(scale.outputs[0], knead.inputs["Vector"])
+    broad = nodes.new("ShaderNodeBump")
+    broad.inputs["Distance"].default_value = .026
+    broad.inputs["Strength"].default_value = .7
+    links.new(knead.outputs["Fac"], broad.inputs["Height"])
+    links.new(broad.outputs["Normal"], bump.inputs["Normal"])
+    # The darker map has less linear luminance contrast after sRGB conversion.
+    bump.inputs["Distance"].default_value = .058 if key == "clay-ivory" else .15
+    links.new(image.outputs["Color"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], bs.inputs["Normal"])
+    return mat
+
+
 BUILDERS = {
+    "clay-ivory": lambda: modeling_clay("clay-ivory"),
+    "clay-cocoa": lambda: modeling_clay("clay-cocoa"),
+    "boiler-red": locomotive_enamel,
+    "coach-yellow": lambda: locomotive_enamel(yellow=True),
+    "polished-gold": polished_gold,
+} | {
     key: (lambda key=key: stone(key))
     for key in ("stone-ashlar", "stone-sandstone", "stone-limestone",
                 "stone-slate", "stone-granite", "stone-marble", "stone-basalt")

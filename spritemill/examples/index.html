@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spritemill | Example gallery</title>
+<title>SpriteMill | Example gallery</title>
 <style>
 *{box-sizing:border-box}body{background:#191d20;color:#f5f0e7;font:16px/1.5 system-ui;margin:0 auto;padding:32px 5vw 80px;max-width:1540px}
 nav,header,footer{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #495055;padding-bottom:18px}
@@ -8,10 +8,24 @@ h2{margin:32px 0 12px}section{display:grid;grid-template-columns:repeat(auto-fit
 article{background:#272d31;border-radius:10px;overflow:hidden;max-width:680px}img{display:block;width:100%;height:226px;object-fit:contain;background:#5c574a}
 div{padding:16px}p{color:#c2c7c9;font-size:14px;margin:5px 0 14px}footer{font-size:14px}a:focus-visible{outline:3px solid white}a:hover{color:white}
 @media(min-width:900px){#doodads+section{grid-template-columns:repeat(6,1fr)}#doodads+section article{grid-column:span 2}}
+#gromit-engine{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,1fr);align-items:center}
+#gromit-engine img{height:clamp(340px,38vw,550px);background:#111618}
+#gromit-engine div{padding:clamp(20px,3vw,48px)}
+#gromit-engine h3{font-size:clamp(26px,3vw,40px);letter-spacing:-1px}
+#gromit-engine p{font-size:16px;max-width:46ch}
+#gromit-engine nav{gap:6px;margin:22px 0 10px}
+#gromit-engine button{color:inherit;font:inherit;font-size:14px;background:transparent;border:1px solid #727b80;border-radius:6px;padding:7px 12px;cursor:pointer}
+#gromit-engine button:hover{border-color:#f6bd72}
+#gromit-engine button[aria-pressed=true]{background:#f6bd72;color:#191d20;border-color:#f6bd72}
+#gromit-engine footer{gap:14px;border-top:1px solid #495055;padding-top:16px;margin-top:22px}
+#gromit-engine [hidden]{display:none}
+@media(max-width:760px){#gromit-engine{grid-template-columns:1fr}#gromit-engine img{height:min(90vw,430px)}}
 </style>
-<header><div><small>SPRITEMILL</small><h1>Mechanisms &amp; machines</h1></div>
+<header><div><small>SPRITEMILL</small><h1>Mechanisms, machines &amp; vehicles</h1></div>
 <nav><a href="#doodads">Doodads</a><a href="#machines">Machines</a><a href="#vehicles">Vehicles</a></nav></header>
 <h2 id="doodads">Doodads</h2><section>
+<article><a href="doodads/railway-dogs/nap-color.png"><img src="doodads/railway-dogs/nap-color.png" alt="Dog curled against the half-empty crate with muzzle on paws"></a><div><h3>Railway dog &middot; Sleeping</h3><p>Static clay model</p><footer><a href="doodads/railway-dogs/nap-color.png">Open PNG</a><a href="doodads/railway-dogs/nap-small.png">High angle</a><a href="doodads/railway-dogs/railway-nap-color.blend">Blender</a></footer></div></article>
+<article><a href="doodads/railway-dogs/lookout-color.png"><img src="doodads/railway-dogs/lookout-color.png" alt="Seated dog reaching into the crate tilted nine degrees toward his right foot"></a><div><h3>Railway dog &middot; Ready for action</h3><p>Static clay model</p><footer><a href="doodads/railway-dogs/lookout-color.png">Open PNG</a><a href="doodads/railway-dogs/lookout-small.png">High angle</a><a href="doodads/railway-dogs/railway-lookout-color.blend">Blender</a></footer></div></article>
 <article id="pipe-engine"><a href="doodads/pipe-engine/rain-streaked-steel/pipe-wrap.png"><img src="doodads/pipe-engine/rain-streaked-steel/pipe-wrap.png" alt="Weathered steel pipe wrapping around a housing from a side flange to a top flange"></a>
 <div><h3>Pipe engine</h3><p>Rain Streaked Steel &middot; Static 3D assembly</p>
 <footer><a href="doodads/pipe-engine/rain-streaked-steel/pipe-wrap.png">Open PNG</a><a href="doodads/pipe-engine/comparison.png">Three finishes</a><a href="../doodads/README.md#pipe-runs">Workshop</a></footer></div></article>
@@ -40,6 +54,86 @@ div{padding:16px}p{color:#c2c7c9;font-size:14px;margin:5px 0 14px}footer{font-si
 <article><a href="machines/drum-furnace.png"><img src="machines/drum-furnace.png" alt="Drum furnace"></a><div><h3>Drum furnace</h3><p>Steel furnace · selected blockout</p><footer><a href="machines/drum-furnace.png">Open PNG</a><a href="../briefs/buildings/steel-furnace.md">Brief</a></footer></div></article>
 </section>
 <h2 id="vehicles">Vehicles</h2><section>
+<article id="gromit-engine">
+  <a href="vehicles/gromit-engine/turn.png"><img src="vehicles/gromit-engine/turn.png" alt="A dog holds a rail crate on the front deck of a red handcar rounding a curve"></a>
+  <div>
+    <small>FACTORIO · IN GAME</small>
+    <h3>Gromit Engine</h3>
+    <p>A handcar that lays its own track. A white clay paw darts out of the crate, sets the next rail and returns before the train reaches the joint.</p>
+    <nav aria-label="Gromit Engine views">
+      <a href="vehicles/gromit-engine/turn.png" aria-current="true">On a curve</a>
+      <a href="vehicles/gromit-engine/sleeping.png" data-alt="The dog sleeps beside the crate on the wooden deck">Off</a>
+      <a href="vehicles/gromit-engine/lay-41.png" data-alt="A white paw reaches the joint as a new rail appears">Lay</a>
+      <a href="vehicles/gromit-engine/ghost.png" data-alt="The paw builds a planned rail beside a blue signal ghost">Ghost</a>
+    </nav>
+    <p aria-live="polite">The dog and deck turn together through 256 headings.</p>
+    <span hidden><button type="button">Play</button> <button type="button" aria-pressed="true">¼ speed</button></span>
+    <footer><a href="vehicles/gromit-engine/turn.png">Open PNG</a><a href="vehicles/gromit-platform.png">Early platform</a><a href="../briefs/vehicles/gromit-engine.md">Brief</a><a href="../vehicles/README.md#mode-controlled-bodies-phase-2">Rebuild</a></footer>
+  </div>
+</article>
+<script>
+(() => {
+  const card = document.querySelector('#gromit-engine')
+  const image = card.querySelector('img')
+  const original = card.querySelector('footer a')
+  const views = [...card.querySelectorAll('nav a')]
+  const caption = card.querySelector('[aria-live]')
+  const controls = card.querySelector('span')
+  const [play, slow] = controls.children
+  const notes = [caption.textContent, 'Switch the engine off and the dog curls up beside the crate.',
+    'At full speed the paw places six straight rails per second. Replay one trip in ten game ticks.',
+    'The paw follows a blueprint. The rail becomes solid while the blue signal stays a ghost.']
+  const frames = []
+  let timer
+  let index = 4
+  function stop() {
+    clearInterval(timer)
+    timer = undefined
+    play.textContent = 'Play'
+  }
+  function start() {
+    stop()
+    play.textContent = 'Pause'
+    timer = setInterval(() => {
+      index = (index + 1) % frames.length
+      image.src = frames[index].src
+    }, 1000 / (slow.getAttribute('aria-pressed') === 'true' ? 15 : 60))
+  }
+  play.onclick = () => timer ? stop() : start()
+  slow.onclick = () => {
+    slow.setAttribute('aria-pressed', slow.getAttribute('aria-pressed') !== 'true')
+    if (timer) start()
+  }
+  const buttons = views.map((link, i) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = link.textContent
+    button.setAttribute('aria-pressed', i === 0)
+    const alt = link.dataset.alt || image.alt
+    button.onclick = () => {
+      stop()
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button))
+      image.src = image.parentElement.href = original.href = link.href
+      image.alt = alt
+      caption.textContent = notes[i]
+      controls.hidden = i !== 2
+      if (i !== 2) return
+      index = 4
+      if (!frames.length) {
+        for (let tick = 37; tick <= 46; tick++) {
+          const frame = new Image()
+          frame.src = 'vehicles/gromit-engine/lay-' + tick + '.png'
+          frames.push(frame)
+        }
+      }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start()
+    }
+    link.replaceWith(button)
+    return button
+  })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
+})()
+</script>
 <article><a href="vehicles/forest-crawler-v3.png"><img src="vehicles/forest-crawler-v3.png" alt="Forest Crawler"></a><div><h3>Forest Crawler</h3><p>Approved cab design · south-facing design study</p><footer><a href="vehicles/forest-crawler-v3.png">Open PNG</a><a href="../briefs/vehicles/forest-crawler.md">Brief</a></footer></div></article>
 </section>
 </html>

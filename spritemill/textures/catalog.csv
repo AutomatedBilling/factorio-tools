@@ -54,3 +54,8 @@ stone-slate,Split slate,Stone,1,Blue grey ledges with broken cleavage planes.,20
 stone-granite,Rose granite,Stone,1,Close black and pale crystals on a pink ground.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,
 stone-marble,Veined marble,Stone,1,Cool polished white with branching grey veins.,2026-12-26,,Experimental,,2026-12-26,Approved for experimental use only.,
 stone-basalt,Porous basalt,Stone,2,Dark volcanic stone with deep open pores.,2026-12-26,,Approved,2.4 repeats per tile in tile-space coordinates.,2026-12-26,Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.,
+boiler-red,Boiler Red,Enamel,1,Gloss red enamel for boiler shells and cab panels.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
+coach-yellow,Coach Yellow,Enamel,1,Warm yellow enamel for painted lining.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
+polished-gold,Polished Gold,Metal,1,Reflective warm gold for pipes and small fittings.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
+clay-ivory,Ivory Clay,Modeling clay,1,Soft warm white body clay with shallow thumb marks.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,
+clay-cocoa,Cocoa Clay,Modeling clay,1,Muted brown ear clay with soft folds and fine fingerprints.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,

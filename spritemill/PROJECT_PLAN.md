@@ -1,4 +1,8 @@
-# Spritemill design handoff
+﻿# Spritemill design handoff
+
+2026-12-28 | [Gromit Engine first pass accepted](briefs/vehicles/gromit-engine.md) · [Interactive gallery](examples/index.html#gromit-engine) · [Rebuild](vehicles/README.md#mode-controlled-bodies-phase-2). Both dog poses passed in-game review. Bake the passenger, crate and deck together. Keep the independent paw and its full-speed timing. Revisit bogie drift, deck height, cab and frame wear, and unmatched headlight cones during a future polish pass. Earlier platform-only and untested pose notes are historical.
+
+2026-12-27 | [Gromit Engine](briefs/vehicles/gromit-engine.md) · Both [static dogs](examples/README.md#railway-dogs) approved in color. Use the packed scenes for in-game review. Preserve [shoulder contact](briefs/doodads/sleeping-dog-and-railway-crate.md) and [seated tilt and hidden paw](briefs/doodads/seated-railway-dog.md). Compare ears under game lighting before any change. Deck fit, scale and visibility in turns remain untested for the dogs.
 
 2026-12-27 | Square and round bellows now retain their open ring profiles through the stroke. Approved in side view. Updated both loops, sprite sheets and the Mint. Hinged motion is unchanged.
 
@@ -59,6 +63,8 @@ The grayscale review caught the mismatched tooth widths and oversized fittings a
 [KHK Gear Knowledge](https://khkgears.net/new/gear_knowledge/) helped resolve the bevel angle question and supplied useful terminology and visual references. Consider a short manufacturer reference search while drafting future briefs. Worm gears and screw gears are leads to revisit if a machine calls for them.
 
 ## Current state
+
+**Platform approved 2026-12-27** — [Gromit Engine handcar](briefs/vehicles/gromit-engine.md) · [in-game view](examples/vehicles/gromit-platform.png) · [rebuild](vehicles/README.md#independent-bogie-playtest). User passed the final textured drive. Local baseline in `archives/gromit-platform-2026-12-27.zip` at the workspace root. Preserve the rigid deck, independent bogies and conditional links. Some wheel exposure end-on is accepted. Repeat the coupled curve test early when adding the sleeping and track-laying poses in a separate session.
 
 **Gear pairs accepted 2026-12-26.** [Six finished loops](examples/index.html#gear-flat-equal) cover parallel and right-angle shafts at 1:1, 2:1 and 10:1. Reuse the shared face width, six-spoke wheels, supported shafts and synchronized motion for a future machine drive. Check the [host frame budget](doodads/README.md#choosing-a-ratio-for-a-fixed-frame-budget) before selecting a ratio. The 10:1 reference uses 320 frames. Playback in a 32-frame host remains untested.
 
@@ -121,3 +127,7 @@ The steel models are blockouts. In `buildings/furnaces/steel.py`, `add_mouth` pl
 ## Later, not current work
 
 Other animation and vehicle turntables need an accepted static design first. This remains a local tool, not a public mod pack. External mesh generators and paid services require explicit user approval.
+
+2026-12-27 | [Locomotive finishes](briefs/textures/locomotive.md) are Experimental. Test boiler-red, coach-yellow and polished-gold on the Gromit Engine.
+
+2026-12-28 | [Modeling clay](briefs/textures/modeling-clay.md) has two Experimental finishes retained after review.

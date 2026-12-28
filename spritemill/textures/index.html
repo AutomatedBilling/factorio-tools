@@ -17,7 +17,7 @@ strong{float:right}[data-status=Approved] strong{color:#9de3ac}[data-status=Reje
 <p>Same assembly, camera and lighting. Open an image for full resolution. Use the ID below it for feedback.</p>
 <details><summary>Review criteria</summary><p><b>Approved</b> · Preferred for new work</p><p><b>Specialized</b> · Approved for the specified application</p><p><b>Experimental</b> · Material development only</p><p><b>Deprecated</b> · Historical compatibility only</p><p><b>Rejected</b> · Excluded from new work</p><p><b>Pending</b> · Awaiting review</p></details>
 <nav><input type="search" aria-label="Search finishes" placeholder="Search finishes">
-<select aria-label="Family"><option value="">All families</option><option>Casting</option><option>Iron</option><option>Leather</option><option>Machining</option><option>Other</option><option>Rubber</option><option>Steel</option><option>Stone</option><option>Wood</option></select>
+<select aria-label="Family"><option value="">All families</option><option>Casting</option><option>Enamel</option><option>Iron</option><option>Leather</option><option>Machining</option><option>Metal</option><option>Modeling clay</option><option>Other</option><option>Rubber</option><option>Steel</option><option>Stone</option><option>Wood</option></select>
 <select aria-label="Status"><option value="">All statuses</option><option>Approved</option><option>Specialized</option><option>Experimental</option><option>Deprecated</option><option>Rejected</option><option>Pending</option></select>
 <button>Reset</button><output aria-live="polite"></output></nav>
 <main><article id="sand-cast-iron" data-status="Approved" data-family="Casting">
@@ -294,7 +294,32 @@ strong{float:right}[data-status=Approved] strong{color:#9de3ac}[data-status=Reje
 <a href="renders/stone-basalt.png"><img src="renders/stone-basalt.png" alt="Porous basalt sample" width="840" height="560"></a>
 <section><small>Stone · v2 <strong>Approved</strong></small>
 <h2>Porous basalt</h2><a href="#stone-basalt"><code>stone-basalt</code></a>
-<p>Dark volcanic stone with deep open pores.</p><p><b>Use</b> 2.4 repeats per tile in tile-space coordinates.</p><p><b>Review</b> Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.</p><p><b>Developed</b> 2026-12-26</p><p><b>Reviewed</b> 2026-12-26</p></section></article></main>
+<p>Dark volcanic stone with deep open pores.</p><p><b>Use</b> 2.4 repeats per tile in tile-space coordinates.</p><p><b>Review</b> Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.</p><p><b>Developed</b> 2026-12-26</p><p><b>Reviewed</b> 2026-12-26</p></section></article>
+<article id="boiler-red" data-status="Experimental" data-family="Enamel">
+<a href="renders/boiler-red.png"><img src="renders/boiler-red.png" alt="Boiler Red sample" width="840" height="560"></a>
+<section><small>Enamel · v1 <strong>Experimental</strong></small>
+<h2>Boiler Red</h2><a href="#boiler-red"><code>boiler-red</code></a>
+<p>Gloss red enamel for boiler shells and cab panels.</p><p><b>Review</b> Retain for Gromit Engine material trials.</p><p><b>Developed</b> 2026-12-27</p><p><b>Reviewed</b> 2026-12-27</p></section></article>
+<article id="coach-yellow" data-status="Experimental" data-family="Enamel">
+<a href="renders/coach-yellow.png"><img src="renders/coach-yellow.png" alt="Coach Yellow sample" width="840" height="560"></a>
+<section><small>Enamel · v1 <strong>Experimental</strong></small>
+<h2>Coach Yellow</h2><a href="#coach-yellow"><code>coach-yellow</code></a>
+<p>Warm yellow enamel for painted lining.</p><p><b>Review</b> Retain for Gromit Engine material trials.</p><p><b>Developed</b> 2026-12-27</p><p><b>Reviewed</b> 2026-12-27</p></section></article>
+<article id="polished-gold" data-status="Experimental" data-family="Metal">
+<a href="renders/polished-gold.png"><img src="renders/polished-gold.png" alt="Polished Gold sample" width="840" height="560"></a>
+<section><small>Metal · v1 <strong>Experimental</strong></small>
+<h2>Polished Gold</h2><a href="#polished-gold"><code>polished-gold</code></a>
+<p>Reflective warm gold for pipes and small fittings.</p><p><b>Review</b> Retain for Gromit Engine material trials.</p><p><b>Developed</b> 2026-12-27</p><p><b>Reviewed</b> 2026-12-27</p></section></article>
+<article id="clay-ivory" data-status="Experimental" data-family="Modeling clay">
+<a href="renders/clay-ivory.png"><img src="renders/clay-ivory.png" alt="Ivory Clay sample" width="840" height="560"></a>
+<section><small>Modeling clay · v1 <strong>Experimental</strong></small>
+<h2>Ivory Clay</h2><a href="#clay-ivory"><code>clay-ivory</code></a>
+<p>Soft warm white body clay with shallow thumb marks.</p><p><b>Review</b> Keep the enlarged scale and softer relief for material trials.</p><p><b>Developed</b> 2026-12-28</p><p><b>Reviewed</b> 2026-12-28</p></section></article>
+<article id="clay-cocoa" data-status="Experimental" data-family="Modeling clay">
+<a href="renders/clay-cocoa.png"><img src="renders/clay-cocoa.png" alt="Cocoa Clay sample" width="840" height="560"></a>
+<section><small>Modeling clay · v1 <strong>Experimental</strong></small>
+<h2>Cocoa Clay</h2><a href="#clay-cocoa"><code>clay-cocoa</code></a>
+<p>Muted brown ear clay with soft folds and fine fingerprints.</p><p><b>Review</b> Keep the enlarged scale and softer relief for material trials.</p><p><b>Developed</b> 2026-12-28</p><p><b>Reviewed</b> 2026-12-28</p></section></article></main>
 <script>
 const [q,f,s]=document.querySelectorAll('input,select'), cards=[...document.querySelectorAll('article')];
 function filter(){

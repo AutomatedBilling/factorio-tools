@@ -4,6 +4,13 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Doodads
 
+### Railway dogs
+
+Approved static models for the [Gromit Engine](../briefs/vehicles/gromit-engine.md). Import the dog and track supplies parents with their children. Leave the plinth, lights and camera behind.
+
+- [Sleeping](../briefs/doodads/sleeping-dog-and-railway-crate.md) · [Original PNG](doodads/railway-dogs/nap-color.png) · [High angle](doodads/railway-dogs/nap-small.png) · [Packed Blender scene](doodads/railway-dogs/railway-nap-color.blend)
+- [Ready for action](../briefs/doodads/seated-railway-dog.md) · [Original PNG](doodads/railway-dogs/lookout-color.png) · [High angle](doodads/railway-dogs/lookout-small.png) · [Packed Blender scene](doodads/railway-dogs/railway-lookout-color.blend)
+
 ### [Pipe engine](../doodads/README.md#pipe-runs)
 
 Static assemblies. [Compare all three finishes at sprite scale](doodads/pipe-engine/comparison.png).
@@ -42,6 +49,8 @@ Static assemblies. [Compare all three finishes at sprite scale](doodads/pipe-eng
 - [Drum furnace](machines/drum-furnace.png) — Steel furnace · selected blockout. [Brief](../briefs/buildings/steel-furnace.md)
 
 ## Vehicles
+
+- **[Gromit Engine](index.html#gromit-engine)** — Select **Lay** for a ten-tick paw replay. Toggle **¼ speed** for the original pace. [On a curve](vehicles/gromit-engine/turn.png) · [Off](vehicles/gromit-engine/sleeping.png) · [Lay](vehicles/gromit-engine/lay-41.png) · [Ghost](vehicles/gromit-engine/ghost.png) · [Early platform](vehicles/gromit-platform.png) · [Brief](../briefs/vehicles/gromit-engine.md) · [Rebuild](../vehicles/README.md#mode-controlled-bodies-phase-2)
 
 - [Forest Crawler](vehicles/forest-crawler-v3.png) — Approved cab design · south-facing design study. [Brief](../briefs/vehicles/forest-crawler.md)
 

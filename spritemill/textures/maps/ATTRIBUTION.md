@@ -22,3 +22,7 @@ All 27 wood-*.jpg maps are original procedural SpriteMill assets. No external im
 ## Stone family
 
 Original SpriteMill procedural maps by textures/generate_stone.py. All stone- prefixed sets use sRGB diffuse, linear roughness and OpenGL normals. No third-party pixels. See the [stone brief](../../briefs/textures/stone.md) for the masonry reference.
+
+## Modeling clay
+
+clay-ivory.png and clay-cocoa.png are AI-generated sRGB swatches based on the supplied clay reference.

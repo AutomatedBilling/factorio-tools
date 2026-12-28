@@ -10,3 +10,9 @@ Forest Crawler's art notes are outside this repository. Consult them when availa
 - [picture-options.md](../../../../mods/forest-crawler/docs/picture-options.md)
 
 Start from the brief and the calibrated rig. Keep the existing Crawler body sheet intact.
+
+## Combining finished assets
+
+Treat an assembly as a new proportion check even when every part has passed separately. Inspect a static grayscale side, front and obstructed diagonal at gameplay size before rendering all headings. Compare with a vanilla vehicle on the same track.
+
+Parts that must stay fixed together should share a body transform. Reserve independent layers for real relative motion. Test a small set of headings on a moving straight, coupled turn and reversing curve before the full batch. Watch the contact points, then check the lights at night. The [Gromit handcar](../../briefs/vehicles/gromit-engine.md) showed why a still frame can miss drift.
