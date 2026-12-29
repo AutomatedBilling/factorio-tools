@@ -1336,6 +1336,14 @@ def render_hero_entry(out, key, builder, engine):
     mat = builder()
     for part in parts:
         apply_mat(part, mat)
+    if key == "polished-edge-wear":
+        from textures.materials import moving_surface, polished_edge_wear, sand_cast_iron
+        bare = moving_surface(sand_cast_iron())
+        for part in parts:
+            if part.name == "Boss":
+                apply_mat(part, polished_edge_wear(bare, axis="Z", low=None, high=(.125,48)))
+            elif part.name != "Plate":
+                apply_mat(part, bare)
     render_to(scene, out / f"{key}.png")
 
 

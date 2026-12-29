@@ -733,6 +733,104 @@ def sand_cast_iron(*, grain_scale=115.9000015258789):
     )
 
 
+def weathered_iron(*, exposed=False):
+    """A porous oxide skin over sand casting, with deeper deposits in recesses."""
+    mat = sand_cast_iron(grain_scale=76)
+    mat.name = "Field iron" if exposed else "Sheltered iron"
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = nodes["Principled BSDF"]
+    pos = _world_position(nodes)
+    ao = next(n for n in nodes if n.type == "AMBIENT_OCCLUSION").outputs["AO"]
+
+    def op(kind, a, b):
+        return _math(nodes, links, kind, a, b)
+
+    def grain(scale, detail):
+        noise = nodes.new("ShaderNodeTexNoise")
+        links.new(pos, noise.inputs["Vector"])
+        noise.inputs["Scale"].default_value = scale
+        noise.inputs["Detail"].default_value = detail
+        noise.inputs["Roughness"].default_value = .66
+        return noise.outputs["Fac"]
+
+    def ramp(source, stops):
+        node = nodes.new("ShaderNodeValToRGB")
+        r = node.color_ramp
+        r.elements.remove(r.elements[1])
+        for i,(at,rgb) in enumerate(stops):
+            e = r.elements.new(at) if i else r.elements[0]
+            e.position, e.color = at, (*rgb,1)
+        links.new(source,node.inputs[0])
+        return node.outputs[0]
+
+    fine = grain(44,2)
+    field = op("ADD",op("MULTIPLY",grain(3.3,5),.72),op("MULTIPLY",grain(16,3),.28))
+    field = op("ADD",field,op("MULTIPLY",op("SUBTRACT",1,ao),.115))
+    cut = .50 if exposed else .555
+    crust = ramp(field,[(cut-.035,(0,)*3),(cut+.022,(1,)*3)])
+    oxide = ramp(fine,[(.28,(.062,.017,.007)),(.49,(.205,.054,.015)),(.7,(.39,.145,.042))])
+    oxide = _multiply_ao(nodes,links,oxide,ao,.85)
+    mix = nodes.new("ShaderNodeMixRGB")
+    links.new(crust,mix.inputs[0])
+    links.new(shader.inputs["Base Color"].links[0].from_socket,mix.inputs[1])
+    links.new(oxide,mix.inputs[2])
+    links.new(mix.outputs[0],shader.inputs["Base Color"])
+    links.new(op("SUBTRACT",.68,op("MULTIPLY",crust,.62)),shader.inputs["Metallic"])
+    links.new(op("ADD",shader.inputs["Roughness"].links[0].from_socket,
+                 op("MULTIPLY",crust,.27)),shader.inputs["Roughness"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .48
+    bump.inputs["Distance"].default_value = .012
+    links.new(shader.inputs["Normal"].links[0].from_socket,bump.inputs["Normal"])
+    links.new(op("MULTIPLY",crust,fine),bump.inputs["Height"])
+    links.new(bump.outputs[0],shader.inputs["Normal"])
+    return mat
+
+
+def polished_edge_wear(base=None, *, axis="Y", low=(-.34, 42), high=None, scale=19, breakup=5,
+                       lip=None):
+    """Ends use (start, inverse width). Optional lip=(axis, start, slope) limits a corner."""
+    if base is None:
+        base = moving_surface(sand_cast_iron())
+    if axis not in ("X","Y","Z") or (low is None and high is None):
+        raise ValueError("Choose a local axis and at least one wear gradient")
+    metal = base.copy()
+    metal.name = "Polished edge wear"
+    nodes,links = metal.node_tree.nodes,metal.node_tree.links
+    coords = nodes.new("ShaderNodeTexCoord").outputs["Object"]
+    split = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(coords,split.inputs[0])
+    position = split.outputs[axis]
+    noise = nodes.new("ShaderNodeTexNoise")
+    links.new(coords,noise.inputs["Vector"])
+    noise.inputs["Scale"].default_value = scale
+    def op(kind,a,b):
+        return _math(nodes,links,kind,a,b)
+    gradients = []
+    if high is not None:
+        gradients.append(op("MULTIPLY",op("SUBTRACT",position,high[0]),high[1]))
+    if low is not None:
+        gradients.append(op("MULTIPLY",op("SUBTRACT",low[0],position),low[1]))
+    end = op("MAXIMUM",*gradients) if len(gradients)==2 else gradients[0]
+    if lip is not None:
+        direction, start, slope = lip
+        edge = op("MULTIPLY",op("SUBTRACT",split.outputs[direction],start),slope)
+        end = op("MINIMUM",end,edge)
+    mask = op("ADD",end,op("MULTIPLY",op("SUBTRACT",noise.outputs["Fac"],.5),breakup))
+    blend = nodes.new("ShaderNodeMixShader")
+    links.new(mask,blend.inputs[0])
+    surface = next(n for n in nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output).inputs["Surface"]
+    links.new(surface.links[0].from_socket,blend.inputs[1])
+    clean = nodes.new("ShaderNodeBsdfPrincipled")
+    clean.inputs["Base Color"].default_value = (.46,.43,.39,1)
+    clean.inputs["Metallic"].default_value = .78
+    clean.inputs["Roughness"].default_value = .36
+    _sky_metal(nodes,links,clean,.22)
+    links.new(clean.outputs[0],blend.inputs[2])
+    links.new(blend.outputs[0],surface)
+    return metal
+
+
 def wood_size(key):
     return .75 if key == "wood-oak" else 1.0
 
@@ -759,6 +857,29 @@ def stone(key, *, value=1.0):
     """Use the Mint's approved world scale on both construction stones."""
     scale = 2.4 if key in ("stone-limestone", "stone-basalt") else .8
     return _pbr_surface(key, key, scale=scale, value=value, use_metal_map=False)
+
+
+BRONZE = {
+    "bronze-fresh": {"scale": 0.62, "sky": 0.22},
+    "bronze-weathered": {"scale": 0.58 / 1.8, "sky": 0.08},
+    "bronze-patina": {"scale": 0.54, "sky": 0.0},
+}
+
+
+def bronze(key):
+    """Hammered bronze maps on every face. Fresh metal keeps a warm sky band."""
+    settings = BRONZE[key]
+    mat = _pbr_surface(key, key, scale=settings["scale"], sky=settings["sky"], use_metal_map=True)
+    if settings["sky"]:
+        shader = mat.node_tree.nodes["Principled BSDF"]
+        ramp = shader.inputs["Emission Color"].links[0].from_node.color_ramp
+        if key == "bronze-fresh":
+            ramp.elements[0].color = (0.14, 0.08, 0.03, 1)
+            ramp.elements[1].color = (0.82, 0.72, 0.50, 1)
+        else:
+            ramp.elements[0].color = (0.06, 0.04, 0.03, 1)
+            ramp.elements[1].color = (0.38, 0.30, 0.20, 1)
+    return mat
 
 
 def locomotive_enamel(yellow=False):
@@ -839,6 +960,9 @@ BUILDERS = {
     "boiler-red": locomotive_enamel,
     "coach-yellow": lambda: locomotive_enamel(yellow=True),
     "polished-gold": polished_gold,
+    "bronze-fresh": lambda: bronze("bronze-fresh"),
+    "bronze-weathered": lambda: bronze("bronze-weathered"),
+    "bronze-patina": lambda: bronze("bronze-patina"),
 } | {
     key: (lambda key=key: stone(key))
     for key in ("stone-ashlar", "stone-sandstone", "stone-limestone",
@@ -870,6 +994,9 @@ BUILDERS = {
     "satin-iron": satin_iron,
     "raised-copper": raised_copper,
     "sand-cast-iron": sand_cast_iron,
+    "polished-edge-wear": lambda: polished_edge_wear(lip=("Z",.06,45)),
+    "iron-sheltered": weathered_iron,
+    "iron-field": lambda: weathered_iron(exposed=True),
     "honed-steel": honed_steel,
     "rain-streaked-steel": rain_streaked_steel,
 }

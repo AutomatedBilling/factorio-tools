@@ -1,5 +1,21 @@
 ﻿# Spritemill design handoff
 
+2026-12-29 | [Bronze finishes](briefs/textures/bronze.md) · `bronze-fresh`, `bronze-weathered` and `bronze-patina` approved after the Bronze Helve miner loop. [Catalog](textures/index.html#bronze-fresh). Factorio placement of the bronze miner remains untested.
+
+2026-12-29 | [Bronze Helve miner](briefs/buildings/bronze-helve-miner.md) · Four-way finish study accepted. [Gallery](examples/index.html#bronze-helve-miner) · [Full render](examples/machines/bronze-helve-miner-four-way.gif) · [Game 1×](examples/machines/bronze-helve-miner-four-way-1x.gif). Iron V1 stays the playable baseline.
+
+### Bronze retrospective
+
+**User.** The three finishes turned out excellently. The reference photographs set the color and style, and the first candidates were already solid. The test-object renders looked strong after a few scale tweaks. The scale mismatch between that test object and the actual machines is the main shortcoming. The next sample object should carry a clearer built-in scale so game-size appearance shows up earlier. The test object does not need to be a Factorio machine every time.
+
+**Keep.** Reference photographs set the bronze color, hammer language and green oxidation quickly. The three-tier family mapped onto machine functions. A separate bronze copy kept iron V1 intact. Still review before animation caught the weathered scale and the missing contact polish.
+
+**Change.** Assembly approval did not predict miner scale. The first machine pass tightened the hammer maps, then the user asked for a 4x larger weathered pattern. Show 64 and 32 pixel views during finish review, and check host scale on the first machine still. A later test object with a clearer built-in tile scale would help. Do not replace the industrial plate with a Factorio machine for every finish.
+
+**Open.** Choose that better sample object. Factorio placement of the bronze miner remains untested. Thin staples still need a host-specific patina scale.
+
+**Self-review.** The still pass caught the fine weathered marks and the dull gear and cam contacts before the loop. Animating still 01 would have wasted the four-way render. The extra 2.4 host-scale pass was unnecessary once the user asked for larger marks.
+
 2026-12-29 | [Gem finishes](briefs/textures/gems.md) · Approved painted emerald, ruby, sapphire, citrine, topaz and amethyst. Catalog IDs `gem-emerald`, `gem-ruby`, `gem-sapphire`, `gem-citrine`, `gem-topaz` and `gem-amethyst`. Samples use the icosphere assembly. [Study](docs/studies/gems/index.html) · [Catalog](textures/index.html#gem-sapphire). Use them as inset flavor on a larger host. The [clay brooch](briefs/doodads/gem-brooch.md) shows five seated sapphires. In-game appearance remains untested.
 
 ### Gem retrospective
@@ -9,6 +25,16 @@
 **Change.** The first glass and plastic passes missed the Factorio painted look, and the clay brooch was a bland host. Settle a faceted sample object before cataloging. When values need a hand edit, open Blender with named controls and a short walkthrough.
 
 **Open.** Other inset hosts or base materials are still worth exploring. In-game appearance remains untested.
+
+2026-12-29 | [Helve miner V1](examples/index.html#helve-miner-v1) · Final four-way version approved in Factorio and archived with the north-only five-pixel adjustment. [Brief and rebuild](briefs/buildings/helve-miner.md) · [Sprites and placement Lua](output/helve-miner-v1/four-way/). Use this version as the baseline for future tiers.
+
+### Helve miner retrospective
+
+**Four-way revision.** [Rendered comparison](examples/machines/helve-miner-v1-four-way.gif) · [Directional sheets](output/helve-miner-v1/four-way/). In the preview mod, run `/spritemill-helve-miner` on ore, fuel it and rotate with R. Rotation through all four directions, delivery and blocked outputs passed the isolated Factorio test. Original V1 remains available for comparison.
+
+**Keep.** The user found the phased reviews effective. Clay comparisons settled the frame, in-game checks settled the placement, and the texture pass produced a reusable [polished edge wear mask](textures/index.html#polished-edge-wear). Preserve that gradient and noise combination for future contact surfaces.
+
+**Change.** The user identified texture quality as the biggest shortcoming, plus apparent rod clipping at the crown and several bare faces on the arm and runner. The first sweep checked moving parts against the frame but missed static leg overlap. The revision checks the two leg ends and uses a pinned cap, riveted reinforcement plates and a recessed runner. Check broad faces and fixed joints from all intended directions during clay review. Include rotation in placement checks before closing a directional machine.
 
 2026-12-28 | [Gromit Engine first pass accepted](briefs/vehicles/gromit-engine.md) · [Interactive gallery](examples/index.html#gromit-engine) · [Rebuild](vehicles/README.md#mode-controlled-bodies-phase-2). Both dog poses passed in-game review. Bake the passenger, crate and deck together. Keep the independent paw and its full-speed timing. Revisit bogie drift, deck height, cab and frame wear, and unmatched headlight cones during a future polish pass. Earlier platform-only and untested pose notes are historical.
 
@@ -56,7 +82,9 @@ The [pipe engine](briefs/doodads/pipe-engine.md) is approved and [archived as st
 
 **Playtest and open work.** In Factorio 2.1.28 both sizes crafted four gears during the 650-tick test. The preview defaults to 2×2. The comparison command aligns both mills with a vanilla chest. The user deferred ground shadows after reporting them missing. The internal drive is implied. Production recipe filtering, power, balance and mod integration are outside this sprite milestone.
 
-### Self-review trial · 1 of 3 subsequent buildings
+### Self-review trial · 2 of 3 subsequent buildings
+
+**2. Helve miner V1.** The sweep caught a 0.07-tile gap below the pick and the sheet review caught a clipped shadow before playtesting. No separate study was needed for these checks. The user identified placement, excessive rust and flat lighting in review. The checks were useful, though the number of revisions saved is unknown.
 
 **1. Mint.** The in-game timing check caught a four-second cycle and the corrected preview ran in two. The user caught the camera and grain issues. Repeating the clay renders cost time. A packed-loop comparison would have exposed the noise earlier. No extra variants were made solely for the checklist. Keep these checks inside the existing reviews. Exact savings are unknown.
 

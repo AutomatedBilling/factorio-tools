@@ -26,3 +26,7 @@ Original SpriteMill procedural maps by textures/generate_stone.py. All stone- pr
 ## Modeling clay
 
 clay-ivory.png and clay-cocoa.png are AI-generated sRGB swatches based on the supplied clay reference.
+
+## Bronze family
+
+Original SpriteMill procedural maps by textures/generate_bronze.py. All bronze- prefixed sets use sRGB diffuse, linear roughness, metallic and OpenGL normals. No third-party pixels. The request photographs are study references only. See the [bronze brief](../../briefs/textures/bronze.md).

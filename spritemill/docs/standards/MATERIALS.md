@@ -24,6 +24,14 @@ Before assigning finishes, follow the [texture library README](../../textures/RE
 - Check wear direction after changing coordinate systems. The bright edge finish on the yoke's rod left crosswise bands that read as marble. For sliding metal, try `burnished-iron`: a continuous highlight around the curve and fine wear along the stroke (local Z on `ironwork` cylinders).
 - Match the finish to the contact surface. The piston guide slides through a bush, but its spring flexes. Polishing the coil made it look like shiny aluminum. The isolated spring retains satin iron. The revised piston uses honed wire. Reserve the bright burnished finish for sliding shafts such as the inline ram. Keep the wear pattern attached through compression. When a finish is uncertain, compare it on the moving assembly with identical light, camera and timing.
 
+## Polished edge wear
+
+Use [Polished Edge Wear](../../textures/index.html#polished-edge-wear) on surfaces scoured by contact. The [library builder](../../textures/materials.py) blends the rough body into smooth exposed metal. The [sample](../../textures/renders/polished-edge-wear.png) shows a plate lip and a raised boss. On the Helve miner, two gradients follow the pick head’s local Z axis. The point has a longer polished taper and the blade has a narrow bright lip. Take the maximum of the gradients and add centered 3D noise before mixing the two shaders. The noise breaks up the boundary while the outer edge remains bright.
+
+Call `polished_edge_wear(cast, axis="Z", low=(-1.25, 7), high=(.87, 22))` for the original pick. Each pair gives the start in mesh coordinates and the inverse transition width. Set either end to `None` for a single contact. For an edge shared by two faces, use `lip=("Z", .06, 45)` to intersect the mask with a second gradient. A scraper blade or ploughshare is another suitable use.
+
+The miner uses Noise Texture scale 19, with (Fac − 0.5) × 5 added to the mask. The exposed Principled metal uses metallic 0.78 and roughness 0.36. Keep the gradients and noise in object space so the wear follows the tool. Adjust the gradient positions and widths to fit each new tool.
+
 ## Construction stone
 
 Use the shared stone-limestone and stone-basalt builders at 2.4 repeats per tile on every axis. Check the applied scale on a broad face and an edge at 64 and 32 pixels per tile. Match the [Mint](../../examples/index.html#mint) for grain size. Its limestone brightness multiplier of 0.49 is local to the glowing altar.
@@ -52,6 +60,7 @@ Use [core/ironwork.py](../../core/ironwork.py) for the palette and [textures/mat
 - [Weathered steel](../studies/weathered-steel/index.html). Keep W3 rain streaks. Avoid the regular waves of W1. W2 inspired the separate seam treatment.
 - [Spring oxidation](../studies/spring-oxidation/index.html). Medium gave the best balance. Heavy obscured the underlying iron. Preserve wire thickness as the coil compresses.
 - [Painted gems](../studies/gems/index.html). Use `gem-emerald`, `gem-ruby`, `gem-sapphire`, `gem-citrine`, `gem-topaz` and `gem-amethyst` as opaque inset stones. Judge them on the icosphere sample. The industrial plate hides facet contrast. Painted opaque facets read better at Factorio size than glass transmission. Keep one shared facet ramp and shift hue for related species.
+- [Bronze finishes](../../briefs/textures/bronze.md). Use `bronze-fresh`, `bronze-weathered` and `bronze-patina`. Fresh is for shafts, rollers, fasteners and contact faces. Weathered is for frames, castings and tool bodies. Patina is for ground hardware. Hammer and oxidation scale that reads on the standard assembly can still be wrong on a framed machine. Check the host at 64 and 32 pixels per tile before treating an assembly approval as a machine approval.
 
 ## Testing another surface
 

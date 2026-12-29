@@ -17,10 +17,25 @@ strong{float:right}[data-status=Approved] strong{color:#9de3ac}[data-status=Reje
 <p>Same assembly, camera and lighting. Open an image for full resolution. Use the ID below it for feedback.</p>
 <details><summary>Review criteria</summary><p><b>Approved</b> · Preferred for new work</p><p><b>Specialized</b> · Approved for the specified application</p><p><b>Experimental</b> · Material development only</p><p><b>Deprecated</b> · Historical compatibility only</p><p><b>Rejected</b> · Excluded from new work</p><p><b>Pending</b> · Awaiting review</p></details>
 <nav><input type="search" aria-label="Search finishes" placeholder="Search finishes">
-<select aria-label="Family"><option value="">All families</option><option>Casting</option><option>Enamel</option><option>Gem</option><option>Iron</option><option>Leather</option><option>Machining</option><option>Metal</option><option>Modeling clay</option><option>Other</option><option>Rubber</option><option>Steel</option><option>Stone</option><option>Wood</option></select>
+<select aria-label="Family"><option value="">All families</option><option>Bronze</option><option>Casting</option><option>Enamel</option><option>Gem</option><option>Iron</option><option>Leather</option><option>Machining</option><option>Metal</option><option>Modeling clay</option><option>Other</option><option>Rubber</option><option>Steel</option><option>Stone</option><option>Wood</option></select>
 <select aria-label="Status"><option value="">All statuses</option><option>Approved</option><option>Specialized</option><option>Experimental</option><option>Deprecated</option><option>Rejected</option><option>Pending</option></select>
 <button>Reset</button><output aria-live="polite"></output></nav>
-<main><article id="gem-emerald" data-status="Approved" data-family="Gem">
+<main><article id="bronze-fresh" data-status="Approved" data-family="Bronze">
+<a href="renders/bronze-fresh.png"><img src="renders/bronze-fresh.png" alt="Fresh Bronze sample" width="840" height="560"></a>
+<section><small>Bronze · v1 <strong>Approved</strong></small>
+<h2>Fresh Bronze</h2><a href="#bronze-fresh"><code>bronze-fresh</code></a>
+<p>Warm hammered bronze with shallow planishing facets and a polished body.</p><p><b>Review</b> Approved on the standard assembly and the Bronze Helve miner. Use for shafts rollers fasteners and contact faces. Check host scale on a framed machine.</p><p><b>Developed</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="bronze-weathered" data-status="Approved" data-family="Bronze">
+<a href="renders/bronze-weathered.png"><img src="renders/bronze-weathered.png" alt="Weathered Bronze sample" width="840" height="560"></a>
+<section><small>Bronze · v1 <strong>Approved</strong></small>
+<h2>Weathered Bronze</h2><a href="#bronze-weathered"><code>bronze-weathered</code></a>
+<p>Brown hammered bronze with lighter wear on the rims and sparse green flecks.</p><p><b>Review</b> Approved after the V2 revision and the Bronze Helve miner. The miner needed a 4x larger hammer scale than the first machine pass. Check host scale at game size.</p><p><b>Developed</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="bronze-patina" data-status="Approved" data-family="Bronze">
+<a href="renders/bronze-patina.png"><img src="renders/bronze-patina.png" alt="Patinated Bronze sample" width="840" height="560"></a>
+<section><small>Bronze · v1 <strong>Approved</strong></small>
+<h2>Patinated Bronze</h2><a href="#bronze-patina"><code>bronze-patina</code></a>
+<p>Aged orange-brown bronze with small green oxidation islands.</p><p><b>Review</b> Approved after the V2 revision and the Bronze Helve miner. Green covers about a tenth of the surface. Thin staples needed a tighter host scale so a green island could land.</p><p><b>Developed</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="gem-emerald" data-status="Approved" data-family="Gem">
 <a href="renders/gem-emerald.png"><img src="renders/gem-emerald.png" alt="Emerald sample" width="840" height="560"></a>
 <section><small>Gem · v1 <strong>Approved</strong></small>
 <h2>Emerald</h2><a href="#gem-emerald"><code>gem-emerald</code></a>
@@ -50,6 +65,21 @@ strong{float:right}[data-status=Approved] strong{color:#9de3ac}[data-status=Reje
 <section><small>Gem · v1 <strong>Approved</strong></small>
 <h2>Amethyst</h2><a href="#gem-amethyst"><code>gem-amethyst</code></a>
 <p>Painted opaque amethyst with one flat tone per facet and a hard glint.</p><p><b>Use</b> Inset flavor on a larger host.</p><p><b>Review</b> Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.</p><p><b>Developed</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="polished-edge-wear" data-status="Approved" data-family="Iron">
+<a href="renders/polished-edge-wear.png"><img src="renders/polished-edge-wear.png" alt="Polished Edge Wear sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Approved</strong></small>
+<h2>Polished Edge Wear</h2><a href="#polished-edge-wear"><code>polished-edge-wear</code></a>
+<p>Noisy contact gradients reveal smooth bright iron at the plate lip and raised boss.</p><p><b>Review</b> Helve miner V1 pick point and adze blade. Fit the local gradients to the contact surfaces.</p><p><b>Developed</b> 2026-12-29</p><p><b>First recorded</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="iron-sheltered" data-status="Rejected" data-family="Iron">
+<a href="renders/iron-sheltered.png"><img src="renders/iron-sheltered.png" alt="Sheltered Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Sheltered Iron</h2><a href="#iron-sheltered"><code>iron-sheltered</code></a>
+<p>Scattered dry oxidation concentrated around recessed iron fittings.</p><p><b>Review</b> Excessive corrosion on the Helve miner. Exclude from new work.</p><p><b>Developed</b> 2026-12-29</p><p><b>First recorded</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
+<article id="iron-field" data-status="Rejected" data-family="Iron">
+<a href="renders/iron-field.png"><img src="renders/iron-field.png" alt="Field Iron sample" width="840" height="560"></a>
+<section><small>Iron · v1 <strong>Rejected</strong></small>
+<h2>Field Iron</h2><a href="#iron-field"><code>iron-field</code></a>
+<p>Open-air iron with a raised red-brown oxide skin on rough castings.</p><p><b>Review</b> Excessive corrosion on the Helve miner. Exclude from new work.</p><p><b>Developed</b> 2026-12-29</p><p><b>First recorded</b> 2026-12-29</p><p><b>Reviewed</b> 2026-12-29</p></section></article>
 <article id="sand-cast-iron" data-status="Approved" data-family="Casting">
 <a href="renders/sand-cast-iron.png"><img src="renders/sand-cast-iron.png" alt="Sand Cast Iron sample" width="840" height="560"></a>
 <section><small>Casting · v1 <strong>Approved</strong></small>

@@ -128,7 +128,7 @@ def head(p, style):
         bolt(p,x,-.46,0,.121)
 
 
-def arm(style, follower, p, *, reinforced=False):
+def arm(style, follower, p, *, reinforced=False, tool=head):
     from core.ironwork import cylinder, extrude, box
     m = p.sand_cast
     extrude("Helve",(0,0,0),[(-.94,-.145),(-.27,-.15),(0,-.20),(.38,-.115),
@@ -145,7 +145,7 @@ def arm(style, follower, p, *, reinforced=False):
     x, y, z = follower
     cylinder("Follower boss",(x,0,z),.147,.39,m,F)
     cylinder("Stud",(x,(y+.13-.195)/2,z),.083,-y-.325,polish(p),F)
-    head(p,2 if reinforced else style)
+    tool(p,2 if reinforced else style)
 
 
 def seat(p):
