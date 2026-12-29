@@ -12,6 +12,8 @@ Choose a useful range of genuinely different constructions, grain patterns, roug
 
 Render each finish on the same standard comparison assembly using the same light, camera and mapping scale unless scale is the variable under test. Include the same reference finish across separate batches. Inspect the plate, recess, curved boss, pipe and vertical faces. Show names or IDs beside the renders. Let the user shortlist candidates and record rejections before investing in a demonstration scene.
 
+If the industrial plate hides the finish, choose a dedicated sample object before cataloging. Inset stones need a faceted object that shows many faces at once. Settle that object before publishing the catalog samples. When shader values need a human pass, save a Blender file with named controls and walk through those controls before asking for a hand edit.
+
 ## 3. Choose the simplest useful demonstration
 
 Reuse an accepted object when possible. Choose broad surfaces for repeat patterns, curved parts for seams and working contacts for wear. If it moves, run [feasibility](../standards/ANIMATION_FEASIBILITY.md) internally. Prefer a simple cycle when the job is to compare textures.

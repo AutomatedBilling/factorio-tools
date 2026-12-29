@@ -51,6 +51,7 @@ Use [core/ironwork.py](../../core/ironwork.py) for the palette and [textures/mat
 - [Machined steel](../studies/machined-steel/index.html). S3 honed steel gives worked faces subtle directional detail.
 - [Weathered steel](../studies/weathered-steel/index.html). Keep W3 rain streaks. Avoid the regular waves of W1. W2 inspired the separate seam treatment.
 - [Spring oxidation](../studies/spring-oxidation/index.html). Medium gave the best balance. Heavy obscured the underlying iron. Preserve wire thickness as the coil compresses.
+- [Painted gems](../studies/gems/index.html). Use `gem-emerald`, `gem-ruby`, `gem-sapphire`, `gem-citrine`, `gem-topaz` and `gem-amethyst` as opaque inset stones. Judge them on the icosphere sample. The industrial plate hides facet contrast. Painted opaque facets read better at Factorio size than glass transmission. Keep one shared facet ramp and shift hue for related species.
 
 ## Testing another surface
 

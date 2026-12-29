@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpriteMill · Painted gems</title>
+<style>
+*{box-sizing:border-box}body{background:#15191c;color:#f3efe8;font:16px/1.45 system-ui;margin:3vw auto;padding:0 3vw;max-width:1400px}
+h1,h2{margin:4px 0;line-height:1.15}h1{font-size:clamp(32px,4vw,56px);letter-spacing:-.04em}
+small,code,a{color:#efb36a}small{letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p{color:#bcc7cc}img{display:block;width:100%;height:auto;background:#202329;border-radius:10px}
+.sizes{display:flex;gap:16px;align-items:end;padding:12px 0 8px;flex-wrap:wrap}
+.sizes img{width:auto;image-rendering:pixelated;border-radius:4px}
+.hero{margin:18px 0 12px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin:12px 0 28px}
+.card h2{font-size:22px}
+.refs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin:12px 0 28px}
+.refs img{background:#fff}
+ul{color:#bcc7cc}
+</style>
+<header>
+<small>SpriteMill / Texture study</small>
+<h1>Painted gems</h1>
+<p>Approved inset finishes. Each facet holds one flat tone. The six colors share the sapphire Facet Colors positions, Map Range, rim, and shine. Other species keep those values and shift hue. The sample object is a large icosphere with a companion brilliant and hex crystal in front. In-game appearance remains untested.</p>
+</header>
+<div class="hero">
+<img src="gems.png" alt="Painted gem comparison sheet">
+</div>
+<div class="grid">
+<section class="card">
+<h2>Emerald</h2>
+<p><a href="../../../textures/index.html#gem-emerald"><code>gem-emerald</code></a></p>
+<img src="gem-emerald.png" alt="Painted emerald comparison assembly">
+<div class="sizes"><img src="gem-emerald-64.png" alt="Emerald at 64 pixels per tile"><img src="gem-emerald-32.png" alt="Emerald at 32 pixels per tile"></div>
+</section>
+<section class="card">
+<h2>Ruby</h2>
+<p><a href="../../../textures/index.html#gem-ruby"><code>gem-ruby</code></a></p>
+<img src="gem-ruby.png" alt="Painted ruby comparison assembly">
+<div class="sizes"><img src="gem-ruby-64.png" alt="Ruby at 64 pixels per tile"><img src="gem-ruby-32.png" alt="Ruby at 32 pixels per tile"></div>
+</section>
+<section class="card">
+<h2>Sapphire</h2>
+<p><a href="../../../textures/index.html#gem-sapphire"><code>gem-sapphire</code></a></p>
+<img src="gem-sapphire.png" alt="Painted sapphire comparison assembly">
+<div class="sizes"><img src="gem-sapphire-64.png" alt="Sapphire at 64 pixels per tile"><img src="gem-sapphire-32.png" alt="Sapphire at 32 pixels per tile"></div>
+</section>
+<section class="card">
+<h2>Citrine</h2>
+<p><a href="../../../textures/index.html#gem-citrine"><code>gem-citrine</code></a></p>
+<img src="gem-citrine.png" alt="Painted citrine comparison assembly">
+<div class="sizes"><img src="gem-citrine-64.png" alt="Citrine at 64 pixels per tile"><img src="gem-citrine-32.png" alt="Citrine at 32 pixels per tile"></div>
+</section>
+<section class="card">
+<h2>Topaz</h2>
+<p><a href="../../../textures/index.html#gem-topaz"><code>gem-topaz</code></a></p>
+<img src="gem-topaz.png" alt="Painted topaz comparison assembly">
+<div class="sizes"><img src="gem-topaz-64.png" alt="Topaz at 64 pixels per tile"><img src="gem-topaz-32.png" alt="Topaz at 32 pixels per tile"></div>
+</section>
+<section class="card">
+<h2>Amethyst</h2>
+<p><a href="../../../textures/index.html#gem-amethyst"><code>gem-amethyst</code></a></p>
+<img src="gem-amethyst.png" alt="Painted amethyst comparison assembly">
+<div class="sizes"><img src="gem-amethyst-64.png" alt="Amethyst at 64 pixels per tile"><img src="gem-amethyst-32.png" alt="Amethyst at 32 pixels per tile"></div>
+</section>
+</div>
+<h2>Clay brooch</h2>
+<p>Five seated sapphires. The plaque stays clay so the stones remain the only saturated color.</p>
+<p><img src="brooch-sapphire.png" alt="Clay brooch with five painted sapphires"></p>
+<div class="sizes"><img src="brooch-sapphire-64.png" alt="Sapphire brooch at 64 pixels per tile"><img src="brooch-sapphire-32.png" alt="Sapphire brooch at 32 pixels per tile"></div>
+<h2>Parts</h2>
+<ul>
+<li><strong>Facet sphere</strong> — large icosphere in the middle, covered in triangular facets.</li>
+<li><strong>Companion brilliant</strong> — small round stone at the front left, slightly covering the sphere.</li>
+<li><strong>Hex crystal</strong> — standing hexagonal crystal at the front right, slightly covering the sphere.</li>
+<li><strong>Plaque</strong> — oval clay body.</li>
+<li><strong>Rim</strong> — raised outer lip.</li>
+<li><strong>Center bezel</strong> — large ring holding the round brilliant.</li>
+<li><strong>Side seats</strong> — four smaller bezels.</li>
+<li><strong>Center brilliant</strong> — large round sapphire.</li>
+<li><strong>Front-left brilliant</strong> — small round sapphire.</li>
+<li><strong>Front-right crystal</strong> — standing hexagonal sapphire.</li>
+<li><strong>Back-left step cut</strong> — rectangular sapphire.</li>
+<li><strong>Back-right rough</strong> — broken crystal chunk.</li>
+</ul>
+<h2>References</h2>
+<p>Study images only. The pixel sapphire set the palette and facet contrast.</p>
+<div class="refs">
+<img src="../../../briefs/textures/references/sapphire-pixel.png" alt="Pixel sapphire reference">
+<img src="../../../briefs/textures/references/sapphire-rough.jpg" alt="Rough sapphire reference">
+<img src="../../../briefs/textures/references/inset-gems-gauntlet.jpg" alt="Inset gem reference">
+</div>
+</html>

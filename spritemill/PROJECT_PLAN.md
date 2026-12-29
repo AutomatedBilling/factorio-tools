@@ -1,5 +1,15 @@
 ﻿# Spritemill design handoff
 
+2026-12-29 | [Gem finishes](briefs/textures/gems.md) · Approved painted emerald, ruby, sapphire, citrine, topaz and amethyst. Catalog IDs `gem-emerald`, `gem-ruby`, `gem-sapphire`, `gem-citrine`, `gem-topaz` and `gem-amethyst`. Samples use the icosphere assembly. [Study](docs/studies/gems/index.html) · [Catalog](textures/index.html#gem-sapphire). Use them as inset flavor on a larger host. The [clay brooch](briefs/doodads/gem-brooch.md) shows five seated sapphires. In-game appearance remains untested.
+
+### Gem retrospective
+
+**Keep.** Six related finishes in one session is a useful batch. Sapphire-first tuning, then the same facet ramp with a hue shift, kept the set consistent. Painted opaque facets beat glass for inset flavor. The icosphere sample shows many faces at once.
+
+**Change.** The first glass and plastic passes missed the Factorio painted look, and the clay brooch was a bland host. Settle a faceted sample object before cataloging. When values need a hand edit, open Blender with named controls and a short walkthrough.
+
+**Open.** Other inset hosts or base materials are still worth exploring. In-game appearance remains untested.
+
 2026-12-28 | [Gromit Engine first pass accepted](briefs/vehicles/gromit-engine.md) · [Interactive gallery](examples/index.html#gromit-engine) · [Rebuild](vehicles/README.md#mode-controlled-bodies-phase-2). Both dog poses passed in-game review. Bake the passenger, crate and deck together. Keep the independent paw and its full-speed timing. Revisit bogie drift, deck height, cab and frame wear, and unmatched headlight cones during a future polish pass. Earlier platform-only and untested pose notes are historical.
 
 2026-12-27 | [Gromit Engine](briefs/vehicles/gromit-engine.md) · Both [static dogs](examples/README.md#railway-dogs) approved in color. Use the packed scenes for in-game review. Preserve [shoulder contact](briefs/doodads/sleeping-dog-and-railway-crate.md) and [seated tilt and hidden paw](briefs/doodads/seated-railway-dog.md). Compare ears under game lighting before any change. Deck fit, scale and visibility in turns remain untested for the dogs.

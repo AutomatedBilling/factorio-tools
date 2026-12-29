@@ -26,7 +26,7 @@ From the SpriteMill root run `py -3 textures/catalog.py` after edits. Run `py -3
 
 The first catalog snapshot is revision 1. Increment revision for a visual change, clear status and review fields for fresh review, then rerender. To retain both looks in active builds, keep the previous builder intact and give the successor a new ID and builder. Record the replacement on the earlier row. Inspect history with `git log -p -- textures/catalog.csv`.
 
-Add reusable shaders in [materials.py](materials.py) and BUILDERS, or add study variants in [render.py](render.py). Keep map credits in [maps](maps/ATTRIBUTION.md). Import shaders from the textures package. Run review scripts in textures/studies from the SpriteMill root. The [dictionary](../docs/texture-dictionary/index.html) retains its own teaching examples and reference maps. Flat model colors, shader controls and overlays are outside the standalone finish list.
+Add reusable shaders in [materials.py](materials.py) and BUILDERS, or add study variants in [render.py](render.py). Keep map credits in [maps](maps/ATTRIBUTION.md). Import shaders from the textures package. Run review scripts in textures/studies from the SpriteMill root. Gem samples use the icosphere assembly in [gem_review.py](studies/gem_review.py), not the industrial plate. The [dictionary](../docs/texture-dictionary/index.html) retains its own teaching examples and reference maps. Flat model colors, shader controls and overlays are outside the standalone finish list.
 
 Render with Blender 4.4 from the SpriteMill root. Omit the final double dash and ID to refresh all samples.
 

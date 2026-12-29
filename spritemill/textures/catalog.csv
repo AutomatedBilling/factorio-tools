@@ -1,4 +1,10 @@
 id,name,family,revision,description,developed,first_recorded,status,scope,reviewed,notes,replacement
+gem-emerald,Emerald,Gem,1,Painted opaque emerald with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
+gem-ruby,Ruby,Gem,1,Painted opaque ruby with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
+gem-sapphire,Sapphire,Gem,1,Painted opaque sapphire with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample and clay brooch. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
+gem-citrine,Citrine,Gem,1,Painted opaque citrine with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
+gem-topaz,Topaz,Gem,1,Painted opaque orange topaz with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
+gem-amethyst,Amethyst,Gem,1,Painted opaque amethyst with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
 sand-cast-iron,Sand Cast Iron,Casting,1,Warm grey casting with fine mould grain for housings and bosses.,,2026-12-25,Approved,,2026-12-26,,
 cast-sand,Cast Sand,Casting,1,Original high-contrast sand casting (A0).,,2026-12-25,Rejected,,2026-12-26,,
 sand-a1,Sand A1,Casting,1,Sand study with 65% grain contrast.,,2026-12-25,Rejected,,2026-12-26,,
