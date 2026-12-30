@@ -1,5 +1,41 @@
 ﻿# Spritemill design handoff
 
+## 2026-12-30 | Texture library milestone closed
+
+**Next project, deferred.** Mixed-material machine study. Choose an existing approved machine and plan a palette by part. Compare restrained, working and heavily weathered treatments as possible directions. Check visual hierarchy, adjacent finishes, cumulative wear and moving-part readability beside vanilla equipment at 1× and 3×. No host or palette has been chosen. A complete mixed-material machine remains untested.
+
+**Keep.** Nine new approvals. The visual dictionary, whole Test Box, bent stakes and paired game captures made feedback faster and more precise. The user reported faster development. There is no measured historical baseline. Combining rebar and Ground Steel revealed a reusable effect. A second use for Ground Oxidation would be stationary steel supports on a pump.
+
+**Change.** Initial tread and dimples needed feature size reductions of 70% and 50% respectively. Rust repeatedly started too orange and bright. Start finer and more muted, then judge aggregate shading at 1×. Continue new finishes and revisit legacy recipes as actual needs arise. See the [updated workflow](docs/workflows/TEXTURES.md).
+
+**Evidence.** [Archived pairing](examples/index.html#ground-oxidation). Static finish study reviewed in Blender and Factorio at 1× and 3×. Use the thicker gauge where thin stakes disappear against grass. Check visibility on the next machine. No gameplay or placement approval implied.
+
+### Related decisions
+
+2026-12-30 | [Heavily Rusted Rebar](briefs/textures/rusted-rebar.md) · V2 approved for fine details. [Ground Oxidation](textures/index.html#ground-oxidation) approved as a separate effect and preferred on feet, braces and lower housings around rebar stakes.
+
+2026-12-30 | Apply effects and materials to the whole Material Test Box. Keep one approval and record broad versus fine placement guidance in catalog notes. Check actual machine parts independently. Historical comparisons retain their original assignments.
+
+2026-12-30 | [Surface relief](briefs/textures/surface-relief.md) · Fine tread and dimples approved and published. Uncolored pitting declined. [Muted Pitted Rust](textures/index.html#heavy-muted-rust) approved as shown on the far right of the V4 comparison. Keep the look of worn but functioning machinery.
+
+2026-12-30 | Material Test Box (Test Box for short) is the approved name for B2. See the [surface relief decisions](briefs/textures/surface-relief.md).
+
+2026-12-30 | [Rain-Streaked Mottled Galvanized Steel](textures/index.html#rain-mottled-galvanized) approved for stationary surfaces. [Original and combined](examples/doodads/reference-gearbox/rain-mottled-galvanized.png). Keep the two source entries available separately.
+
+2026-12-30 | [Finish library](textures/index.html) now doubles as the visual dictionary. Approved effects precede materials. Use descriptive adjective-noun names and keep stable IDs. Search recognizes earlier names. The grouping supports specifying combinations in a brief. It does not automatically layer shaders.
+
+2026-12-30 | [Galvanized steel](briefs/textures/galvanized-steel.md) · Shiny, Spangled and Mottled Galvanized approved after one revision. [Gallery](examples/index.html#galvanized-steel) · [Library](textures/index.html#shiny-galvanized). B2 review rounds took 117 and 91 seconds through visual verification. No old-object baseline or measured user feedback duration.
+
+2026-12-29 | [Reference gearbox](briefs/textures/reference-gearbox.md) · [Rain Streaked Steel](textures/index.html#rain-streaked-steel) and [Polished Edge Wear](textures/index.html#polished-edge-wear) revision 2 approved and [archived](examples/index.html#reference-gearbox). Use world-space runoff on stationary steel only. B2 adopted as the default except for gems, which use the icosphere assembly. [New texture reviews](textures/README.md#new-texture-reviews) include detailed renders and actual Factorio comparisons beside the vanilla burner mining drill at 1× and 3×. The approved library refresh uses Blender only.
+
+### B2 retrospective
+
+**Keep.** The user finds B2 much faster to judge than the old sample and expects a substantial productivity gain. The angled walls exposed sideways runoff. Closely spaced gear teeth exposed repeated outlines. Keep paired revisions and game-scale checks.
+
+**Tradeoff.** The new sample makes older flaws tempting to fix immediately. The user anticipates a small overhaul but wants to balance repairs against new finishes. Distinguish a recipe defect from poor placement on the sample before changing a shared finish.
+
+**Open.** The user's main speed concern is time from an idea to a credible first texture. Proposed for discussion only: time a new study, batch a few variants around a close existing finish, and prioritize older defects that affect upcoming work. No overhaul or tooling change selected.
+
 2026-12-29 | [Bronze finishes](briefs/textures/bronze.md) · `bronze-fresh`, `bronze-weathered` and `bronze-patina` approved after the Bronze Helve miner loop. [Catalog](textures/index.html#bronze-fresh). Factorio placement of the bronze miner remains untested.
 
 2026-12-29 | [Bronze Helve miner](briefs/buildings/bronze-helve-miner.md) · Four-way finish study accepted. [Gallery](examples/index.html#bronze-helve-miner) · [Full render](examples/machines/bronze-helve-miner-four-way.gif) · [Game 1×](examples/machines/bronze-helve-miner-four-way-1x.gif). Iron V1 stays the playable baseline.
@@ -29,6 +65,24 @@
 2026-12-29 | [Helve miner V1](examples/index.html#helve-miner-v1) · Final four-way version approved in Factorio and archived with the north-only five-pixel adjustment. [Brief and rebuild](briefs/buildings/helve-miner.md) · [Sprites and placement Lua](output/helve-miner-v1/four-way/). Use this version as the baseline for future tiers.
 
 ### Helve miner retrospective
+
+**What went well.** The phased reviews let us keep the approved geometry and motion while changing the look. The user preferred the darker self-shadows in D. The gaps beneath the arm and behind the spokes became easier to read, while the pick retained its [polished edge wear](docs/standards/MATERIALS.md#polished-edge-wear). The yellow selection box gave us a consistent placement reference across views.
+
+**What went poorly.** I initially matched the miner’s lowest visible pixel to the burner drill. That moved the whole assembly too far forward. I also treated south as sufficient through the first archive even though rotation moves the ore outlet. We revisited placement, joints and exposed faces late. The early rust pass was too saturated, and the later grey pass lacked contrast. Changing the finish alone did not solve both problems.
+
+**What to improve.** Decide facings from game behavior in the brief. Check the base inside the yellow box during clay review and test each outlet before archiving. Compare lighting on the same pose and materials before adding more surface detail. V1 changed the bindings and lighting together, so we can credit the combined result but cannot isolate each change’s contribution. The [building workflow](docs/workflows/BUILDINGS.md) and [rendering guide](docs/standards/RENDERING.md#lighting-and-self-shadow) now cover these checks.
+
+**Iron V1 lighting reference.** The [local contrast study](buildings/miners/helve_miner.py) kept the sun direction and changed the following values from the [base rig](core/rig.py) and chest profile. These are specific to the iron miner.
+
+| Setting | Earlier pass | Approved D |
+| --- | ---: | ---: |
+| Sun energy | 4.4 | 6.6 |
+| Front fill | 1.05 | 0.43 |
+| Side fill | 0.55 | 0.16 |
+| World strength | 0.15 | 0.048 |
+| Constant sky emission on affected metal shaders | 0.047 | 0.013 |
+
+**Closeout.** V1 has no outstanding placement fixes. Its [archived Lua](output/helve-miner-v1/four-way/helve-miner-preview.lua) applies 5.75 screen pixels south for north and 10.75 for the other views. The five-pixel correction needed no new renders. The [bronze study](briefs/buildings/bronze-helve-miner.md) has its own review record.
 
 **Four-way revision.** [Rendered comparison](examples/machines/helve-miner-v1-four-way.gif) · [Directional sheets](output/helve-miner-v1/four-way/). In the preview mod, run `/spritemill-helve-miner` on ore, fuel it and rotate with R. Rotation through all four directions, delivery and blocked outputs passed the isolated Factorio test. Original V1 remains available for comparison.
 

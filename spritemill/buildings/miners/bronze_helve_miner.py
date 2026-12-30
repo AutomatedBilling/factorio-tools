@@ -2,6 +2,7 @@
 
 blender.exe -b --factory-startup --python-exit-code 1 -P buildings/miners/bronze_helve_miner.py
 blender.exe -b --factory-startup --python-exit-code 1 -P buildings/miners/bronze_helve_miner.py -- animate
+blender.exe -b --factory-startup --python-exit-code 1 -P buildings/miners/bronze_helve_miner.py -- closeup
 """
 from math import radians
 from pathlib import Path
@@ -167,7 +168,32 @@ def animate_bronze():
         miner.working_cycle(scene, unit, direction, "check" in sys.argv)
 
 
+def render_closeup():
+    """South close-up at 4x the four-way raw size. Leaves accepted drafts intact."""
+    closeup = OUT / "closeup"
+    miner.OUT = closeup
+    closeup.mkdir(parents=True, exist_ok=True)
+    rig.clear_scene()
+    scene = bpy.context.scene
+    rig.setup_render(scene, 4)
+    rig.setup_world(scene)
+    rig.setup_sun(scene, CHEST)
+    rig.setup_camera(scene, 4)
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 12
+    scene.cycles.use_denoising = True
+    scene.render.use_persistent_data = True
+    unit = miner.construct("D", revised=True)
+    miner.verify(unit)
+    finish_bronze(unit)
+    miner.contrast_study(scene, unit)
+    miner.working_cycle(scene, unit, "south", size=2048, samples=12)
+
+
 def main():
+    if "closeup" in sys.argv:
+        render_closeup()
+        return
     if "animate" in sys.argv:
         animate_bronze()
         return

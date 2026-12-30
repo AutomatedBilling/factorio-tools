@@ -77,10 +77,20 @@ Obtain acceptance of the textured still before producing the animation.
 
 ## Materials
 
+Name new materials with one or more descriptive adjectives followed by the material noun, such as Shiny Galvanized Steel, Fresh Bronze or Pebbled Brown Leather. Name effects after the visible change, such as Polished Edge Wear, Seam Oxidation or Rain Streaking. Use these names in proposals, reviews and the library. Keep trial codes and versions out of display names. Keep existing IDs stable when renaming. Classify each catalog entry as Material or Effect.
+
+Call the B2 reference model the Material Test Box, or Test Box for short. For new texture studies, use the [Material Test Box](briefs/textures/reference-gearbox.md) for all finishes except gems. Use the icosphere assembly for gems. Always show detailed Blender renders and actual in-game comparisons at 1× and 3× beside the vanilla burner mining drill. Keep the finish order identical and label the IDs. Use [the library commands](textures/README.md) for both views. Additional host studies may supplement this comparison.
+
+Show each finish or effect on every visible Test Box part, including the gear, shaft, bolts, bearing and braces. Keep the effect's own masks. During review, independently assess large faces and fine details at game size. Record a short placement recommendation in the existing catalog notes without asking for separate ratings. Approval covers the finish. Check notes and scope before choosing actual machine parts, and verify uncertain placements on the host.
+
+Start industrial finishes with fine detail, muted colors and restrained highlights. Judge the overall surface at 1×. Individual marks can disappear while their shading still conveys texture. Use the [finish library](textures/index.html) as a visual dictionary and scale reference.
+
+For mixed materials, plan the palette by part and review the complete machine at game scale. Prioritize new work. Revisit older finishes when a current project exposes a specific problem. Follow the [texture workflow](docs/workflows/TEXTURES.md) for comparisons and replacements.
+
 Read [material standards](docs/standards/MATERIALS.md) and [finish eligibility](textures/README.md) before assigning surfaces.
 Check the [current catalog](textures/catalog.csv). Older examples can show retired finishes.
 Do not finish a machine while a required material is missing. Develop the missing surface first.
-Use the [texture workflow](docs/workflows/TEXTURES.md) for comparisons and the [dictionary](docs/texture-dictionary/index.html) for terminology.
+Use the [texture dictionary](docs/texture-dictionary/index.html) for terminology.
 
 ## Finish and hand off
 

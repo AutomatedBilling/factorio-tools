@@ -130,15 +130,15 @@ def build_icosphere_assembly():
     return [sphere, companion, crystal]
 
 
-def render_one(key, builder, assembly="icosphere"):
+def render_one(key, builder, assembly="icosphere", *, output_dir=OUT):
     if assembly == "icosphere":
         scene = setup_scene(ortho_scale=2.24, target=(0.0, -0.06, 0.26), elev_deg=42.0)
         parts = build_icosphere_assembly()
-        path = OUT / f"{key}.png"
+        path = output_dir / f"{key}.png"
     else:
         scene = setup_scene()
         parts = build_assembly()
-        path = OUT / f"{key}-brilliant.png"
+        path = output_dir / f"{key}-brilliant.png"
     mat = builder()
     for part in parts:
         gems.apply_mat(part, mat)

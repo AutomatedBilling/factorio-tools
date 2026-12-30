@@ -56,6 +56,8 @@ Name the surfaces the building will need, but do not make swatches or apply fini
 
 ### First camera and export checks
 
+Decide which facings the game needs in the brief. Trace what changes when the player rotates the building, including the output tile, belt direction, pipe connections and working face. A drill that delivers ore to any of four adjacent sides should show all four orientations. A fixed building or a symmetric body with separate directional attachments may need only one body render. Record which parts turn and how the player can identify the active side.
+
 Start new buildings at 50 degrees above ground. In the first clay comparison, check visible top depth, front height and footprint against a stock peer. A horizontal circle projects to about 77% as tall as wide at this angle. Verify the same framing in game. Keep color and shadow registration together.
 
 During the first motion review, inspect the packed atlas playing at game size and enlarged. Follow a fold, pin or scratch through one cycle. If grain stays in place as the part moves, compare raw frames with the atlas before editing the material. See the [rendering guide](../standards/RENDERING.md#sprite-rules).
@@ -74,9 +76,15 @@ When you show a doodad or building for review, include a short parts list. Name 
 
 ### 4. In-game grayscale review for buildings
 
+Hover over the machine in Factorio. Use the yellow selection box to judge whether the supporting feet and base feel centered on the occupied tiles. A tall frame or swinging tool can extend beyond the box. Compare the front edge with a stock peer as a second check. Walk around the base to verify collision separately. Inspect the intended facings in clay, including joints that the first view hides.
+
+For a placement correction, compare one still with the same box before and after the proposed shift. If only the position changes, apply the same offset delta to idle and working color and shadow layers for the affected facing. Preserve the shadow’s relative offset. Confirm the result in game. The [Helve miner](../../briefs/buildings/helve-miner.md) needed a five-screen-pixel lift only when facing north. No frames needed rerendering.
+
 After the construction direction is selected and before material or animation work, place the clay building next to representative vanilla entities in Factorio. Check footprint, front edge, walk line, neighboring tiles, scale and the details visible at normal zoom and close up. If size is uncertain, compare footprints using the same model where practical. Confirm placement and size with the user. Standalone doodads skip this game check.
 
 ### 5. Materials and textured still
+
+If the mechanism blends into the frame, check [lighting and self-shadow](../standards/RENDERING.md#lighting-and-self-shadow) before changing the finishes. Use [polished edge wear](../standards/MATERIALS.md#polished-edge-wear) where repeated contact exposes bright metal.
 
 After the gray construction is accepted, look in the material library. If a needed surface is missing, or if a new surface would make the building read better, make that material and render it on the swatch sheet before finishing the sprite. Do not wait to be asked. Do not finish a model on a recolor of the old noise shader when the building needs a real surface. The user can reject a swatch the same way they reject a blockout.
 
@@ -89,6 +97,8 @@ Animate only after the static sprite is accepted. Animate the pieces that were k
 Follow the drive through connected gears, shafts, rollers and fasteners. Compare poses to verify attached hardware turns with its shaft and the housing stays fixed. Check surface coordinates as well as geometry. Use object space for rigid parts and rest coordinates for deforming ones where appropriate. Inspect both normal and close views. Report actual mechanical faults separately from judgments about visibility. Wear, subtle machining marks and reflected light can carry rotation without exaggerated stripes.
 
 ### 7. Final in-game playtest for buildings
+
+For directional machinery, rotate the same placed building through every supported facing and back to the start. Check the yellow box, idle pose, working loop and shadow in each view. Confirm the visible connections agree with the actual ones. For a miner, place a receiver at each tested outlet, verify ore arrives and check that a blocked outlet stops the machine.
 
 Compare idle and working states in Factorio with the approved footprint. Check placement, shadows, neighboring entities and playback through the loop. Record unresolved issues and obtain the user's decision on the milestone.
 

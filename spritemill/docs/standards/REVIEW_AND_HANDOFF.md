@@ -46,6 +46,8 @@ Treat natural approval such as "this is the final version", "let's finalize this
 2. Embed the GIF in the matching section of [examples/index.html](../../examples/index.html) with a descriptive title, alt text and a link to the GIF. Update [examples/README.md](../../examples/README.md) at the same time. Use stable relative paths and update an existing entry for the same design.
 3. Verify the saved GIF animates, matches the approved render and opens from the gallery offline. Record the accepted version in the brief and handoff. Complete the save before the retrospective.
 
+For buildings, reconcile the approved views with the [rotation and placement checks](../workflows/BUILDINGS.md#7-final-in-game-playtest-for-buildings). Record which directions the game logic requires, which were visually reviewed and which were tested for function. Preserve any per-facing placement settings with the sheets. Verify that the gallery reflects the last in-game adjustments, including shifts made only in Lua. Label a finish-only study clearly when placement or gameplay remains untested.
+
 ## Wrap-up and handoff
 
 When the user is ready to close a project, proof of concept or milestone, hold a short retrospective before handing it off. Do this even if the work stops at a static design. Cover both the result and how we worked together.

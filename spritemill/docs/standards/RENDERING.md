@@ -30,6 +30,12 @@ Use the calibrated rig for both clay and final comparisons. Keep the camera, fra
 
 Use `/spritemill-preview` for the general comparison row. Individual projects may have a dedicated command in their brief. Confirm the installed sprite and its actual command before reporting an in-game test. Keep headless placement checks distinct from visual playback.
 
+## Lighting and self-shadow
+
+When a metal assembly reads as one flat grey mass, look under the arm, between gear spokes and behind the pivot at normal zoom. If those recesses look almost as bright as the exposed faces, compare a stronger key light with less world and fill light. Check whether a constant sky reflection in the material is brightening sheltered faces. Keep the camera, sun direction, pose and finishes fixed for this comparison. The separate ground shadow cannot darken the gaps between parts.
+
+Keep the change when the moving parts separate from the frame and the shaded side still shows detail. Check that polished contact edges stay readable through the stroke. Save the chosen settings with the builder and use them across facings. The [iron Helve miner lighting comparison](../../PROJECT_PLAN.md#helve-miner-retrospective) gives one tested starting point. The shared rig stays unchanged.
+
 ## Further reading
 
 See [historical research](../research/RESEARCH.md), the [original automation plan](../research/AUTOMATION_PATH.md) and the [current command reference](../../README.md).

@@ -7,23 +7,33 @@ from core.paths import DOCS
 from textures import materials as m
 
 
-def weathered(kind):
+def weathered(kind, *, world_runoff=True):
     mat = m.honed_steel()
     mat.name = {"w1":"Mill scale", "w2":"Seam oxidation", "w3":"Rain streaks"}[kind]
     group = next(x for x in mat.node_tree.nodes if x.type == "GROUP")
-    tree = group.node_tree
+    return _apply_weathering(mat, group.node_tree, kind, world_runoff)
+
+
+def rain_streaked_mottled_zinc():
+    """Apply the W3 layer to a fresh copy of the stationary zinc shader."""
+    mat = m.galvanized_steel("mottled-galvanized")
+    mat.name = "Rain-Streaked Mottled Galvanized Steel"
+    return _apply_weathering(mat, mat.node_tree, "w3", True, shaded_base=True)
+
+
+def _apply_weathering(mat, tree, kind, world_runoff, *, shaded_base=False):
     n, l = tree.nodes, tree.links
     link = l.new
     bs = next(x for x in n if x.type == "BSDF_PRINCIPLED")
     pos = next(x for x in n if x.type == "TEX_COORD").outputs["Object"]
     def op(code, a, b):
         return m._math(n,l,code,a,b)
-    def noise(scale, stretch=None):
-        vec = pos
+    def noise(scale, stretch=None, source=pos):
+        vec = source
         if stretch:
             node = n.new("ShaderNodeVectorMath")
             node.operation = "MULTIPLY"
-            link(pos,node.inputs[0])
+            link(source,node.inputs[0])
             node.inputs[1].default_value = stretch
             vec = node.outputs[0]
         tex = n.new("ShaderNodeTexNoise")
@@ -60,7 +70,9 @@ def weathered(kind):
         split = n.new("ShaderNodeSeparateXYZ")
         link(normal,split.inputs[0])
         wall = op("SUBTRACT",1,m._abs(n,l,split.outputs["Z"]))
-        streak = noise(1,(42,42,3))
+        # Extruded panels and shafts have different local Z axes. Gravity
+        # stays vertical across the entire stationary assembly.
+        streak = noise(1,(42,42,3), m._world_position(n) if world_runoff else pos)
         flow = op("MULTIPLY",wall,op("SUBTRACT",streak,.5))
         mask = remap(op("ADD",op("ADD",bloom,flow),op("MULTIPLY",recess,.5)),.30,.78)
         target, loss, drag = (.083,.072,.056,1), .33,.19
@@ -68,7 +80,9 @@ def weathered(kind):
     link(mask,mix.inputs[0])
     link(bs.inputs["Base Color"].links[0].from_socket,mix.inputs[1])
     mix.inputs[2].default_value = target
-    link(m._multiply_ao(n,l,mix.outputs[0],ao.outputs["AO"],.65),bs.inputs["Base Color"])
+    # Galvanized steel already includes cavity shading. Avoid doubling it.
+    color = mix.outputs[0] if shaded_base else m._multiply_ao(n,l,mix.outputs[0],ao.outputs["AO"],.65)
+    link(color,bs.inputs["Base Color"])
     for name,code,factor in (("Metallic","SUBTRACT",loss),("Roughness","ADD",drag)):
         socket = bs.inputs[name]
         link(op(code,socket.links[0].from_socket,op("MULTIPLY",mask,factor)),socket)

@@ -350,13 +350,13 @@ def verify(unit):
                 assert not shape.overlap(solid), (i, obj.name, name)
 
 
-def working_cycle(scene,unit,direction=None,check_only=False):
+def working_cycle(scene,unit,direction=None,check_only=False,size=None,samples=None):
     """Start from the settled idle pose. One turn, two rebounds, no duplicate endpoint."""
     import numpy as np
     dest = OUT/direction/"motion" if direction else OUT/"motion"
     dest.mkdir(exist_ok=True,parents=True)
-    scene.cycles.samples = 6 if direction else 8
-    size = 512 if direction else 768
+    scene.cycles.samples = samples if samples is not None else (6 if direction else 8)
+    size = size if size is not None else (512 if direction else 768)
     scene.render.resolution_x = scene.render.resolution_y = size
     scene.render.use_border = not direction
     scene.render.use_crop_to_border = False

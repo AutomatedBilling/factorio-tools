@@ -4,6 +4,8 @@ Check the [finish catalog](../../textures/index.html) and [selection rules](../.
 
 ## Mapping and surface checks
 
+Full Test Box coverage is a diagnostic. Read the catalog scope and notes before applying an approved finish. Match its recommended scale and use to the actual part. When guidance is missing or the host differs, inspect the part at game size for lost grain, merged edges or distracting contrast. Adjust placement or scale before using it across a machine. A successful panel test alone does not establish suitability for gear teeth, or vice versa.
+
 For new materials follow the [texture workflow](../workflows/TEXTURES.md). Apply the [catalog decisions](../../textures/README.md) before using an older example. Historic palette names below may describe specialized or retired work.
 
 For PBR sets use color data for albedo, non-color data for roughness and normals, and match the normal convention to the shader. Use the same spatial scale for corresponding maps. Align anisotropic grain with each member and inspect seams on closed rims. When changing contrast, preserve the intended base tone.

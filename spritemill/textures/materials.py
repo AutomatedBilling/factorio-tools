@@ -711,6 +711,17 @@ def scoured_iron():
     return mat
 
 
+def galvanized_steel(key):
+    """Approved zinc finishes, sampled in local tile coordinates."""
+    from textures.studies.galvanized import zinc
+    return zinc(key)
+
+
+def rain_streaked_mottled_galvanized_steel():
+    from textures.weathered_steel import rain_streaked_mottled_zinc
+    return rain_streaked_mottled_zinc()
+
+
 def rain_streaked_steel():
     """Approved W3 for upright, stationary steel exposed to weather."""
     from textures.weathered_steel import weathered
@@ -999,6 +1010,10 @@ BUILDERS = {
     "iron-field": lambda: weathered_iron(exposed=True),
     "honed-steel": honed_steel,
     "rain-streaked-steel": rain_streaked_steel,
+    "shiny-galvanized": lambda: galvanized_steel("shiny-galvanized"),
+    "spangled-galvanized": lambda: galvanized_steel("spangled-galvanized"),
+    "mottled-galvanized": lambda: galvanized_steel("mottled-galvanized"),
+    "rain-mottled-galvanized": rain_streaked_mottled_galvanized_steel,
 }
 
 
@@ -1202,6 +1217,47 @@ def seam_layer(mat):
         base = socket.links[0].from_socket if socket.is_linked else socket.default_value
         l.new(op(code,base,op("MULTIPLY",mask,amount)),socket)
     return strength.outputs[0], ramp.inputs[1], ramp.inputs[2]
+
+
+def ground_oxidation(mat, feet):
+    """Apply Ground Oxidation to a fresh stationary shader with ground at world Z zero."""
+    feet = tuple(feet)
+    if not feet:
+        raise ValueError("Ground Oxidation needs at least one ground contact")
+    strength, low, high = seam_layer(mat)
+    low.default_value, high.default_value = .09, .58
+    tree = strength.id_data
+    nodes, links = tree.nodes, tree.links
+    pos = _world_position(nodes)
+    def op(code, a, b):
+        return _math(nodes, links, code, a, b)
+
+    # Distance from the nearest foot limits the spread between anchors.
+    nearest = 10
+    for foot in feet:
+        dist = nodes.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        links.new(pos, dist.inputs[0])
+        dist.inputs[1].default_value = foot.matrix_world.translation
+        nearest = op("MINIMUM", nearest, dist.outputs["Value"])
+    split = nodes.new("ShaderNodeSeparateXYZ")
+    links.new(pos, split.inputs[0])
+    field = op("ADD", split.outputs["Z"], op("MULTIPLY", nearest, .48))
+    for scale, amount in [(5, .62), (38, .24)]:
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = scale
+        noise.inputs["Detail"].default_value = 4
+        links.new(pos, noise.inputs[0])
+        field = op("ADD", field, op("MULTIPLY", op("SUBTRACT", noise.outputs["Fac"], .5), amount))
+    fade = nodes.new("ShaderNodeMapRange")
+    fade.interpolation_type = "SMOOTHSTEP"
+    links.new(field, fade.inputs[0])
+    fade.inputs[1].default_value = .34
+    fade.inputs[2].default_value = .69
+    fade.inputs[3].default_value = 1
+    fade.inputs[4].default_value = 0
+    links.new(fade.outputs[0], strength.links[0].to_socket)
+    return mat
 
 
 def honed_wire():

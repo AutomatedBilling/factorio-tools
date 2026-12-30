@@ -1,73 +1,82 @@
-id,name,family,revision,description,developed,first_recorded,status,scope,reviewed,notes,replacement
-bronze-fresh,Fresh Bronze,Bronze,1,Warm hammered bronze with shallow planishing facets and a polished body.,2026-12-29,,Approved,,2026-12-29,Approved on the standard assembly and the Bronze Helve miner. Use for shafts rollers fasteners and contact faces. Check host scale on a framed machine.,
-bronze-weathered,Weathered Bronze,Bronze,1,Brown hammered bronze with lighter wear on the rims and sparse green flecks.,2026-12-29,,Approved,,2026-12-29,Approved after the V2 revision and the Bronze Helve miner. The miner needed a 4x larger hammer scale than the first machine pass. Check host scale at game size.,
-bronze-patina,Patinated Bronze,Bronze,1,Aged orange-brown bronze with small green oxidation islands.,2026-12-29,,Approved,,2026-12-29,Approved after the V2 revision and the Bronze Helve miner. Green covers about a tenth of the surface. Thin staples needed a tighter host scale so a green island could land.,
-gem-emerald,Emerald,Gem,1,Painted opaque emerald with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-gem-ruby,Ruby,Gem,1,Painted opaque ruby with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-gem-sapphire,Sapphire,Gem,1,Painted opaque sapphire with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample and clay brooch. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-gem-citrine,Citrine,Gem,1,Painted opaque citrine with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-gem-topaz,Topaz,Gem,1,Painted opaque orange topaz with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-gem-amethyst,Amethyst,Gem,1,Painted opaque amethyst with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,
-polished-edge-wear,Polished Edge Wear,Iron,1,Noisy contact gradients reveal smooth bright iron at the plate lip and raised boss.,2026-12-29,2026-12-29,Approved,,2026-12-29,Helve miner V1 pick point and adze blade. Fit the local gradients to the contact surfaces.,
-iron-sheltered,Sheltered Iron,Iron,1,Scattered dry oxidation concentrated around recessed iron fittings.,2026-12-29,2026-12-29,Rejected,,2026-12-29,Excessive corrosion on the Helve miner. Exclude from new work.,
-iron-field,Field Iron,Iron,1,Open-air iron with a raised red-brown oxide skin on rough castings.,2026-12-29,2026-12-29,Rejected,,2026-12-29,Excessive corrosion on the Helve miner. Exclude from new work.,
-sand-cast-iron,Sand Cast Iron,Casting,1,Warm grey casting with fine mould grain for housings and bosses.,,2026-12-25,Approved,,2026-12-26,,
-cast-sand,Cast Sand,Casting,1,Original high-contrast sand casting (A0).,,2026-12-25,Rejected,,2026-12-26,,
-sand-a1,Sand A1,Casting,1,Sand study with 65% grain contrast.,,2026-12-25,Rejected,,2026-12-26,,
-sand-a2,Sand A2,Casting,1,Sand and cast-metal baseline with 35% contrast.,,2026-12-25,Rejected,,2026-12-26,,
-sand-a3,Sand A3,Casting,1,Finer mould grain at 35% contrast.,,2026-12-25,Rejected,,2026-12-26,,
-metal-b1,Metal B1,Casting,1,Matte casting study at 22% contrast.,,2026-12-25,Approved,,2026-12-26,,
-metal-b2,Metal B2,Casting,1,Soft reflection study at 22% contrast.,,2026-12-25,Approved,,2026-12-26,,
-metal-b3,Metal B3,Casting,1,Rubbed casting study at 22% contrast.,,2026-12-25,Approved,,2026-12-26,,
-cast-oxide,Cast Oxide,Casting,1,Oxidized cast iron with patchy surface variation.,,2026-12-25,Rejected,,2026-12-26,,
-cast-oil,Cast Oil,Casting,1,Oil-darkened casting for machinery.,,2026-12-25,Rejected,,2026-12-26,,
-forge-scale,Forge Scale,Iron,1,Dark scale on blackened forgings.,,2026-12-23,Rejected,,2026-12-26,,
-hammered-iron,Hammered Iron,Iron,1,Warm hammer flats for hand-worked bodies.,,2026-12-23,Rejected,,2026-12-26,,
-worn-iron,Worn Iron,Iron,1,Bright contact wear for rims and edges.,,2026-12-23,Rejected,,2026-12-26,,
-scoured-iron,Scoured Iron,Iron,1,Abraded iron with directional wear.,,2026-12-23,Rejected,,2026-12-26,,
-scuffed-gunmetal,Scuffed Gunmetal,Iron,1,"Dark, rough metal with lighter scuffs.",,2026-12-23,Rejected,,2026-12-26,,
-satin-iron,Satin Iron,Iron,1,Soft grey iron for flexible coils.,,2026-12-23,Rejected,,2026-12-26,,
-burnished-iron,Burnished Iron,Iron,1,Axial polish for sliding shafts along local Z.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,
-ground-steel,Ground Steel,Machining,1,S1 ground finish for machined parts.,,2026-12-25,Approved,,2026-12-26,,
-turned-steel,Turned Steel,Machining,1,S2 lathe marks around the spindle axis.,,2026-12-25,Approved,,2026-12-26,,
-honed-steel,Honed Steel,Machining,1,S3 crosshatching for rigid linkage.,,2026-12-25,Approved,,2026-12-26,,
-honed-wire,Honed Wire,Machining,1,S3 on deforming spring wire. Requires wire_rest coordinates.,,2026-12-25,Approved,,2026-12-26,,
-bare-steel,Bare Steel,Steel,1,Light steel with subtle relief.,,2026-12-23,Approved,,2026-12-26,,
-pipe-metal,Pipe Metal,Steel,1,Darker steel for cylindrical fittings.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,
-steel-plate,Steel Plate,Steel,1,Quiet mill plate without a repeating seam grid.,,2026-12-23,Experimental,,2026-12-26,,
-steel-plate-seams,Steel Plate Seams,Steel,1,Photographic plate joints and worn edges.,,2026-12-24,Rejected,,2026-12-26,,
-mill-scale,Mill Scale,Steel,1,W1 scale over honed steel.,,2026-12-25,Specialized,Application pending confirmation,2026-12-26,,
-seam-oxidation,Seam Oxidation,Steel,1,W2 localized oxidation at joints.,,2026-12-25,Approved,,2026-12-26,,
-rain-streaked-steel,Rain Streaked Steel,Steel,1,W3 vertical runoff on fixed exposed steel.,,2026-12-25,Approved,,2026-12-26,,
-raised-copper,Raised Copper,Other,1,Beaten copper with oxide between rubbed areas.,,2026-12-23,Rejected,,2026-12-26,,
-rust,Rust,Other,1,Blotchy corrosion on exposed metal.,,2026-12-23,Rejected,,2026-12-26,,
-soot,Soot,Other,1,Dark deposits near exhaust and fire.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,
-fired-brick,Fired Brick,Other,1,Red masonry with mortar and relief.,,2026-12-23,Rejected,,2026-12-26,,
-rough-stone,Rough Stone,Other,1,Irregular stone for rough masonry.,,2026-12-23,Rejected,,2026-12-26,,
-wood-maple,Maple,Wood,1,Light wood. Pale cream with fine close grain.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 in-game review.,
-wood-birch,Figured Birch,Wood,1,Light wood. Golden waves and broad shifting bands.,2026-12-26,2026-12-26,Approved,,2026-12-26,Accepted on W1 after in-game motion review.,
-wood-pine,Honey Pine,Wood,1,Light wood. Amber latewood stripes with a dry finish.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,
-wood-walnut,Walnut,Wood,1,Dark wood. Chocolate brown with subtle long fibres.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,
-wood-burl,Walnut Burl,Wood,1,Dark wood. Swirling dark figure with satin highlights.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 water mill review.,
-wood-oak,Smoked Oak,Wood,2,Dark wood. Deep brown with finer grain and softer color contrast.,2026-12-26,2026-12-26,Approved,,2026-12-26,Accepted on W1 after in-game motion review.,
-wood-cherry,Cherry,Wood,1,Red wood. Smooth reddish grain with a polished sheen.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,
-wood-mahogany,Mahogany,Wood,1,Red wood. Broad russet ribbons with a satin finish.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 water mill review.,
-wood-padauk,Padauk,Wood,1,Red wood. Vivid red-orange fibres and coarse pores.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,
-leather-l1,Fine Grain L1,Leather,1,Dark brown fine-grained hide.,2026-12-26,,Rejected,,2026-12-26,Rejected in second review.,
-leather-l2,Deep Pebble L2,Leather,2,Dark cowhide with half-strength bumps and 80% larger color patches than v1.,2026-12-26,,Approved,,2026-12-26,Check adjacent colors carefully. Very light surfaces can clash with this leather. Smoked oak pairs well.,
-leather-l3,Polished Hide L3,Leather,1,Glossy brown hide with broad grain.,2026-12-26,,Rejected,,2026-12-26,Rejected in first review.,
-rubber-r1,Smooth Matte R1,Rubber,1,Near-black rubber with soft highlights.,2026-12-26,,Approved,,2026-12-26,Preferred for non-deforming rubber such as balls and blocks.,
-rubber-r2,Stippled Matte R2,Rubber,1,Textured matte black rubber.,2026-12-26,,Rejected,,2026-12-26,Rejected in first review.,
-rubber-r3,Satin R3,Rubber,1,Black rubber with a narrow satin highlight.,2026-12-26,,Approved,,2026-12-26,Preferred for flexing rubber such as bellows.,
-stone-ashlar,Furnace ashlar,Stone,1,Ochre blocks with chipped edges and recessed mortar.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,
-stone-sandstone,Rough sandstone,Stone,1,Russet beds with coarse exposed grit.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,
-stone-limestone,Pale limestone,Stone,2,Warm chalky stone with scattered shell pits.,2026-12-26,,Approved,2.4 repeats per tile in tile-space coordinates.,2026-12-26,Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.,
-stone-slate,Split slate,Stone,1,Blue grey ledges with broken cleavage planes.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,
-stone-granite,Rose granite,Stone,1,Close black and pale crystals on a pink ground.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,
-stone-marble,Veined marble,Stone,1,Cool polished white with branching grey veins.,2026-12-26,,Experimental,,2026-12-26,Approved for experimental use only.,
-stone-basalt,Porous basalt,Stone,2,Dark volcanic stone with deep open pores.,2026-12-26,,Approved,2.4 repeats per tile in tile-space coordinates.,2026-12-26,Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.,
-boiler-red,Boiler Red,Enamel,1,Gloss red enamel for boiler shells and cab panels.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
-coach-yellow,Coach Yellow,Enamel,1,Warm yellow enamel for painted lining.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
-polished-gold,Polished Gold,Metal,1,Reflective warm gold for pipes and small fittings.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,
-clay-ivory,Ivory Clay,Modeling clay,1,Soft warm white body clay with shallow thumb marks.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,
-clay-cocoa,Cocoa Clay,Modeling clay,1,Muted brown ear clay with soft folds and fine fingerprints.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,
+id,name,family,revision,description,developed,first_recorded,status,scope,reviewed,notes,replacement,alias,kind
+shiny-galvanized,Shiny Galvanized Steel,Steel,1,Bright silver zinc with broad reflections and subtle ripples.,2026-12-30,,Approved,,2026-12-30,Reviewed on B2 in Factorio at 1x and 3x.,,Shiny Galvanized,Material
+spangled-galvanized,Spangled Galvanized Steel,Steel,1,Interlocking zinc crystals with varied brightness and restrained contrast.,2026-12-30,,Approved,,2026-12-30,Reviewed on B2 in Factorio at 1x and 3x.,,Spangled Galvanized,Material
+mottled-galvanized,Mottled Galvanized Steel,Steel,1,Irregular patches of bright and dull zinc across the same surface.,2026-12-30,,Approved,,2026-12-30,Reviewed on B2 in Factorio at 1x and 3x.,,Mottled Galvanized,Material
+rain-mottled-galvanized,Rain-Streaked Mottled Galvanized Steel,Steel,1,Vertical runoff and warm tarnish over patches of bright and dull zinc.,2026-12-30,,Approved,Stationary surfaces.,2026-12-30,Mottled Galvanized Steel with Rain Streaking. Reviewed on B2 at 1x and 3x.,,,Material
+bronze-fresh,Fresh Bronze,Bronze,1,Warm hammered bronze with shallow planishing facets and a polished body.,2026-12-29,,Approved,,2026-12-29,Approved on the standard assembly and the Bronze Helve miner. Use for shafts rollers fasteners and contact faces. Check host scale on a framed machine.,,,Material
+bronze-weathered,Weathered Bronze,Bronze,1,Brown hammered bronze with lighter wear on the rims and sparse green flecks.,2026-12-29,,Approved,,2026-12-29,Approved after the V2 revision and the Bronze Helve miner. The miner needed a 4x larger hammer scale than the first machine pass. Check host scale at game size.,,,Material
+bronze-patina,Patinated Bronze,Bronze,1,Aged orange-brown bronze with small green oxidation islands.,2026-12-29,,Approved,,2026-12-29,Approved after the V2 revision and the Bronze Helve miner. Green covers about a tenth of the surface. Thin staples needed a tighter host scale so a green island could land.,,,Material
+gem-emerald,Faceted Emerald,Gem,1,Painted opaque emerald with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Emerald,Material
+gem-ruby,Faceted Ruby,Gem,1,Painted opaque ruby with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Ruby,Material
+gem-sapphire,Faceted Sapphire,Gem,1,Painted opaque sapphire with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample and clay brooch. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Sapphire,Material
+gem-citrine,Faceted Citrine,Gem,1,Painted opaque citrine with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Citrine,Material
+gem-topaz,Faceted Topaz,Gem,1,Painted opaque orange topaz with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Topaz,Material
+gem-amethyst,Faceted Amethyst,Gem,1,Painted opaque amethyst with one flat tone per facet and a hard glint.,2026-12-29,,Approved,Inset flavor on a larger host.,2026-12-29,Judged on the icosphere sample. Rebuild with textures/studies/gem_review.py. In-game appearance untested.,,Amethyst,Material
+polished-edge-wear,Polished Edge Wear,Iron,2,Broad patches of polished iron on exposed edges and bolt faces with wear concentrated on working gear teeth.,2026-12-29,2026-12-29,Approved,,2026-12-29,B2 V2 approved. Fit contact masks to each host. Helve miner V1 retains its pick and adze gradients.,,,Effect
+iron-sheltered,Sheltered Iron,Iron,1,Scattered dry oxidation concentrated around recessed iron fittings.,2026-12-29,2026-12-29,Rejected,,2026-12-29,Excessive corrosion on the Helve miner. Exclude from new work.,,,Material
+iron-field,Weathered Iron,Iron,1,Open-air iron with a raised red-brown oxide skin on rough castings.,2026-12-29,2026-12-29,Rejected,,2026-12-29,Excessive corrosion on the Helve miner. Exclude from new work.,,Field Iron,Material
+sand-cast-iron,Sand-Cast Iron,Iron,1,Warm grey casting with fine mould grain for housings and bosses.,,2026-12-25,Approved,,2026-12-26,,,Sand Cast Iron,Material
+cast-sand,Rough Sand-Cast Iron,Iron,1,Original high-contrast sand casting (A0).,,2026-12-25,Rejected,,2026-12-26,,,Cast Sand,Material
+sand-a1,Coarse Sand-Cast Iron,Iron,1,Sand study with 65% grain contrast.,,2026-12-25,Rejected,,2026-12-26,,,Sand A1,Material
+sand-a2,Medium-Grain Sand-Cast Iron,Iron,1,Sand and cast-metal baseline with 35% contrast.,,2026-12-25,Rejected,,2026-12-26,,,Sand A2,Material
+sand-a3,Fine-Grain Sand-Cast Iron,Iron,1,Finer mould grain at 35% contrast.,,2026-12-25,Rejected,,2026-12-26,,,Sand A3,Material
+metal-b1,Matte Cast Iron,Iron,1,"Fine casting grain with subdued, diffuse reflections.",,2026-12-25,Approved,,2026-12-26,,,Metal B1,Material
+metal-b2,Satin Cast Iron,Iron,1,Fine casting grain with a soft satin sheen.,,2026-12-25,Approved,,2026-12-26,,,Metal B2,Material
+metal-b3,Rubbed Cast Iron,Iron,1,"Fine casting grain with brighter, rubbed highlights.",,2026-12-25,Approved,,2026-12-26,,,Metal B3,Material
+cast-oxide,Oxidized Cast Iron,Iron,1,Oxidized cast iron with patchy surface variation.,,2026-12-25,Rejected,,2026-12-26,,,Cast Oxide,Material
+cast-oil,Oiled Cast Iron,Iron,1,Oil-darkened casting for machinery.,,2026-12-25,Rejected,,2026-12-26,,,Cast Oil,Material
+forge-scale,Dark Forge Scale,Iron,1,Dark scale on blackened forgings.,,2026-12-23,Rejected,,2026-12-26,,,Forge Scale,Effect
+hammered-iron,Hammered Iron,Iron,1,Warm hammer flats for hand-worked bodies.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+worn-iron,Worn Iron,Iron,1,Bright contact wear for rims and edges.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+scoured-iron,Scoured Iron,Iron,1,Abraded iron with directional wear.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+scuffed-gunmetal,Scuffed Gunmetal,Iron,1,"Dark, rough metal with lighter scuffs.",,2026-12-23,Rejected,,2026-12-26,,,,Material
+satin-iron,Satin Iron,Iron,1,Soft grey iron for flexible coils.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+burnished-iron,Burnished Iron,Iron,1,Axial polish for sliding shafts along local Z.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,,,Material
+ground-steel,Ground Steel,Steel,1,S1 ground finish for machined parts.,,2026-12-25,Approved,,2026-12-26,Works on panels and small hardware. The quiet finish keeps teeth and shaft edges distinct at 1x.,,,Material
+fine-tread,Raised Diamond Tread,Steel,1,Alternating raised ribs create a fine anti-slip pattern on flat steel.,2026-12-30,,Approved,,2026-12-30,Best on broad flat plates. At 1x the pattern fades on small parts and breaks up on shafts. Approved at 30% of the initial feature size.,,,Effect
+fine-dimples,Hammered Dimples,Steel,1,Overlapping shallow hammer strikes break reflections into small curved facets.,2026-12-30,,Approved,,2026-12-30,Best on broad forged surfaces. Bright spots compete with gear teeth and shaft edges. Approved at 50% feature size and 125% normal strength.,,,Effect
+heavy-muted-rust,Muted Pitted Rust,Steel,1,Dark pits and muted brown staining leave exposed steel visible on a working machine.,2026-12-30,,Approved,,2026-12-30,Best on exposed casings and feet. At 1x the bearing and shaft merge into the housing. Keep working contacts clearer on functioning machines. Approved V4 palette.,,,Effect
+turned-steel,Turned Steel,Steel,1,S2 lathe marks around the spindle axis.,,2026-12-25,Approved,,2026-12-26,,,,Material
+honed-steel,Honed Steel,Steel,1,S3 crosshatching for rigid linkage.,,2026-12-25,Approved,,2026-12-26,,,,Material
+honed-wire,Honed Wire,Steel,1,S3 on deforming spring wire. Requires wire_rest coordinates.,,2026-12-25,Approved,,2026-12-26,,,,Material
+bare-steel,Bare Steel,Steel,1,Light steel with subtle relief.,,2026-12-23,Approved,,2026-12-26,,,,Material
+pipe-metal,Dark Pipe Steel,Steel,1,Darker steel for cylindrical fittings.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,,Pipe Metal,Material
+steel-plate,Plain Steel Plate,Steel,1,Quiet mill plate without a repeating seam grid.,,2026-12-23,Experimental,,2026-12-26,,,Steel Plate,Material
+steel-plate-seams,Worn Steel Seams,Steel,1,Photographic plate joints and worn edges.,,2026-12-24,Rejected,,2026-12-26,,,Steel Plate Seams,Material
+mill-scale,Blue-Gray Mill Scale,Steel,1,W1 scale over honed steel.,,2026-12-25,Specialized,Application pending confirmation,2026-12-26,,,Mill Scale,Effect
+ground-oxidation,Ground Oxidation,Steel,1,Brown corrosion spreads from ground contacts up braces and lower housings with an uneven fade.,2026-12-30,,Approved,,2026-12-30,Use on stationary feet and adjoining steel around Heavily Rusted Rebar anchors or bare supports. At 1x the broad base reads more clearly than individual braces. Keep working contacts clean.,,,Effect
+seam-oxidation,Seam Oxidation,Steel,1,Brown oxidation gathers in joints and recessed corners while exposed steel stays brighter.,,2026-12-25,Approved,,2026-12-26,,,,Effect
+rain-streaked-steel,Rain Streaking,Steel,2,Vertical runoff on exposed walls with mottled tarnish on upper faces.,,2026-12-25,Approved,,2026-12-29,Use on stationary steel. World-space runoff stays vertical across differently oriented parts.,,Rain Streaked Steel,Effect
+raised-copper,Raised Copper,Copper,1,Beaten copper with oxide between rubbed areas.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+rust,Patchy Rust,Iron,1,Blotchy corrosion on exposed metal.,,2026-12-23,Rejected,,2026-12-26,,,Rust,Effect
+soot,Dark Soot,Carbon,1,Dark deposits near exhaust and fire.,,2026-12-23,Specialized,Application pending confirmation,2026-12-26,,,Soot,Effect
+fired-brick,Fired Brick,Brick,1,Red masonry with mortar and relief.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+rough-stone,Rough Stone,Stone,1,Irregular stone for rough masonry.,,2026-12-23,Rejected,,2026-12-26,,,,Material
+wood-maple,Pale Maple,Wood,1,Light wood. Pale cream with fine close grain.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 in-game review.,,Maple,Material
+wood-birch,Figured Birch,Wood,1,Light wood. Golden waves and broad shifting bands.,2026-12-26,2026-12-26,Approved,,2026-12-26,Accepted on W1 after in-game motion review.,,,Material
+wood-pine,Honey Pine,Wood,1,Light wood. Amber latewood stripes with a dry finish.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,,,Material
+wood-walnut,Dark Walnut,Wood,1,Dark wood. Chocolate brown with subtle long fibres.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,,Walnut,Material
+wood-burl,Figured Walnut Burl,Wood,1,Dark wood. Swirling dark figure with satin highlights.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 water mill review.,,Walnut Burl,Material
+wood-oak,Smoked Oak,Wood,2,Dark wood. Deep brown with finer grain and softer color contrast.,2026-12-26,2026-12-26,Approved,,2026-12-26,Accepted on W1 after in-game motion review.,,,Material
+wood-cherry,Polished Cherry,Wood,1,Red wood. Smooth reddish grain with a polished sheen.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,,Cherry,Material
+wood-mahogany,Satin Mahogany,Wood,1,Red wood. Broad russet ribbons with a satin finish.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected after W1 water mill review.,,Mahogany,Material
+wood-padauk,Red Padauk,Wood,1,Red wood. Vivid red-orange fibres and coarse pores.,2026-12-26,2026-12-26,Rejected,,2026-12-26,Rejected in first wood review.,,Padauk,Material
+leather-l1,Fine-Grained Brown Leather,Leather,1,Dark brown fine-grained hide.,2026-12-26,,Rejected,,2026-12-26,Rejected in second review.,,Fine Grain L1,Material
+leather-l2,Pebbled Brown Leather,Leather,2,"Dark brown leather with a deep pebble grain and broad, subtle color variation.",2026-12-26,,Approved,,2026-12-26,Check adjacent colors carefully. Very light surfaces can clash with this leather. Smoked oak pairs well.,,Deep Pebble L2,Material
+leather-l3,Polished Brown Leather,Leather,1,Glossy brown hide with broad grain.,2026-12-26,,Rejected,,2026-12-26,Rejected in first review.,,Polished Hide L3,Material
+rubber-r1,Matte Black Rubber,Rubber,1,Near-black rubber with soft highlights.,2026-12-26,,Approved,,2026-12-26,Preferred for non-deforming rubber such as balls and blocks.,,Smooth Matte R1,Material
+rubber-r2,Stippled Black Rubber,Rubber,1,Textured matte black rubber.,2026-12-26,,Rejected,,2026-12-26,Rejected in first review.,,Stippled Matte R2,Material
+rubber-r3,Satin Black Rubber,Rubber,1,Black rubber with a narrow satin highlight.,2026-12-26,,Approved,,2026-12-26,Preferred for flexing rubber such as bellows.,,Satin R3,Material
+stone-ashlar,Ochre Ashlar,Stone,1,Ochre blocks with chipped edges and recessed mortar.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,,Furnace ashlar,Material
+stone-sandstone,Rough Sandstone,Stone,1,Russet beds with coarse exposed grit.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,,Rough sandstone,Material
+stone-limestone,Pale Limestone,Stone,2,Warm chalky stone with scattered shell pits.,2026-12-26,,Approved,2.4 repeats per tile in tile-space coordinates.,2026-12-26,Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.,,Pale limestone,Material
+stone-slate,Split Slate,Stone,1,Blue grey ledges with broken cleavage planes.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,,Split slate,Material
+stone-granite,Rose Granite,Stone,1,Close black and pale crystals on a pink ground.,2026-12-26,,Rejected,,2026-12-26,Rejected in the stone swatch review.,,Rose granite,Material
+stone-marble,Veined Marble,Stone,1,Cool polished white with branching grey veins.,2026-12-26,,Experimental,,2026-12-26,Approved for experimental use only.,,Veined marble,Material
+stone-basalt,Porous Basalt,Stone,2,Dark volcanic stone with deep open pores.,2026-12-26,,Approved,2.4 repeats per tile in tile-space coordinates.,2026-12-26,Approved on the Mint. Verify grain on the host at 32 and 64 pixels per tile.,,Porous basalt,Material
+boiler-red,Glossy Red Enamel,Enamel,1,Gloss red enamel for boiler shells and cab panels.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,,Boiler Red,Material
+coach-yellow,Warm Yellow Enamel,Enamel,1,Warm yellow enamel for painted lining.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,,Coach Yellow,Material
+polished-gold,Polished Gold,Gold,1,Reflective warm gold for pipes and small fittings.,2026-12-27,,Experimental,,2026-12-27,Retain for Gromit Engine material trials.,,,Material
+clay-ivory,Ivory Clay,Modeling clay,1,Soft warm white body clay with shallow thumb marks.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,,,Material
+clay-cocoa,Cocoa Clay,Modeling clay,1,Muted brown ear clay with soft folds and fine fingerprints.,2026-12-28,,Experimental,,2026-12-28,Keep the enlarged scale and softer relief for material trials.,,,Material
+rusted-rebar,Heavily Rusted Rebar,Steel,2,Dark earth over muted rust with rounded ribs and gritty deposits.,2026-12-30,,Approved,,2026-12-30,Reserve for fine details such as curved stakes and machine foot anchors. Broad panels look striped and thin rods fade against grass at 1x. Pair ground anchors with Ground Oxidation on the feet and adjoining steel. Let corrosion fade up the braces and lower housing. Keep ribbing on the rod.,,,Material

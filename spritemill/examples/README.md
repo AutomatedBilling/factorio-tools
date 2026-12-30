@@ -24,6 +24,12 @@ Open [index.html](index.html) in Chrome from a local checkout. No server or Blen
 
 ## Doodads
 
+- [Galvanized steel on the Test Box](doodads/reference-gearbox/galvanized.png) · Shiny, spangled and mottled zinc. [Rain Streaking comparison](doodads/reference-gearbox/rain-mottled-galvanized.png). [Benchmark](../briefs/textures/galvanized-steel.md)
+- [Ground Oxidation](doodads/reference-gearbox/ground-oxidation.png) on staked Ground Steel. Approved spread at right. [Rebar comparison](doodads/reference-gearbox/rusted-rebar.png) shows V1 then approved V2 on both boxes and bent stakes. [Brief](../briefs/textures/rusted-rebar.md)
+- [Muted Pitted Rust](doodads/reference-gearbox/pitted-rust.png) - Approved variant on the far right.
+- [Surface relief](doodads/reference-gearbox/surface-relief.png) · Ground Steel, approved Raised Diamond Tread and Hammered Dimples, unapproved pitting.
+- [Material Test Box](../briefs/textures/reference-gearbox.md) · [Rain Streaked Steel](doodads/reference-gearbox/rain.png) · [Polished Edge Wear](doodads/reference-gearbox/wear.png). Static comparisons, approved revisions on the right.
+
 ### Railway dogs
 
 Approved static models for the [Gromit Engine](../briefs/vehicles/gromit-engine.md). Import the dog and track supplies parents with their children. Leave the plinth, lights and camera behind.

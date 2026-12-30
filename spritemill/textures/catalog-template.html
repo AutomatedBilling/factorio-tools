@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpriteMill · Finish library</title>
+<style>
+:root{color-scheme:dark;--gold:#f4bb78;--line:#364046;--muted:#abb7bf;--panel:#22292e}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 clamp(16px,4vw,72px) 70px;max-width:1600px;background:#13181c;color:#f4f3ee;font:16px/1.45 system-ui}
+header,nav,.meta,h2,.brand,.actions{display:flex;align-items:center;gap:12px}
+header{padding:30px 0 14px;justify-content:space-between}
+.brand{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;gap:8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em;line-height:1.15;margin-top:6px}
+a,button{color:var(--gold);text-underline-offset:4px;cursor:pointer}
+header a,.info,.actions{font-size:14px}
+nav{position:sticky;top:0;z-index:3;background:#13181cf7;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+input,select,button{font:inherit;color:inherit;min-width:0}
+input,select{background:#20272c;border:1px solid #414c53;border-radius:7px;height:42px;padding:0 14px;font-size:15px}
+input{width:100%;padding-left:40px}
+input::placeholder{color:#a8b1b8}
+.search{position:relative;flex:1;max-width:480px}
+.search svg{position:absolute;left:13px;top:12px;color:var(--muted)}
+button{border:0;background:none;padding:5px;color:var(--gold)}
+button:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+output{margin-left:auto;color:var(--muted);font-size:14px}
+h2{font-size:24px;letter-spacing:-.025em;margin:26px 0 14px}
+h2 span{font:500 14px system-ui;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{background:var(--panel);border:1px solid #333d44;border-radius:12px;overflow:hidden;scroll-margin-top:100px}
+article:target{border-color:var(--gold)}
+.sample{display:grid;position:relative;overflow:hidden;aspect-ratio:1.5;background:radial-gradient(ellipse at 50% 50%,#3b454d,#272f35 85%);place-items:center}
+.sample:focus-visible{outline-offset:-3px}
+.sample img{position:absolute;display:block;width:100%;height:100%;object-fit:contain}
+.gearbox img{width:128%;height:auto;max-width:none}
+.tip{position:absolute;inset:auto 12px 10px;background:#101518f5;color:#f5f4ef;padding:10px 13px;font-size:14px;border-radius:7px;opacity:0;visibility:hidden;transition:opacity .14s;pointer-events:none}
+@media (hover:hover){.sample:hover .tip{visibility:visible;opacity:1;transition-delay:.55s}}
+.sample:focus-visible .tip{visibility:visible;opacity:1}
+.sample.dismissed .tip{visibility:hidden;opacity:0}
+.caption{padding:13px 17px 12px}
+.effects .caption{background:#193955;--muted:#bfd1e0}
+h3{font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;line-height:1.25}
+.meta{font-size:13px;gap:10px;color:var(--muted);margin-top:5px;flex-wrap:wrap}
+.meta span+span{border-left:1px solid #47525a;padding-left:10px;line-height:1}
+.status{color:#edc28a}
+.status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 2px 0;background:currentColor;border-radius:50%}
+[data-status=Approved] .status{color:#91dfb3}
+[data-status=Rejected] .status{color:#f69e97}
+[data-status=Specialized] .status{color:#93cffa}
+.info{margin-left:auto;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+#empty{padding:45px 0;text-align:center;color:var(--muted)}
+dialog{background:var(--panel);color:inherit;border:1px solid #465159;border-radius:14px;width:min(510px,92vw);padding:24px}
+dialog::backdrop{background:#080d11c9}
+dialog h2{margin:0 30px 12px 0;line-height:1.2}
+dialog button{position:absolute;right:15px;top:10px;font-size:24px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;font-size:14px;margin:22px 0}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.actions{border-top:1px solid var(--line);padding-top:17px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}output{display:none}}
+@media(max-width:750px){.search{flex-basis:100%;max-width:none}select{flex:1;padding:0 5px;font-size:14px}nav{gap:8px}article{scroll-margin-top:130px}}
+@media(max-width:690px){.grid{grid-template-columns:1fr}header{padding:18px 0 4px}h2{margin:18px 0 12px}.meta{gap:7px}.caption{padding:12px}}
+</style>
+<header><div><div class="brand"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6 10 1.5 19 6 10 10.5Z M1 10l9 4.5 9-4.5M1 14l9 4.5 9-4.5"/></svg>SpriteMill</div><h1>Finish library</h1></div><a href="catalog.csv">Catalog CSV</a></header>
+<nav aria-label="Library filters">
+<label class="search"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" aria-label="Search finishes" placeholder="Search effects and materials" autocomplete="off"></label>
+<select id="family" aria-label="Material type"><option value="">All types</option><!--families--></select>
+<select id="status" aria-label="Status"><option value="">All statuses</option><!--statuses--></select>
+<button id="reset">Reset</button><output aria-live="polite"></output>
+</nav>
+<main>
+<section class="effects"><h2>Effects <span></span></h2><div class="grid"><!--Effect--></div></section>
+<section><h2>Materials <span></span></h2><div class="grid"><!--Material--></div></section>
+<p id="empty" hidden>No matches. Try a different status or reset the filters.</p>
+</main>
+<dialog aria-labelledby="name"><button aria-label="Close" autofocus>×</button><h2 id="name"></h2><p></p><dl></dl>
+<div class="actions"><a>Full-size image</a><a>Link to card</a></div></dialog>
+<script>
+const q=document.querySelector('#query'), family=document.querySelector('#family'), statusFilter=document.querySelector('#status');
+const cards=[...document.querySelectorAll('article')], dialog=document.querySelector('dialog');
+const searchText=new Map(cards.map(c=>[c,[c.id,c.dataset.family,c.querySelector('h3').textContent,
+  c.querySelector('.tip').textContent,c.querySelector('dl').textContent].join(' ').toLowerCase().replaceAll('-',' ')]));
+function filter(){
+  const words=q.value.toLowerCase().replaceAll('-',' ').trim().split(/\s+/);
+  let count=0;
+  for(const card of cards){
+    card.hidden=!!((family.value && family.value!==card.dataset.family) ||
+      (statusFilter.value && statusFilter.value!==card.dataset.status) ||
+      !words.every(word=>searchText.get(card).includes(word)));
+    if(!card.hidden) count++;
+  }
+  for(const section of document.querySelectorAll('main section')){
+    const n=section.querySelectorAll('article:not([hidden])').length;
+    section.hidden=!n;
+    section.querySelector('h2 span').textContent=n;
+  }
+  document.querySelector('output').value=count+' of '+cards.length;
+  document.querySelector('#empty').hidden=!!count;
+}
+function reset(){
+  q.value=family.value='';
+  statusFilter.value='Approved';
+  filter();
+}
+function followLink(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target || !target.matches('article')) return;
+  if(target.hidden){
+    q.value=family.value='';
+    statusFilter.value=target.dataset.status;
+    filter();
+  }
+  target.scrollIntoView({block:'start'});
+}
+document.querySelector('nav').addEventListener('input',filter);
+document.querySelector('#reset').onclick=()=>{
+  if(location.hash) history.replaceState(null,'',location.href.split('#')[0]);
+  reset();
+};
+for(const c of cards){
+  const sample=c.querySelector('.sample');
+  for(const event of ['mouseleave','blur']) sample.addEventListener(event,()=>sample.classList.remove('dismissed'));
+  c.querySelector('.info').onclick=()=>{
+    dialog.querySelector('h2').textContent=c.querySelector('h3').textContent;
+    dialog.querySelector('p').textContent=c.querySelector('.tip').textContent;
+    dialog.querySelector('dl').innerHTML=c.querySelector('dl').innerHTML;
+    const [image,link]=dialog.querySelectorAll('a');
+    image.href=sample.href;
+    link.href='#'+c.id;
+    link.onclick=()=>{dialog.close();c.scrollIntoView({block:'nearest'})};
+    dialog.showModal();
+  };
+}
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') document.querySelectorAll('.sample:hover,.sample:focus').forEach(a=>a.classList.add('dismissed'));
+});
+dialog.querySelector('button').onclick=()=>dialog.close();
+window.addEventListener('hashchange',followLink);
+reset();
+followLink();
+</script></html>
